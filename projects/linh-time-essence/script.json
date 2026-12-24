@@ -11,7 +11,7 @@
     {"id": "law", "lead": 0.4, "tail": 0.8},
     {"id": "tip", "lead": 0.5, "tail": 1.0},
     {"id": "rewrite", "lead": 0.4, "tail": 0.8},
-    {"id": "poster", "lead": 0.7, "tail": 1.2},
+    {"id": "poster", "lead": 0.7, "tail": 1.6},
     {"id": "cliff", "lead": 1.0, "tail": 2.2}
   ],
   "lines": [

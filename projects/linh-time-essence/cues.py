@@ -43,7 +43,7 @@ FX = [
     (mid("narr4", .17), RPG + "book-place3", -15, 0), (e("narr4") + .08, JIN + "steel10", -18, 0),
     # two parcels, one day late: with the clause two penalties drop, without it only a question
     (S["effect"]["s"], SW + "8", -16, 0), (late1 - 1.0, SW + "6", -20, -.1), (late1, K + "error-005", -17, 0),
-    (mid("narr5", .68), IMP + "wood-heavy-001", -15, -.1), (mid("narr5", .86), IMP + "wood-heavy-001", -14, .1),
+    (mid("narr5", .71), IMP + "wood-heavy-001", -15, -.1), (mid("narr5", .88), IMP + "wood-heavy-001", -14, .1),
     (s("narr6") - .1, SW + "7", -17, 0), (late2, POP, -18, 0), (mid("narr6", .53), K + "question-003", -18, 0),
     # the law book lands, three steps
     (S["law"]["s"] + .02, SW + "9", -16, 0), (S["law"]["s"] + .4, RPG + "book-place2", -11, -.1),
@@ -53,7 +53,7 @@ FX = [
     (mid("narr8", .55), POP, -14, 0), (mid("narr8", .8), JIN + "steel10", -16, 0), (e("narr8") + .1, K + "confirmation-004", -17, 0),
     # Linh types a better answer and sends it
     (S["rewrite"]["s"], SW + "7", -16, 0),
-    *[(mid("linh3", u) + k * .085 + (k * 7 % 5) * .009, K + f"click-00{k * 3 % 5 + 1}", -25 + (k * 5 % 3), .1) for u in (0, .16, .28, .56, .74) for k in range(6)],
+    *[(mid("linh3", u) + k * .085 + (k * 7 % 5) * .009, K + f"click-00{k * 3 % 5 + 1}", -25 + (k * 5 % 3), .1) for u in (0, .15, .25, .56, .77) for k in range(6)],
     (e("linh3") + .1, SW + "6", -14, .3), (e("linh3") + .22, K + "confirmation-001", -16, .2),
     # the poster: three students spring up, light sweeps round, title slams
     *[(S["poster"]["s"] + d, SW + n, -15, p) for d, n, p in ((.05, "6", -.3), (.2, "8", .3), (.35, "9", 0))], (S["poster"]["s"] + .6, SW + "7", -14, 0),
