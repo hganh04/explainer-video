@@ -27,7 +27,7 @@ const st = new ExplainerStage({
     ev(LN.client1.e + 0.15, "chime"), ev(LN.client1.e + 1.1, "sub_drop"),
     ...[0, 1, 2, 3, 4].map((i) => ev(LN.narr2.e + 0.1 + i, "data_tick", 0.6)), ev(LN.narr2.e + 5.1, "chime"),
     ev(LN.narr3.s + 0.6, "marker", 0.4), ev(LN.narr4.s, "pop"), ev(LN.narr5.s + 0.3, "stamp", 0.4), ev(mid("narr5", 0.42), "stamp", 0.5),
-    ...[0.36, 0.52, 0.66].map((u) => ev(mid("narr6", u), "marker", 0.35)), ev(LN.narr7.s, "paper_flip"),
+    ...[0.36, 0.51, 0.65].map((u) => ev(mid("narr6", u), "marker", 0.35)), ev(LN.narr7.s, "paper_flip"),
     ev(LN.narr8.s + 0.2, "pop"), ev(LN.linh4.s, "keystroke", 0.4), ev(LN.linh4.s + 1, "keystroke", 0.4), ev(mid("linh4", 0.55), "keystroke", 0.4),
     ev(SC.cliff.s + 0.3, "chime"), ev(LN.linh5.s - 0.1, "pop"), ev(LN.narr9.s, "riser", 0.35),
   ],
@@ -430,12 +430,12 @@ const scenes = {
       text("execute +", x, P ? 330 : 240, 140, { weight: 900, letterSpacing: -5 });
     });
     ["agreement", "contract", "deed"].forEach((name, i) => {
-      const p = on(T, mid("narr6", [0.3, 0.46, 0.6][i]), 0.35);
+      const p = on(T, mid("narr6", [0.36, 0.51, 0.65][i]), 0.35);
       const w = P ? 936 : 550, cx = P ? x : x + i * 589, y = P ? 450 + i * 205 : 350;
       fade(p, () => {
         card(cx, y + 40 * (1 - p), w, P ? 175 : 250);
         text(name, cx + 44, y + 40 * (1 - p) + (P ? 88 : 74), 66, { weight: 800 });
-        const s = Easing.easeInOutCubic(clamp((T - mid("narr6", 0.74) - i * 0.18) / 0.7));
+        const s = Easing.easeInOutCubic(clamp((T - mid("narr6", 0.78) - i * 0.18) / 0.7));
         const lx = P ? cx + 520 : cx + 60, ly = P ? y + 105 : y + 170;
         rect(lx, ly + 34, P ? 360 : 400, 5, 2, "#A8B0BA"); sign(lx, ly, 0.62, s);
       });

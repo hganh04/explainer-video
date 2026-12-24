@@ -11,7 +11,7 @@ import numpy as np, soundfile as sf
 HERE = Path(__file__).resolve().parent
 
 
-def utterances(x, sr, gap=0.18):
+def utterances(x, sr, gap=0.12):
     """[start, end) of each stretch of speech, split at silences longer than ``gap`` seconds."""
     hop = sr // 100
     r = np.sqrt(np.mean(x[: len(x) // hop * hop].reshape(-1, hop) ** 2, axis=1))
