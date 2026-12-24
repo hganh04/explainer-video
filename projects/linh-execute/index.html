@@ -7,21 +7,41 @@
 </head>
 <body>
 <script type="module">
+import TL from "./timeline.js";
 import { ExplainerStage } from "/core/runtime/stage.js";
 import { TAU, Easing, clamp, spring, smoothstep } from "/core/runtime/motion.js";
 
-// Style frames: four key moments of the episode, 4 s each.
-const SHOT = 4;
+const { dur: DUR, scenes: SC, lines: LN, envFps } = TL;
+const ORDER = Object.keys(SC);
+const CHAPTER = { crisis: "Sự cố", title: "Hôm trước", quiz: "Đố bạn", answer: "Giải thích", tip: "Mẹo nhớ", cliff: "Tập sau" };
+const chapterIds = Object.keys(CHAPTER);
+const ev = (t, sfx, gain = 0.5) => ({ t: Math.max(0, t), sfx, gain });
 const st = new ExplainerStage({
   id: "linh-execute", title: "Linh đi thực tập · Tập 1: Execute",
-  aspect: "9:16", duration: 16, fps: 30, bg: "#E4572E",
-  chapters: ["Sự cố", "Hôm trước", "Đố bạn", "Giải thích"]
-    .map((title, i) => ({ start: SHOT * i, end: SHOT * (i + 1), title })),
-  events: [[0.2, "radar_ping"], [0.9, "pop"], [4.1, "paper_flip"], [5.2, "marker"], [6.2, "pop"],
-    [8.2, "paper_flip"], [9, "sub_drop"], [12.3, "stamp"], [13.4, "chime"]]
-    .map(([t, sfx]) => ({ t, sfx, gain: 0.6 })),
+  aspect: "9:16", duration: DUR, fps: 30, bg: "#E4572E", bgm: "bento_warm",
+  chapters: chapterIds.map((id, i) => ({ start: SC[id].s, end: i + 1 < chapterIds.length ? SC[chapterIds[i + 1]].s : DUR, title: CHAPTER[id] })),
+  events: [
+    ev(0.05, "sub_drop", 0.5), ...ORDER.slice(1).map((id) => ev(SC[id].s, "whoosh", 0.32)),
+    ev(LN.linh1.s - 0.1, "pop"), ev(LN.narr1.s - 0.4, "stamp", 0.4), ev(SC.email.s + 0.2, "paper_flip"),
+    ev(LN.boss2.s + 0.6, "marker", 0.4), ev(LN.linh2.s - 0.1, "pop"), ev(LN.linh3.s - 0.1, "pop"), ev(LN.client1.s - 0.1, "pop"),
+    ev(LN.client1.e + 0.15, "chime"), ev(LN.client1.e + 1.1, "sub_drop"),
+    ...[0, 1, 2, 3, 4].map((i) => ev(LN.narr2.e + 0.1 + i, "data_tick", 0.6)), ev(LN.narr2.e + 5.1, "chime"),
+    ev(LN.narr3.s + 0.6, "marker", 0.4), ev(LN.narr4.s, "pop"), ev(LN.narr5.s + 0.3, "stamp", 0.4), ev(mid("narr5", 0.42), "stamp", 0.5),
+    ...[0.36, 0.52, 0.66].map((u) => ev(mid("narr6", u), "marker", 0.35)), ev(LN.narr7.s, "paper_flip"),
+    ev(LN.narr8.s + 0.2, "pop"), ev(LN.linh4.s, "keystroke", 0.4), ev(LN.linh4.s + 1, "keystroke", 0.4), ev(mid("linh4", 0.55), "keystroke", 0.4),
+    ev(SC.cliff.s + 0.3, "chime"), ev(LN.linh5.s - 0.1, "pop"), ev(LN.narr9.s, "riser", 0.35),
+  ],
 });
 const c = st.ctx;
+function mid(id, u) { return LN[id].s + (LN[id].e - LN[id].s) * u; }
+// 0..1 mouth opening of a speaker at film time T, from the voice envelope
+function talk(who, T) {
+  for (const l of Object.values(LN)) if (l.who === who && T >= l.s && T < l.e) {
+    const f = (T - l.s) * envFps, i = Math.floor(f);
+    return 0.12 + 0.88 * ((l.env[i] ?? 0) * (1 - f + i) + (l.env[i + 1] ?? 0) * (f - i));
+  }
+  return 0;
+}
 const INK = "#1D2433", PAPER = "#FFFDF7", RED = "#E4572E", YEL = "#FFC93C", BLUE = "#BFE0EA",
   TEAL = "#0F6E6E", SKIN = "#F3C19B", SHADE = "#E2A57C";
 
@@ -80,13 +100,14 @@ function eyes(mood, t, look = 0) {
     oval(x + look * 5, 2, 10, 12, INK);
   }
 }
-function mouth(mood) {
-  if (mood === "shock") { oval(0, 66, 19, 25, "#7A2A2A", INK, 4); shape("M-10 81Q0 72 10 81Q0 92 -10 81Z", "#E98074"); }
+function mouth(mood, open = 0) {
+  if (open > 0) { const h = 6 + 24 * open; oval(0, 60 + h * 0.3, mood === "shock" ? 20 : 25 - 6 * open, h, "#7A2A2A", INK, 4); }
+  else if (mood === "shock") { oval(0, 66, 19, 25, "#7A2A2A", INK, 4); shape("M-10 81Q0 72 10 81Q0 92 -10 81Z", "#E98074"); }
   else if (mood === "happy") shape("M-30 50Q0 60 30 50Q24 86 0 86Q-24 86 -30 50Z", "#7A2A2A", INK, 4);
   else if (mood === "smile") shape("M-24 56Q0 74 24 56", null, INK, 6);
   else shape("M-18 62h36", null, INK, 6);
 }
-function linh(t, x, y, k, { mood = "smile", look = 0, tilt = 0, arm = null } = {}) {
+function linh(t, x, y, k, { mood = "smile", look = 0, tilt = 0, arm = null, say = 0 } = {}) {
   at(x, y + Math.sin(t * 2.2) * 4, k, 0, () => {
     // body: mustard blazer, white shirt, intern lanyard
     shape("M-215 520Q-226 230 -150 186L-48 150H48L150 186Q226 230 215 520Z", YEL);
@@ -104,7 +125,7 @@ function linh(t, x, y, k, { mood = "smile", look = 0, tilt = 0, arm = null } = {
     shape("M-112 -4Q-116 -104 -30 -134Q60 -150 104 -84Q118 -50 112 -4Q92 -34 84 -66Q30 -44 -30 -84Q-52 -44 -92 -40Q-104 -24 -112 -4Z", INK);
     shape("M-72 -110Q-40 -138 6 -138", null, "#46516A", 9);
     oval(-68, 42, 17, 11, "#EE9A80"); oval(68, 42, 17, 11, "#EE9A80");
-    eyes(mood, t, look); mouth(mood);
+    eyes(mood, t, look); mouth(mood, say);
     shape("M-4 26Q4 36 8 26", null, SHADE, 5);
     if (mood === "shock") {
       shape("M-66 -46L-26 -56M66 -46L26 -56", null, INK, 7);
@@ -113,7 +134,7 @@ function linh(t, x, y, k, { mood = "smile", look = 0, tilt = 0, arm = null } = {
     c.restore();
   });
 }
-function client(t, x, y, k, mood = "happy") {
+function client(t, x, y, k, mood = "happy", say = 0) {
   at(x, y + Math.sin(t * 2 + 1) * 4, k, 0, () => {
     shape("M-225 520Q-236 226 -150 184L-50 152H50L150 184Q236 226 225 520Z", "#F1E4CB");
     shape("M-54 148L0 236L54 148L84 172L28 262L0 236L-28 262L-84 172Z", "#D9C6A0");
@@ -123,7 +144,7 @@ function client(t, x, y, k, mood = "happy") {
     shape("M-112 -14Q-126 -112 -50 -138Q40 -160 96 -108Q120 -74 112 -14Q98 -30 94 -62Q20 -92 -60 -72Q-92 -60 -96 -24Z", "#3B2F2F");
     shape("M-62 -34Q-42 -46 -22 -36M22 -36Q42 -46 62 -34", null, "#3B2F2F", 8);
     shape("M-4 24Q4 36 10 24", null, "#B97E54", 5);
-    eyes(mood, t); mouth(mood);
+    eyes(mood, t); mouth(mood, say);
     shape("M-36 48Q-18 30 0 42Q18 30 36 48Q16 54 0 50Q-16 54 -36 48Z", "#3B2F2F");
   });
 }
@@ -140,159 +161,361 @@ function contract(x, y, w, a, t) {
   });
 }
 
-// ---------- shots ----------
-function crisis(t) {
-  const P = st.isPortrait, W = st.W, H = st.H;
-  rect(0, 0, W, H, 0, RED);
-  // Shock rays grow out from behind Linh's head
-  const cx = P ? 540 : 1390, cy = P ? 1230 : 500;
-  c.save(); c.globalAlpha = 0.5;
-  for (let i = 0; i < 18; i++) {
-    const a = (i / 18) * TAU + t * 0.05;
-    shape(`M${cx} ${cy}L${cx + 2200 * Math.cos(a)} ${cy + 2200 * Math.sin(a)}L${cx + 2200 * Math.cos(a + 0.17)} ${cy + 2200 * Math.sin(a + 0.17)}Z`, "#D3451D");
-  }
-  c.restore();
-  const buzz = Math.sin(t * 60) * 4 * (Math.sin(t * 5) > 0 ? 1 : 0);
-  linh(t, cx, cy, P ? 1.75 : 1.5, {
-    mood: "shock", look: -1, tilt: -0.05,
-    arm: () => at(-168 + buzz, 250, 1, -0.16, () => {
-      rect(-78, -140, 156, 276, 26, INK); rect(-66, -124, 132, 244, 14, "#fff");
-      oval(0, -62, 34, 34, RED); text("SẾP", 0, -61, 26, { align: "center", color: "#fff", weight: 800, decorative: true });
-      rect(-44, -12, 88, 10, 5, INK); rect(-30, 10, 60, 8, 4, "#A8B0BA");
-      oval(-30, 76, 21, 21, "#D33A2C"); oval(30, 76, 21, 21, "#2E9E5B");
-      shape("M70 58L190 150L150 262L52 116Z", "#EFAE1B");
-      hand(76, 84);
-    }),
-  });
-  const p = pop(t - 0.25);
+// ---------- shared pieces ----------
+const on = (T, t0, d = 0.45) => Easing.easeOutCubic(clamp((T - t0) / d));
+const fade = (a, fn) => { if (a <= 0) return; c.save(); c.globalAlpha *= a; fn(); c.restore(); };
+const popIn = (T, t0, x, y, fn) => { const p = pop(T - t0); if (T > t0 && p > 0) at(x, y, p, 0, () => { c.translate(-x, -y); fn(); }); };
+const SIG = "M40 -70C10 60 50 50 110 10S180 -40 170 20S250 -50 250 20S330 -130 330 -60S340 60 390 0S480 -20 540 -30";
+const sigPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+sigPath.setAttribute("d", SIG);
+const SIGLEN = sigPath.getTotalLength();
+function sign(x, y, k, p) {
   if (p <= 0) return;
-  const [bx, by, bw, bh, tx, ty] = P ? [72, 190, 936, 560, 250, 900] : [96, 150, 860, 560, 1070, 560];
-  at(tx, ty, p, 0, () => { c.translate(-tx, -ty);
-    bubble(bx, by, bw, bh, tx, ty);
-    text("Sếp gọi", bx + 60, by + 78, 40, { color: "#B93A16" });
-    text("Linh! Sao khách", bx + 60, by + 190, 92, { weight: 800, letterSpacing: -2 });
-    text("đã chuyển", bx + 60, by + 304, 92, { weight: 800, letterSpacing: -2 });
-    text("2 tỷ rồi?!", bx + 60, by + 440, 150, { weight: 900, color: RED, letterSpacing: -4 });
+  at(x, y, k, 0, () => { c.setLineDash([SIGLEN * p, 4000]); shape(SIG, null, "#1F3FA8", 11); });
+}
+function pen(x, y, k) {
+  at(x, y, k, 0.6, () => {
+    shape("M0 0L-20 -52H20Z", "#D9D4C6"); shape("M0 0L-7 -18H7Z", INK);
+    rect(-22, -270, 44, 220, 8, INK); rect(-22, -96, 44, 16, 0, RED);
   });
 }
-
-function email(t) {
-  const P = st.isPortrait, W = st.W, H = st.H;
-  rect(0, 0, W, H, 0, BLUE);
-  // office wall: window with a skyline, desk edge
-  const wx = P ? 90 : 1130, wy = P ? 1010 : 90, ww = P ? 900 : 700, wh = P ? 620 : 640;
-  rect(wx, wy, ww, wh, 14, "#E9F6FA");
-  c.save(); const clip = new Path2D(); clip.rect(wx, wy, ww, wh); c.clip(clip);
-  [[0, .45], [.13, .62], [.3, .38], [.44, .7], [.6, .5], [.76, .8], [.9, .55]].forEach(([u, h]) =>
-    rect(wx + u * ww, wy + wh * (1 - h), ww * .13, wh, 0, "#CBE3EA"));
-  c.restore();
-  rect(wx, wy, ww, wh, 14, null, "#fff", 18); rect(wx + ww / 2 - 7, wy, 14, wh, 0, "#fff");
-
-  const sure = smoothstep(2, 2.3, t);
-  linh(t, P ? 560 : 1500, P ? 1420 : 610, P ? 1.45 : 1.25, { mood: sure > 0.5 ? "happy" : "smile", look: -0.6, tilt: 0.05 * sure });
-
-  const e = Easing.easeOutCubic(clamp(t / 0.6));
-  const x = P ? 72 : 96, y = (P ? 170 : 130) + (1 - e) * 60, w = P ? 936 : 960, h = P ? 610 : 480;
-  c.save(); c.globalAlpha = e;
-  rect(x + 10, y + 14, w, h, 28, "#1D243322"); rect(x, y, w, h, 28, PAPER);
-  oval(x + 92, y + 88, 42, 42, RED); text("S", x + 92, y + 90, 44, { align: "center", color: "#fff", weight: 800, decorative: true });
-  text("Sếp", x + 156, y + 70, 40, { weight: 800 });
-  text("Hôm trước, 16:45", x + 156, y + 114, 30, { color: "#5C6675", weight: 500 });
-  rect(x + 50, y + 156, w - 100, 3, 0, "#E4E1D8");
-  const hl = Easing.easeInOutCubic ? Easing.easeInOutCubic(clamp((t - 1.1) / 0.6)) : clamp((t - 1.1) / 0.6);
-  marked(P ? ["Please have", "the client *execute*", "the agreement", "by Friday."] : ["Please have the client", "*execute* the agreement", "by Friday."],
-    x + 54, y + (P ? 230 : 226), P ? 74 : 70, P ? 98 : 92, hl);
-  c.restore();
-
-  const p = pop(t - 2);
-  if (p > 0) {
-    const [bx, by, bw, bh, tx, ty] = P ? [72, 850, 760, 260, 400, 1180] : [96, 690, 860, 260, 1060, 780];
-    at(tx, ty, p, 0, () => { c.translate(-tx, -ty);
-      bubble(bx, by, bw, bh, tx, ty, INK);
-      text("Execute là", bx + 52, by + 82, 54, { color: "#fff", weight: 600 });
-      text("“thực hiện”! Dễ mà.", bx + 52, by + 170, 68, { color: YEL, weight: 800, maxWidth: bw - 100 });
-    });
-  }
-}
-
-function quiz(t) {
-  const P = st.isPortrait, W = st.W, H = st.H;
-  rect(0, 0, W, H, 0, TEAL);
-  const cx = P ? 730 : 1560, cy = P ? 1370 : 590;
-  oval(cx, cy + 40, P ? 420 : 400, P ? 420 : 400, "#1B8580");
-  const froze = Math.min(t, 1.2); // action freezes when the question lands
-  client(froze, cx, cy, P ? 1.3 : 1.25);
-  contract(P ? 80 : 760, P ? 960 : 400, P ? 400 : 390, -0.05, t);
-  // transfer receipt
-  const r = pop(t - 0.4);
-  if (r > 0) at(P ? 690 : 1500, P ? 1720 : 915, r, 0.02, () => {
+function receipt(x, y, k) {
+  at(x, y, k, 0.02, () => {
     rect(-310, -76, 620, 152, 30, PAPER);
     oval(-236, 0, 42, 42, "#2E9E5B"); shape("M-256 0L-241 16L-214 -16", null, "#fff", 10);
     text("Đã chuyển khoản", -172, -28, 32, { color: "#5C6675", weight: 600 });
     text("2.000.000.000 ₫", -172, 24, 50, { weight: 800 });
   });
-  const q = Easing.easeOutCubic(clamp((t - 1) / 0.45));
-  c.save(); c.globalAlpha = q;
-  const x = P ? 72 : 96, y = P ? 260 : 220;
-  text("Linh sai", x, y, P ? 170 : 150, { color: "#fff", weight: 900, letterSpacing: -5 });
-  text("ở đâu?", x, y + (P ? 180 : 160), P ? 170 : 150, { color: YEL, weight: 900, letterSpacing: -5 });
-  const left = clamp(5 - (t - 1.2) * 1.7, 0, 5), n = Math.max(1, Math.ceil(left));
-  const kx = P ? 172 : 206, ky = P ? 690 : 620, R = P ? 100 : 110;
-  oval(kx, ky, R, R, "#0A5252");
-  const arc = new Path2D(); arc.arc(kx, ky, R - 10, -TAU / 4, -TAU / 4 + TAU * (left / 5)); shape(arc, null, YEL, 20);
-  text(String(n), kx, ky + 4, 104, { align: "center", color: "#fff", weight: 900 });
-  text("Bạn có", kx + R + 40, ky - 32, 48, { color: "#D5ECEA", weight: 600 });
-  text("5 giây", kx + R + 40, ky + 30, 60, { color: "#fff", weight: 800 });
+}
+function office(x, y, w, h) {
+  rect(x, y, w, h, 14, "#E9F6FA");
+  c.save(); const clip = new Path2D(); clip.rect(x, y, w, h); c.clip(clip);
+  [[0, .45], [.13, .62], [.3, .38], [.44, .7], [.6, .5], [.76, .8], [.9, .55]].forEach(([u, v]) =>
+    rect(x + u * w, y + h * (1 - v), w * .13, h, 0, "#CBE3EA"));
   c.restore();
+  rect(x, y, w, h, 14, null, "#fff", 18); rect(x + w / 2 - 7, y, 14, h, 0, "#fff");
+}
+function mailHead(x, y, w, when) {
+  oval(x + 92, y + 88, 42, 42, RED); text("S", x + 92, y + 90, 44, { align: "center", color: "#fff", weight: 800, decorative: true });
+  text("Sếp", x + 156, y + 70, 40, { weight: 800 });
+  text(when, x + 156, y + 114, 30, { color: "#5C6675", weight: 500 });
+  rect(x + 50, y + 156, w - 100, 3, 0, "#E4E1D8");
+}
+function card(x, y, w, h) { rect(x + 10, y + 14, w, h, 28, "#1D243322"); rect(x, y, w, h, 28, PAPER); }
+
+// Subtitle: "|" splits a line into phrases shown one after another
+function subtitle(T) {
+  const l = Object.values(LN).find((l) => l.cap && T >= l.s && T < l.e + 0.25);
+  if (!l) return;
+  const parts = l.cap.split("|").map((s) => s.trim()), total = parts.join("").length;
+  let u = clamp((T - l.s) / (l.e - l.s), 0, 0.9999) * total, i = 0;
+  while (i < parts.length - 1 && u >= parts[i].length) u -= parts[i++].length;
+  const P = st.isPortrait, size = P ? 46 : 42, maxW = P ? 860 : 1500;
+  c.save(); c.font = `normal 700 ${size}px Inter, sans-serif`;
+  const rows = [""];
+  for (const w of parts[i].split(" ")) {
+    const next = (rows.at(-1) + " " + w).trim();
+    if (c.measureText(next).width > maxW) rows.push(w); else rows[rows.length - 1] = next;
+  }
+  // Balance two-row captions so the second row is never a lone word
+  if (rows.length === 2) {
+    const ws = parts[i].split(" "); let best = Infinity;
+    for (let k = 1; k < ws.length; k++) {
+      const a = ws.slice(0, k).join(" "), b = ws.slice(k).join(" "), m = Math.max(c.measureText(a).width, c.measureText(b).width);
+      if (m < best) { best = m; rows[0] = a; rows[1] = b; }
+    }
+  }
+  const w = Math.max(...rows.map((r) => c.measureText(r).width)) + 64, lh = size * 1.28, h = rows.length * lh + 30;
+  c.restore();
+  const cy = P ? 1655 : 985;
+  rect(st.W / 2 - w / 2, cy - h / 2, w, h, 22, "#1D2433F2");
+  rows.forEach((r, k) => text(r, st.W / 2, cy + (k - (rows.length - 1) / 2) * lh + 2, size, { align: "center", color: "#fff", role: "caption" }));
 }
 
-function answer(t) {
-  const P = st.isPortrait, W = st.W, H = st.H;
-  rect(0, 0, W, H, 0, "#F4EBD8");
-  const pw = P ? W : W / 2, ph = P ? 860 : H;
-  const a = Easing.easeOutCubic(clamp(t / 0.6)), b = Easing.easeOutCubic(clamp((t - 0.9) / 0.6));
-  // Top / left: execute = sign
-  rect(0, 0, pw, ph * (P ? a : 1), 0, YEL);
-  const x1 = P ? 72 : 96, y1 = P ? 250 : 220;
-  c.save(); c.globalAlpha = a;
-  text("execute", x1, y1, 150, { weight: 900, letterSpacing: -5 });
-  text("the agreement", x1, y1 + 112, 56, { weight: 500 });
-  text("= ký kết", x1, y1 + 226, 104, { weight: 900, color: "#B93A16", letterSpacing: -3 });
-  c.restore();
-  // signature draws itself
-  const sx = P ? 110 : 130, sy = P ? 730 : 760, s = Easing.easeOutCubic(clamp((t - 0.5) / 1.4));
-  rect(sx - 10, sy + 50, P ? 600 : 620, 6, 3, INK);
-  c.save(); c.lineCap = "round"; c.setLineDash([1900 * s, 4000]);
-  shape(`M${sx + 40} ${sy - 70}C${sx + 10} ${sy + 60} ${sx + 50} ${sy + 50} ${sx + 110} ${sy + 10}S${sx + 180} ${sy - 40} ${sx + 170} ${sy + 20}S${sx + 250} ${sy - 50} ${sx + 250} ${sy + 20}S${sx + 330} ${sy - 130} ${sx + 330} ${sy - 60}S${sx + 340} ${sy + 60} ${sx + 390} ${sy}S${sx + 480} ${sy - 20} ${sx + 540} ${sy - 30}`, null, "#1F3FA8", 11);
-  c.restore();
-  at(sx + (P ? 560 : 580), sy - 34, 1.15, 0.6, () => {
-    shape("M0 0L-20 -52H20Z", "#D9D4C6"); shape("M0 0L-7 -18H7Z", INK);
-    rect(-22, -270, 44, 220, 8, INK); rect(-22, -96, 44, 16, 0, RED);
-  });
-  // Bottom / right: perform = carry out
-  const x2 = P ? 72 : W / 2 + 96, y2 = P ? 1010 : 220;
-  c.save(); c.globalAlpha = b;
-  text("perform", x2, y2, 150, { weight: 900, letterSpacing: -5, color: TEAL });
-  text("the agreement", x2, y2 + 112, 56, { weight: 500 });
-  text("= thực hiện", x2, y2 + 226, 104, { weight: 900, color: TEAL, letterSpacing: -3 });
-  text("giao hàng, thanh toán…", x2, y2 + 326, 48, { weight: 500 });
-  // Obligations change hands: goods one way, money the other
-  const gx = P ? 250 : x2 + 150, gy = P ? 1540 : 800, m = Math.sin((t - 0.9) * 1.6) * 14;
-  at(gx + m, gy, P ? 1.15 : 1.2, 0, () => { rect(-95, -75, 190, 150, 8, "#C98B4E"); rect(-18, -75, 36, 150, 0, "#E8C08E"); });
-  at(gx + (P ? 540 : 480) - m, gy, P ? 1.15 : 1.2, 0, () => {
-    for (const i of [2, 1, 0]) rect(-105 + i * 10, -58 - i * 18, 200, 112, 10, i ? "#7DBE9A" : "#A6DBBC", TEAL, 5);
-    oval(-5, -2, 30, 30, null, TEAL, 6); text("₫", -5, 0, 38, { align: "center", color: TEAL, weight: 800, decorative: true });
-  });
-  const mid = gx + (P ? 270 : 240);
-  shape(`M${mid - 62} ${gy - 28}h110m-28 -26l30 26l-30 26M${mid + 62} ${gy + 42}h-110m28 -26l-30 26l30 26`, null, TEAL, 11);
-  c.restore();
-}
+// ---------- scenes: f(T) with T = film time ----------
+const scenes = {
+  crisis(T) {
+    const P = st.isPortrait, W = st.W, H = st.H, t = T;
+    rect(-40, -40, W + 80, H + 80, 0, RED); // overscan for the camera shake
+    const cx = P ? 540 : 1390, cy = P ? 1230 : 500;
+    fade(0.5, () => {
+      for (let i = 0; i < 18; i++) {
+        const a = (i / 18) * TAU + t * 0.05;
+        shape(`M${cx} ${cy}L${cx + 2200 * Math.cos(a)} ${cy + 2200 * Math.sin(a)}L${cx + 2200 * Math.cos(a + 0.17)} ${cy + 2200 * Math.sin(a + 0.17)}Z`, "#D3451D");
+      }
+    });
+    const reply = T >= LN.linh1.s - 0.1;
+    const buzz = reply ? 0 : Math.sin(t * 60) * 4 * talk("boss", T);
+    linh(t, cx, cy, P ? 1.75 : 1.5, {
+      mood: "shock", look: reply ? 0 : -1, tilt: reply ? 0.05 : -0.05, say: talk("linh", T),
+      arm: () => at(-168 + buzz, 250, 1, -0.16, () => {
+        rect(-78, -140, 156, 276, 26, INK); rect(-66, -124, 132, 244, 14, "#fff");
+        oval(0, -62, 34, 34, RED); text("SẾP", 0, -61, 26, { align: "center", color: "#fff", weight: 800, decorative: true });
+        rect(-44, -12, 88, 10, 5, INK); rect(-30, 10, 60, 8, 4, "#A8B0BA");
+        oval(-30, 76, 21, 21, "#D33A2C"); oval(30, 76, 21, 21, "#2E9E5B");
+        shape("M70 58L190 150L150 262L52 116Z", "#EFAE1B");
+        hand(76, 84);
+      }),
+    });
+    const [bx, by, bw, bh, tx, ty] = P ? [72, 190, 936, 560, 250, 900] : [96, 150, 860, 560, 1070, 560];
+    if (!reply) at(tx, ty, T < 0.4 ? 0.9 + 0.1 * pop(T) : 1, 0, () => { c.translate(-tx, -ty); // visible from frame one
+      bubble(bx, by, bw, bh, tx, ty);
+      text("Sếp gọi", bx + 60, by + 78, 40, { color: "#B93A16" });
+      text("Linh! Sao khách", bx + 60, by + 190, 92, { weight: 800, letterSpacing: -2 });
+      text("đã chuyển", bx + 60, by + 304, 92, { weight: 800, letterSpacing: -2 });
+      text("2 tỷ rồi?!", bx + 60, by + 440, 150, { weight: 900, color: RED, letterSpacing: -4 });
+    });
+    else {
+      const [x, y, w, h, ax, ay] = P ? [150, 330, 780, 400, 540, 840] : [96, 230, 860, 400, 1090, 430];
+      popIn(T, LN.linh1.s - 0.1, ax, ay, () => {
+        bubble(x, y, w, h, ax, ay, INK);
+        text("Ơ, thì sếp", x + 60, y + 135, 104, { color: "#fff", weight: 800, letterSpacing: -2 });
+        text("bảo em mà?", x + 60, y + 265, 104, { color: YEL, weight: 800, letterSpacing: -2 });
+      });
+    }
+  },
 
-const shots = [crisis, email, quiz, answer];
-st.start((t) => {
-  const i = Math.min(shots.length - 1, Math.floor(t / SHOT)), local = t - i * SHOT;
+  title(T) {
+    const P = st.isPortrait, t = T - SC.title.s;
+    rect(0, 0, st.W, st.H, 0, YEL);
+    oval(P ? 540 : 1430, P ? 1480 : 760, P ? 560 : 520, P ? 560 : 520, "#FFDB73");
+    linh(T, P ? 540 : 1430, P ? 1290 : 540, P ? 1.55 : 1.45, { mood: "smile", look: P ? 0 : -0.6 });
+    const x = P ? 72 : 96, y = P ? 300 : 330, a = on(t, 0.15), b = on(t, 0.4);
+    fade(a, () => {
+      text("Linh đi", x - (1 - a) * 80, y, P ? 180 : 170, { weight: 900, letterSpacing: -6 });
+      text("thực tập", x - (1 - a) * 80, y + (P ? 185 : 175), P ? 180 : 170, { weight: 900, letterSpacing: -6 });
+    });
+    fade(b, () => {
+      const yy = y + (P ? 350 : 340);
+      rect(x, yy - 56, 560, 112, 20, INK);
+      text("Tập 1: execute", x + 280, yy + 2, 64, { align: "center", color: YEL, weight: 800 });
+    });
+  },
+
+  email(T) {
+    const P = st.isPortrait, t = T - SC.email.s, W = st.W, H = st.H;
+    rect(0, 0, W, H, 0, BLUE);
+    P ? office(90, 1010, 900, 620) : office(1130, 90, 700, 640);
+    const s = on(T, LN.linh2.s - 0.2, 0.3);
+    linh(T, P ? 560 : 1500, P ? 1370 : 610, P ? 1.45 : 1.25, { mood: s > 0.5 ? "happy" : "smile", look: -0.6, tilt: 0.05 * s, say: talk("linh", T) });
+    const e = on(t, 0.1, 0.6), x = P ? 72 : 96, y = (P ? 170 : 130) + (1 - e) * 60, w = P ? 936 : 960, h = P ? 610 : 480;
+    fade(e, () => {
+      card(x, y, w, h); mailHead(x, y, w, "Hôm trước, 16:45");
+      marked(P ? ["Please have", "the client *execute*", "the agreement", "by Friday."] : ["Please have the client", "*execute* the agreement", "by Friday."],
+        x + 54, y + (P ? 230 : 226), P ? 74 : 70, P ? 98 : 92, on(T, mid("boss2", 0.4), 0.6));
+    });
+    const [bx, by, bw, bh, tx, ty] = P ? [72, 840, 760, 250, 400, 1140] : [96, 690, 860, 260, 1060, 780];
+    popIn(T, LN.linh2.s - 0.1, tx, ty, () => {
+      bubble(bx, by, bw, bh, tx, ty, INK);
+      text("Execute là", bx + 52, by + 82, 54, { color: "#fff", weight: 600 });
+      text("“thực hiện”! Dễ mà.", bx + 52, by + 170, 68, { color: YEL, weight: 800, maxWidth: bw - 100 });
+    });
+  },
+
+  // Split screen phone call; the money leaves before the paper is signed
+  call(T) {
+    const P = st.isPortrait, W = st.W, H = st.H, done = LN.client1.e;
+    const half = (x, y, w, h, fill, fn) => { c.save(); const p = new Path2D(); p.rect(x, y, w, h); c.clip(p); rect(x, y, w, h, 0, fill); fn(); c.restore(); };
+    P ? half(0, 0, W, 960, BLUE, () => linh(T, 270, 560, 1.1, { mood: "happy", look: 0.6, say: talk("linh", T) }))
+      : half(0, 0, 960, H, BLUE, () => linh(T, 480, 690, 1.25, { mood: "happy", say: talk("linh", T) }));
+    P ? half(0, 960, W, 960, TEAL, () => { oval(800, 1560, 330, 330, "#1B8580"); client(T, 800, 1470, 1.05, "happy", talk("client", T)); })
+      : half(960, 0, 960, H, TEAL, () => { oval(1440, 720, 400, 400, "#1B8580"); client(T, 1440, 690, 1.25, "happy", talk("client", T)); });
+    P ? rect(0, 951, W, 18, 0, "#fff") : rect(951, 0, 18, H, 0, "#fff");
+    const [ax, ay] = P ? [500, 500] : [480, 455];
+    popIn(T, LN.linh3.s - 0.1, ax, ay, () => {
+      const [x, y, w, h] = P ? [400, 170, 608, 270] : [96, 90, 780, 270];
+      if (P) { shape(`M470 430L430 500L560 430Z`, INK); rect(x, y, w, h, 40, INK); } else bubble(x, y, w, h, ax, ay - 40, INK);
+      const k = P ? 50 : 60, l = P ? 64 : 74;
+      text("Anh ơi, mình", x + 44, y + 135 - l, k, { color: "#fff" });
+      text("thực hiện hợp đồng", x + 44, y + 135, k, { color: YEL, weight: 800 });
+      text("trước thứ Sáu nhé!", x + 44, y + 135 + l, k, { color: "#fff" });
+    });
+    const sent = T > done + 0.1;
+    if (!sent) popIn(T, LN.client1.s - 0.1, P ? 600 : 1440, P ? 1420 : 455, () => {
+      const [x, y, w, h] = P ? [72, 1080, 500, 260] : [1050, 110, 780, 250];
+      if (P) { shape("M470 1330L620 1410L540 1290Z", PAPER); rect(x, y, w, h, 40, PAPER); } else bubble(x, y, w, h, 1440, 430);
+      text("Ok em, anh", x + 44, y + h / 2 - 38, P ? 56 : 66, {});
+      text("chuyển tiền luôn.", x + 44, y + h / 2 + 38, P ? 50 : 66, { weight: 800, color: TEAL });
+    });
+    else {
+      const k = on(T, done + 0.9, 0.5);
+      if (k > 0) contract(P ? 80 : 1010, (P ? 1060 : 70) + (1 - k) * 500, P ? 345 : 330, -0.05, T);
+      const r = pop(T - done - 0.1);
+      if (r > 0) receipt(P ? 660 : 1500, P ? 1770 : 940, r * (P ? 1.05 : 1.1));
+    }
+  },
+
+  quiz(T) {
+    const P = st.isPortrait, W = st.W, H = st.H, t = T - SC.quiz.s, go = LN.narr2.e + 0.1;
+    rect(0, 0, W, H, 0, TEAL);
+    const cx = P ? 730 : 1560, cy = P ? 1370 : 590, froze = SC.quiz.s; // the world stops while the viewer thinks
+    oval(cx, cy + 40, P ? 420 : 400, P ? 420 : 400, "#1B8580");
+    client(froze, cx, cy, P ? 1.3 : 1.25);
+    contract(P ? 80 : 760, P ? 960 : 400, P ? 400 : 390, -0.05, T);
+    receipt(P ? 690 : 1500, P ? 1720 : 915, 1);
+    const x = P ? 72 : 96, y = P ? 260 : 220, q = on(t, 0.3);
+    fade(q, () => {
+      text("Linh sai", x, y, P ? 170 : 150, { color: "#fff", weight: 900, letterSpacing: -5 });
+      text("ở đâu?", x, y + (P ? 180 : 160), P ? 170 : 150, { color: YEL, weight: 900, letterSpacing: -5 });
+    });
+    fade(on(T, mid("narr2", 0.6)), () => {
+      const left = clamp(5 - (T - go), 0, 5), n = Math.max(1, Math.ceil(left));
+      const kx = P ? 172 : 206, ky = P ? 690 : 620, R = P ? 100 : 110;
+      const beat = T > go ? 1 + 0.08 * Math.exp(-((T - go) % 1) * 8) : 1;
+      at(kx, ky, beat, 0, () => {
+        oval(0, 0, R, R, "#0A5252");
+        if (left > 0) { const arc = new Path2D(); arc.arc(0, 0, R - 10, -TAU / 4, -TAU / 4 + TAU * (left / 5)); shape(arc, null, YEL, 20); }
+        text(String(n), 0, 4, 104, { align: "center", color: "#fff", weight: 900 });
+      });
+      text("Bạn có", kx + R + 40, ky - 32, 48, { color: "#D5ECEA", weight: 600 });
+      text("5 giây", kx + R + 40, ky + 30, 60, { color: "#fff", weight: 800 });
+    });
+  },
+
+  answer(T) {
+    const P = st.isPortrait, W = st.W, H = st.H, t = T - SC.answer.s;
+    rect(0, 0, W, H, 0, "#F4EBD8");
+    const b = on(T, LN.narr4.s - 0.3, 0.6);
+    // execute = sign fills the frame, then makes room for perform
+    if (P) rect(0, 0, W, H + (840 - H) * b, 0, YEL); else rect(0, 0, W - (W / 2) * b, H, 0, YEL);
+    const x1 = P ? 72 : 96, y1 = P ? 250 : 220;
+    fade(on(t, 0.15), () => { text("execute", x1, y1, 150, { weight: 900, letterSpacing: -5 }); text("the agreement", x1, y1 + 112, 56, { weight: 500 }); });
+    fade(on(T, mid("narr3", 0.62), 0.3), () => text("= ký kết", x1, y1 + 226, 104, { weight: 900, color: "#B93A16", letterSpacing: -3 }));
+    const sx = P ? 110 : 130, sy = P ? 730 : 760, s = Easing.easeInOutCubic(clamp((T - mid("narr3", 0.55)) / 1.4));
+    rect(sx - 10, sy + 50, P ? 600 : 620, 6, 3, INK);
+    sign(sx, sy, 1, s);
+    const nib = sigPath.getPointAtLength(SIGLEN * s);
+    pen(sx + nib.x, sy + nib.y, 1.15);
+    const x2 = P ? 72 : W / 2 + 96, y2 = P ? 975 : 220;
+    fade(b, () => {
+      text("perform", x2, y2, 150, { weight: 900, letterSpacing: -5, color: TEAL });
+      text("the agreement", x2, y2 + 112, 56, { weight: 500 });
+      text("= thực hiện", x2, y2 + 226, 104, { weight: 900, color: TEAL, letterSpacing: -3 });
+      text("giao hàng, thanh toán…", x2, y2 + 326, 48, { weight: 500 });
+      const gx = P ? 250 : x2 + 150, gy = P ? 1455 : 760, m = Math.sin((T - LN.narr4.s) * 1.8) * 14, k = P ? 1.05 : 1.15;
+      at(gx + m, gy, k, 0, () => { rect(-95, -75, 190, 150, 8, "#C98B4E"); rect(-18, -75, 36, 150, 0, "#E8C08E"); });
+      at(gx + (P ? 540 : 480) - m, gy, k, 0, () => {
+        for (const i of [2, 1, 0]) rect(-105 + i * 10, -58 - i * 18, 200, 112, 10, i ? "#7DBE9A" : "#A6DBBC", TEAL, 5);
+        oval(-5, -2, 30, 30, null, TEAL, 6); text("₫", -5, 0, 38, { align: "center", color: TEAL, weight: 800, decorative: true });
+      });
+      const q = gx + (P ? 270 : 240);
+      shape(`M${q - 62} ${gy - 28}h110m-28 -26l30 26l-30 26M${q + 62} ${gy + 42}h-110m28 -26l-30 26l30 26`, null, TEAL, 11);
+    });
+  },
+
+  risk(T) {
+    const P = st.isPortrait, W = st.W, H = st.H;
+    rect(0, 0, W, H, 0, RED);
+    linh(T, P ? 540 : 1440, P ? 1300 : 560, P ? 1.5 : 1.35, { mood: "shock", look: P ? 0 : -0.8, tilt: Math.sin(T * 9) * 0.02 });
+    const x = P ? 72 : 96, w = P ? 936 : 900;
+    [["Tiền", "đã chuyển 2 tỷ", LN.narr5.s + 0.2, true], ["Chữ ký", "chưa có", mid("narr5", 0.38), false]].forEach(([a, b, at0, ok], i) => {
+      const y = (P ? 200 : 170) + i * (P ? 330 : 350), p = on(T, at0, 0.35);
+      fade(p, () => at(-60 * (1 - p), 0, 1, 0, () => {
+        rect(x, y, w, 280, 36, PAPER);
+        const bx = x + 130, by = y + 140;
+        oval(bx, by, 78, 78, ok ? "#2E9E5B" : INK);
+        shape(ok ? `M${bx - 36} ${by + 2}L${bx - 10} ${by + 30}L${bx + 38} ${by - 28}` : `M${bx - 28} ${by - 28}l56 56m0 -56l-56 56`, null, "#fff", 18);
+        text(a, x + 255, y + 88, 62, { weight: 600, color: "#5C6675" });
+        text(b, x + 255, y + 178, 86, { weight: 900, letterSpacing: -2, color: ok ? INK : "#B93A16" });
+      }));
+    });
+  },
+
+  tip(T) {
+    const P = st.isPortrait, W = st.W, H = st.H, t = T - SC.tip.s;
+    rect(0, 0, W, H, 0, BLUE);
+    const x = P ? 72 : 96;
+    fade(on(t, 0.15), () => {
+      text("Mẹo nhớ", x, P ? 210 : 130, 60, { color: TEAL, weight: 800 });
+      text("execute +", x, P ? 330 : 240, 140, { weight: 900, letterSpacing: -5 });
+    });
+    ["agreement", "contract", "deed"].forEach((name, i) => {
+      const p = on(T, mid("narr6", [0.3, 0.46, 0.6][i]), 0.35);
+      const w = P ? 936 : 550, cx = P ? x : x + i * 589, y = P ? 450 + i * 205 : 350;
+      fade(p, () => {
+        card(cx, y + 40 * (1 - p), w, P ? 175 : 250);
+        text(name, cx + 44, y + 40 * (1 - p) + (P ? 88 : 74), 66, { weight: 800 });
+        const s = Easing.easeInOutCubic(clamp((T - mid("narr6", 0.74) - i * 0.18) / 0.7));
+        const lx = P ? cx + 520 : cx + 60, ly = P ? y + 105 : y + 170;
+        rect(lx, ly + 34, P ? 360 : 400, 5, 2, "#A8B0BA"); sign(lx, ly, 0.62, s);
+      });
+    });
+    const b = on(T, LN.narr7.s - 0.1, 0.5), y = P ? 1110 : 660, h = P ? 430 : 250;
+    fade(b, () => at(0, (1 - b) * 120, 1, 0, () => {
+      rect(x, y, st.W - 2 * x, h, 36, TEAL);
+      if (P) {
+        text("Nhưng xem ngữ cảnh", x + 50, y + 80, 52, { color: "#D5ECEA", weight: 600 });
+        text("execute a plan", x + 50, y + 195, 104, { color: "#fff", weight: 900, letterSpacing: -3 });
+        text("= thực hiện kế hoạch", x + 50, y + 325, 78, { color: YEL, weight: 800, letterSpacing: -2 });
+      } else {
+        text("Nhưng xem ngữ cảnh", x + 50, y + 62, 46, { color: "#D5ECEA", weight: 600 });
+        text("execute a plan", x + 50, y + 160, 100, { color: "#fff", weight: 900, letterSpacing: -3 });
+        text("= thực hiện kế hoạch", x + 810, y + 162, 78, { color: YEL, weight: 800, letterSpacing: -2 });
+      }
+    }));
+  },
+
+  rewrite(T) {
+    const P = st.isPortrait, W = st.W, H = st.H, t = T - SC.rewrite.s;
+    rect(0, 0, W, H, 0, "#F4EBD8");
+    oval(P ? 540 : 1480, P ? 1480 : 760, P ? 560 : 480, P ? 560 : 480, "#EBDDC0");
+    linh(T, P ? 540 : 1480, P ? 1330 : 590, P ? 1.4 : 1.3, { mood: "smile", look: P ? 0 : -0.6, say: talk("linh", T) });
+    const e = on(t, 0.1, 0.5), x = P ? 72 : 96, y = P ? 180 : 130, w = P ? 936 : 980, h = P ? 790 : 720, k = P ? 78 : 80;
+    fade(e, () => {
+      rect(x, y + (1 - e) * 60, w, h, 44, TEAL);
+      text("Gửi khách hàng", x + 54, y + 76, 42, { color: "#D5ECEA", weight: 600 });
+    });
+    // Lines type on in step with the voice
+    const rows = [["Please sign", 0, true], ["the agreement", 0.12], ["by Friday.", 0.27], ["Do not transfer", 0.5, true], ["any money yet.", 0.72]];
+    rows.forEach(([s, u, hot], i) => {
+      const n = Math.floor(clamp((T - mid("linh4", u)) / 0.5) * s.length);
+      if (n > 0) text(s.slice(0, n), x + 54, y + 195 + i * (P ? 116 : 106) + (i > 2 ? 34 : 0), k + (hot ? 10 : 0), { color: hot ? YEL : "#fff", weight: hot ? 900 : 600, letterSpacing: hot ? -2 : 0 });
+    });
+  },
+
+  cliff(T) {
+    const P = st.isPortrait, W = st.W, H = st.H, t = T - SC.cliff.s;
+    rect(0, 0, W, H, 0, BLUE);
+    P ? office(90, 1010, 900, 620) : office(1130, 90, 700, 640);
+    const s = T > LN.linh5.s - 0.1;
+    linh(T, P ? 560 : 1500, P ? 1370 : 610, P ? 1.45 : 1.25, { mood: "smile", look: s ? 0.7 : -0.6, tilt: s ? 0.09 * on(T, LN.linh5.s) : 0, say: talk("linh", T) });
+    const e = on(t, 0.3, 0.5), x = P ? 72 : 96, y = (P ? 170 : 130) - (1 - e) * 80, w = P ? 936 : 960, h = P ? 510 : 460;
+    fade(e, () => {
+      card(x, y, w, h); mailHead(x, y, w, "Email mới");
+      marked(["This offer is made", "*without prejudice*."], x + 54, y + (P ? 260 : 250), P ? 84 : 86, 120, on(T, mid("boss3", 0.55), 0.6));
+    });
+    const [bx, by, bw, bh, tx, ty] = P ? [72, 760, 760, 260, 420, 1100] : [96, 660, 800, 240, 1040, 770];
+    const end = on(T, LN.narr9.s - 0.1, 0.4);
+    if (end <= 0) popIn(T, LN.linh5.s - 0.1, tx, ty, () => {
+      bubble(bx, by, bw, bh, tx, ty, INK);
+      text("Là “không", bx + 52, by + bh / 2 - 44, 76, { color: "#fff", weight: 800 });
+      text("định kiến” ạ?", bx + 52, by + bh / 2 + 46, 76, { color: YEL, weight: 800 });
+    });
+    fade(end, () => {
+      rect(bx, by, P ? 936 : 860, bh, 36, RED);
+      text("Đúng hay sai?", bx + 52, by + bh / 2 - 48, 92, { color: "#fff", weight: 900, letterSpacing: -3 });
+      text("Xem ở tập 2", bx + 52, by + bh / 2 + 56, 64, { color: "#fff", weight: 700 });
+    });
+  },
+};
+
+const WIPE = 0.28;
+st.start((T) => {
+  let i = ORDER.findIndex((id) => T < SC[id].e);
+  if (i < 0) i = ORDER.length - 1;
+  const id = ORDER[i], t = T - SC[id].s;
   c.lineJoin = c.lineCap = "round";
-  st.useCamera({ t, zoom: 1.0 + 0.012 * smoothstep(0, SHOT, local), shake: i === 0 ? 7 * Math.exp(-local * 3) : 0 }, () => shots[i](local));
+  const draw = (k, time) => {
+    const len = SC[k].e - SC[k].s;
+    st.useCamera({ t: time, zoom: 1 + 0.018 * clamp((time - SC[k].s) / len), shake: k === "crisis" ? 7 * Math.exp(-(time - SC[k].s) * 2.5) : 0 }, () => scenes[k](time));
+  };
+  if (i > 0 && t < WIPE) { // the next scene slides over the last frame of the previous one
+    draw(ORDER[i - 1], SC[id].s - 0.001);
+    st.frameTexts.length = 0;
+    const x = st.W * (1 - Easing.easeOutCubic(t / WIPE));
+    c.save(); const p = new Path2D(); p.rect(x, 0, st.W, st.H); c.clip(p); c.translate(x, 0); draw(id, T); c.restore();
+  } else draw(id, T);
+  subtitle(T);
 });
 </script>
 </body>
