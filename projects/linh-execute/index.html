@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linh đi thực tập · Tập 1: Execute</title>
+</head>
+<body>
+<script type="module">
+import { ExplainerStage } from "/core/runtime/stage.js";
+import { TAU, Easing, clamp, spring, smoothstep } from "/core/runtime/motion.js";
+
+// Style frames: four key moments of the episode, 4 s each.
+const SHOT = 4;
+const st = new ExplainerStage({
+  id: "linh-execute", title: "Linh đi thực tập · Tập 1: Execute",
+  aspect: "9:16", duration: 16, fps: 30, bg: "#E4572E",
+  chapters: ["Sự cố", "Hôm trước", "Đố bạn", "Giải thích"]
+    .map((title, i) => ({ start: SHOT * i, end: SHOT * (i + 1), title })),
+  events: [[0.2, "radar_ping"], [0.9, "pop"], [4.1, "paper_flip"], [5.2, "marker"], [6.2, "pop"],
+    [8.2, "paper_flip"], [9, "sub_drop"], [12.3, "stamp"], [13.4, "chime"]]
+    .map(([t, sfx]) => ({ t, sfx, gain: 0.6 })),
+});
+const c = st.ctx;
+const INK = "#1D2433", PAPER = "#FFFDF7", RED = "#E4572E", YEL = "#FFC93C", BLUE = "#BFE0EA",
+  TEAL = "#0F6E6E", SKIN = "#F3C19B", SHADE = "#E2A57C";
+
+// ---------- drawing helpers ----------
+const at = (x, y, k, a, fn) => { c.save(); c.translate(x, y); c.rotate(a); c.scale(k, k); fn(); c.restore(); };
+const pop = (t) => clamp(spring(t, { stiffness: 220, damping: 18 }), 0, 1.15);
+function shape(d, fill, stroke, w = 5) {
+  const p = typeof d === "string" ? new Path2D(d) : d;
+  if (fill) { c.fillStyle = fill; c.fill(p); }
+  if (stroke) { c.strokeStyle = stroke; c.lineWidth = w; c.stroke(p); }
+}
+function rect(x, y, w, h, r, fill, stroke, lw) {
+  const p = new Path2D(); p.roundRect(x, y, w, h, r); shape(p, fill, stroke, lw);
+}
+function oval(x, y, rx, ry, fill, stroke, lw) {
+  const p = new Path2D(); p.ellipse(x, y, rx, ry, 0, 0, TAU); shape(p, fill, stroke, lw);
+}
+const text = (s, x, y, size, o = {}) =>
+  st.drawText(s, x, y, { size, color: INK, weight: 700, baseline: "middle", ...o });
+
+// Pre-broken lines; words wrapped in *asterisks* get a marker highlight that sweeps with p.
+function marked(lines, x, y, size, lh, p, o = {}) {
+  lines.forEach((ln, i) => {
+    const yy = y + i * lh;
+    let xx = x;
+    for (const part of ln.split(/(\*[^*]+\*)/).filter(Boolean)) {
+      const hot = part[0] === "*", s = hot ? part.slice(1, -1) : part, weight = hot ? 800 : (o.weight ?? 500);
+      c.save(); c.font = `normal ${weight} ${size.toFixed(1)}px Inter, sans-serif`;
+      const w = c.measureText(s).width; c.restore();
+      if (hot && p > 0) rect(xx - 10, yy - size * 0.62, (w + 20) * p, size * 1.22, 8, YEL);
+      if (s.trim()) text(s, xx, yy, size, { ...o, weight });
+      xx += w;
+    }
+  });
+}
+// Speech bubble with a tail pointing to (tx, ty)
+function bubble(x, y, w, h, tx, ty, fill = PAPER) {
+  if (tx > x + w) { // tail leaves from the right-hand side
+    const cy = clamp(ty, y + 80, y + h - 80);
+    shape(`M${x + w - 4} ${cy - 34}L${tx} ${ty}L${x + w - 4} ${cy + 34}Z`, fill);
+    rect(x, y, w, h, 40, fill);
+    return;
+  }
+  const bx = clamp(tx, x + 80, x + w - 80), by = ty > y ? y + h : y, side = ty > y ? -4 : 4;
+  shape(`M${bx - 34} ${by + side}L${tx} ${ty}L${bx + 34} ${by + side}Z`, fill);
+  rect(x, y, w, h, 40, fill);
+}
+
+// ---------- characters (origin = centre of the head) ----------
+function eyes(mood, t, look = 0) {
+  const blink = mood !== "shock" && Math.abs((t % 2.7) - 1.9) < 0.07;
+  for (const x of [-42, 42]) {
+    if (blink) { shape(`M${x - 13} 4h26`, null, INK, 6); continue; }
+    if (mood === "happy") { shape(`M${x - 16} 8Q${x} -16 ${x + 16} 8`, null, INK, 7); continue; }
+    if (mood === "shock") { oval(x, 0, 25, 27, "#fff", INK, 4); oval(x + look * 7, 2, 8, 9, INK); continue; }
+    oval(x + look * 5, 2, 10, 12, INK);
+  }
+}
+function mouth(mood) {
+  if (mood === "shock") { oval(0, 66, 19, 25, "#7A2A2A", INK, 4); shape("M-10 81Q0 72 10 81Q0 92 -10 81Z", "#E98074"); }
+  else if (mood === "happy") shape("M-30 50Q0 60 30 50Q24 86 0 86Q-24 86 -30 50Z", "#7A2A2A", INK, 4);
+  else if (mood === "smile") shape("M-24 56Q0 74 24 56", null, INK, 6);
+  else shape("M-18 62h36", null, INK, 6);
+}
+function linh(t, x, y, k, { mood = "smile", look = 0, tilt = 0, arm = null } = {}) {
+  at(x, y + Math.sin(t * 2.2) * 4, k, 0, () => {
+    // body: mustard blazer, white shirt, intern lanyard
+    shape("M-215 520Q-226 230 -150 186L-48 150H48L150 186Q226 230 215 520Z", YEL);
+    shape("M-52 146L0 262L52 146Z", "#fff");
+    shape("M-52 146L-92 170L-58 214L-74 236L0 330L74 236L58 214L92 170L52 146L0 262Z", "#EFAE1B");
+    shape("M-30 92V150Q0 182 30 150V92Z", SHADE);
+    shape("M-44 158Q-30 300 0 338Q30 300 44 158", null, TEAL, 9);
+    rect(-43, 336, 86, 104, 10, "#fff", TEAL, 6);
+    oval(0, 368, 14, 14, SKIN); rect(-24, 392, 48, 8, 4, INK); rect(-24, 410, 34, 7, 3, "#A8B0BA");
+    if (arm) arm();
+    c.save(); c.rotate(tilt);
+    // back hair, face, fringe
+    shape("M-134 96Q-160 -40 -110 -112Q-60 -166 0 -164Q60 -166 110 -112Q160 -40 134 96Q118 116 84 104H-84Q-118 116 -134 96Z", INK);
+    shape("M-100 -40Q-104 60 -62 98Q0 138 62 98Q104 60 100 -40Q60 -110 0 -110Q-60 -110 -100 -40Z", SKIN);
+    shape("M-112 -4Q-116 -104 -30 -134Q60 -150 104 -84Q118 -50 112 -4Q92 -34 84 -66Q30 -44 -30 -84Q-52 -44 -92 -40Q-104 -24 -112 -4Z", INK);
+    shape("M-72 -110Q-40 -138 6 -138", null, "#46516A", 9);
+    oval(-68, 42, 17, 11, "#EE9A80"); oval(68, 42, 17, 11, "#EE9A80");
+    eyes(mood, t, look); mouth(mood);
+    shape("M-4 26Q4 36 8 26", null, SHADE, 5);
+    if (mood === "shock") {
+      shape("M-66 -46L-26 -56M66 -46L26 -56", null, INK, 7);
+      shape("M118 -96Q98 -62 118 -52Q138 -62 118 -96Z", "#8FD3F0", INK, 4);
+    }
+    c.restore();
+  });
+}
+function client(t, x, y, k, mood = "happy") {
+  at(x, y + Math.sin(t * 2 + 1) * 4, k, 0, () => {
+    shape("M-225 520Q-236 226 -150 184L-50 152H50L150 184Q236 226 225 520Z", "#F1E4CB");
+    shape("M-54 148L0 236L54 148L84 172L28 262L0 236L-28 262L-84 172Z", "#D9C6A0");
+    shape("M-34 92V152Q0 190 34 152V92Z", "#CF9468");
+    oval(-108, 8, 17, 25, "#CF9468"); oval(108, 8, 17, 25, "#CF9468");
+    shape("M-104 -50Q-106 74 -58 106Q0 136 58 106Q106 74 104 -50Q60 -120 0 -120Q-60 -120 -104 -50Z", "#E3AD82");
+    shape("M-112 -14Q-126 -112 -50 -138Q40 -160 96 -108Q120 -74 112 -14Q98 -30 94 -62Q20 -92 -60 -72Q-92 -60 -96 -24Z", "#3B2F2F");
+    shape("M-62 -34Q-42 -46 -22 -36M22 -36Q42 -46 62 -34", null, "#3B2F2F", 8);
+    shape("M-4 24Q4 36 10 24", null, "#B97E54", 5);
+    eyes(mood, t); mouth(mood);
+    shape("M-36 48Q-18 30 0 42Q18 30 36 48Q16 54 0 50Q-16 54 -36 48Z", "#3B2F2F");
+  });
+}
+function hand(x, y, skin = SKIN) { oval(x, y, 40, 34, skin); for (const i of [0, 1, 2]) rect(x - 44, y - 30 + i * 21, 38, 17, 8, skin, SHADE, 3); }
+
+function contract(x, y, w, a, t) {
+  at(x, y, w / 420, a, () => {
+    rect(12, 14, 420, 540, 10, "#1D243333"); rect(0, 0, 420, 540, 10, PAPER);
+    text("AGREEMENT", 210, 62, 38, { align: "center", weight: 800 });
+    for (let i = 0; i < 7; i++) rect(46, 116 + i * 34, [328, 300, 328, 250, 328, 310, 190][i], 9, 4, "#D5D3CB");
+    const g = 0.5 + 0.5 * Math.sin(t * 6);
+    c.save(); c.setLineDash([14, 10]); rect(40, 386, 340, 116, 14, `rgba(228,87,46,${0.08 + 0.12 * g})`, RED, 6); c.restore();
+    text("Chưa có chữ ký", 210, 444, 34, { align: "center", color: "#B93A16", weight: 800 });
+  });
+}
+
+// ---------- shots ----------
+function crisis(t) {
+  const P = st.isPortrait, W = st.W, H = st.H;
+  rect(0, 0, W, H, 0, RED);
+  // Shock rays grow out from behind Linh's head
+  const cx = P ? 540 : 1390, cy = P ? 1230 : 500;
+  c.save(); c.globalAlpha = 0.5;
+  for (let i = 0; i < 18; i++) {
+    const a = (i / 18) * TAU + t * 0.05;
+    shape(`M${cx} ${cy}L${cx + 2200 * Math.cos(a)} ${cy + 2200 * Math.sin(a)}L${cx + 2200 * Math.cos(a + 0.17)} ${cy + 2200 * Math.sin(a + 0.17)}Z`, "#D3451D");
+  }
+  c.restore();
+  const buzz = Math.sin(t * 60) * 4 * (Math.sin(t * 5) > 0 ? 1 : 0);
+  linh(t, cx, cy, P ? 1.75 : 1.5, {
+    mood: "shock", look: -1, tilt: -0.05,
+    arm: () => at(-168 + buzz, 250, 1, -0.16, () => {
+      rect(-78, -140, 156, 276, 26, INK); rect(-66, -124, 132, 244, 14, "#fff");
+      oval(0, -62, 34, 34, RED); text("SẾP", 0, -61, 26, { align: "center", color: "#fff", weight: 800, decorative: true });
+      rect(-44, -12, 88, 10, 5, INK); rect(-30, 10, 60, 8, 4, "#A8B0BA");
+      oval(-30, 76, 21, 21, "#D33A2C"); oval(30, 76, 21, 21, "#2E9E5B");
+      shape("M70 58L190 150L150 262L52 116Z", "#EFAE1B");
+      hand(76, 84);
+    }),
+  });
+  const p = pop(t - 0.25);
+  if (p <= 0) return;
+  const [bx, by, bw, bh, tx, ty] = P ? [72, 190, 936, 560, 250, 900] : [96, 150, 860, 560, 1070, 560];
+  at(tx, ty, p, 0, () => { c.translate(-tx, -ty);
+    bubble(bx, by, bw, bh, tx, ty);
+    text("Sếp gọi", bx + 60, by + 78, 40, { color: "#B93A16" });
+    text("Linh! Sao khách", bx + 60, by + 190, 92, { weight: 800, letterSpacing: -2 });
+    text("đã chuyển", bx + 60, by + 304, 92, { weight: 800, letterSpacing: -2 });
+    text("2 tỷ rồi?!", bx + 60, by + 440, 150, { weight: 900, color: RED, letterSpacing: -4 });
+  });
+}
+
+function email(t) {
+  const P = st.isPortrait, W = st.W, H = st.H;
+  rect(0, 0, W, H, 0, BLUE);
+  // office wall: window with a skyline, desk edge
+  const wx = P ? 90 : 1130, wy = P ? 1010 : 90, ww = P ? 900 : 700, wh = P ? 620 : 640;
+  rect(wx, wy, ww, wh, 14, "#E9F6FA");
+  c.save(); const clip = new Path2D(); clip.rect(wx, wy, ww, wh); c.clip(clip);
+  [[0, .45], [.13, .62], [.3, .38], [.44, .7], [.6, .5], [.76, .8], [.9, .55]].forEach(([u, h]) =>
+    rect(wx + u * ww, wy + wh * (1 - h), ww * .13, wh, 0, "#CBE3EA"));
+  c.restore();
+  rect(wx, wy, ww, wh, 14, null, "#fff", 18); rect(wx + ww / 2 - 7, wy, 14, wh, 0, "#fff");
+
+  const sure = smoothstep(2, 2.3, t);
+  linh(t, P ? 560 : 1500, P ? 1420 : 610, P ? 1.45 : 1.25, { mood: sure > 0.5 ? "happy" : "smile", look: -0.6, tilt: 0.05 * sure });
+
+  const e = Easing.easeOutCubic(clamp(t / 0.6));
+  const x = P ? 72 : 96, y = (P ? 170 : 130) + (1 - e) * 60, w = P ? 936 : 960, h = P ? 610 : 480;
+  c.save(); c.globalAlpha = e;
+  rect(x + 10, y + 14, w, h, 28, "#1D243322"); rect(x, y, w, h, 28, PAPER);
+  oval(x + 92, y + 88, 42, 42, RED); text("S", x + 92, y + 90, 44, { align: "center", color: "#fff", weight: 800, decorative: true });
+  text("Sếp", x + 156, y + 70, 40, { weight: 800 });
+  text("Hôm trước, 16:45", x + 156, y + 114, 30, { color: "#5C6675", weight: 500 });
+  rect(x + 50, y + 156, w - 100, 3, 0, "#E4E1D8");
+  const hl = Easing.easeInOutCubic ? Easing.easeInOutCubic(clamp((t - 1.1) / 0.6)) : clamp((t - 1.1) / 0.6);
+  marked(P ? ["Please have", "the client *execute*", "the agreement", "by Friday."] : ["Please have the client", "*execute* the agreement", "by Friday."],
+    x + 54, y + (P ? 230 : 226), P ? 74 : 70, P ? 98 : 92, hl);
+  c.restore();
+
+  const p = pop(t - 2);
+  if (p > 0) {
+    const [bx, by, bw, bh, tx, ty] = P ? [72, 850, 760, 260, 400, 1180] : [96, 690, 860, 260, 1060, 780];
+    at(tx, ty, p, 0, () => { c.translate(-tx, -ty);
+      bubble(bx, by, bw, bh, tx, ty, INK);
+      text("Execute là", bx + 52, by + 82, 54, { color: "#fff", weight: 600 });
+      text("“thực hiện”! Dễ mà.", bx + 52, by + 170, 68, { color: YEL, weight: 800, maxWidth: bw - 100 });
+    });
+  }
+}
+
+function quiz(t) {
+  const P = st.isPortrait, W = st.W, H = st.H;
+  rect(0, 0, W, H, 0, TEAL);
+  const cx = P ? 730 : 1560, cy = P ? 1370 : 590;
+  oval(cx, cy + 40, P ? 420 : 400, P ? 420 : 400, "#1B8580");
+  const froze = Math.min(t, 1.2); // action freezes when the question lands
+  client(froze, cx, cy, P ? 1.3 : 1.25);
+  contract(P ? 80 : 760, P ? 960 : 400, P ? 400 : 390, -0.05, t);
+  // transfer receipt
+  const r = pop(t - 0.4);
+  if (r > 0) at(P ? 690 : 1500, P ? 1720 : 915, r, 0.02, () => {
+    rect(-310, -76, 620, 152, 30, PAPER);
+    oval(-236, 0, 42, 42, "#2E9E5B"); shape("M-256 0L-241 16L-214 -16", null, "#fff", 10);
+    text("Đã chuyển khoản", -172, -28, 32, { color: "#5C6675", weight: 600 });
+    text("2.000.000.000 ₫", -172, 24, 50, { weight: 800 });
+  });
+  const q = Easing.easeOutCubic(clamp((t - 1) / 0.45));
+  c.save(); c.globalAlpha = q;
+  const x = P ? 72 : 96, y = P ? 260 : 220;
+  text("Linh sai", x, y, P ? 170 : 150, { color: "#fff", weight: 900, letterSpacing: -5 });
+  text("ở đâu?", x, y + (P ? 180 : 160), P ? 170 : 150, { color: YEL, weight: 900, letterSpacing: -5 });
+  const left = clamp(5 - (t - 1.2) * 1.7, 0, 5), n = Math.max(1, Math.ceil(left));
+  const kx = P ? 172 : 206, ky = P ? 690 : 620, R = P ? 100 : 110;
+  oval(kx, ky, R, R, "#0A5252");
+  const arc = new Path2D(); arc.arc(kx, ky, R - 10, -TAU / 4, -TAU / 4 + TAU * (left / 5)); shape(arc, null, YEL, 20);
+  text(String(n), kx, ky + 4, 104, { align: "center", color: "#fff", weight: 900 });
+  text("Bạn có", kx + R + 40, ky - 32, 48, { color: "#D5ECEA", weight: 600 });
+  text("5 giây", kx + R + 40, ky + 30, 60, { color: "#fff", weight: 800 });
+  c.restore();
+}
+
+function answer(t) {
+  const P = st.isPortrait, W = st.W, H = st.H;
+  rect(0, 0, W, H, 0, "#F4EBD8");
+  const pw = P ? W : W / 2, ph = P ? 860 : H;
+  const a = Easing.easeOutCubic(clamp(t / 0.6)), b = Easing.easeOutCubic(clamp((t - 0.9) / 0.6));
+  // Top / left: execute = sign
+  rect(0, 0, pw, ph * (P ? a : 1), 0, YEL);
+  const x1 = P ? 72 : 96, y1 = P ? 250 : 220;
+  c.save(); c.globalAlpha = a;
+  text("execute", x1, y1, 150, { weight: 900, letterSpacing: -5 });
+  text("the agreement", x1, y1 + 112, 56, { weight: 500 });
+  text("= ký kết", x1, y1 + 226, 104, { weight: 900, color: "#B93A16", letterSpacing: -3 });
+  c.restore();
+  // signature draws itself
+  const sx = P ? 110 : 130, sy = P ? 730 : 760, s = Easing.easeOutCubic(clamp((t - 0.5) / 1.4));
+  rect(sx - 10, sy + 50, P ? 600 : 620, 6, 3, INK);
+  c.save(); c.lineCap = "round"; c.setLineDash([1900 * s, 4000]);
+  shape(`M${sx + 40} ${sy - 70}C${sx + 10} ${sy + 60} ${sx + 50} ${sy + 50} ${sx + 110} ${sy + 10}S${sx + 180} ${sy - 40} ${sx + 170} ${sy + 20}S${sx + 250} ${sy - 50} ${sx + 250} ${sy + 20}S${sx + 330} ${sy - 130} ${sx + 330} ${sy - 60}S${sx + 340} ${sy + 60} ${sx + 390} ${sy}S${sx + 480} ${sy - 20} ${sx + 540} ${sy - 30}`, null, "#1F3FA8", 11);
+  c.restore();
+  at(sx + (P ? 560 : 580), sy - 34, 1.15, 0.6, () => {
+    shape("M0 0L-20 -52H20Z", "#D9D4C6"); shape("M0 0L-7 -18H7Z", INK);
+    rect(-22, -270, 44, 220, 8, INK); rect(-22, -96, 44, 16, 0, RED);
+  });
+  // Bottom / right: perform = carry out
+  const x2 = P ? 72 : W / 2 + 96, y2 = P ? 1010 : 220;
+  c.save(); c.globalAlpha = b;
+  text("perform", x2, y2, 150, { weight: 900, letterSpacing: -5, color: TEAL });
+  text("the agreement", x2, y2 + 112, 56, { weight: 500 });
+  text("= thực hiện", x2, y2 + 226, 104, { weight: 900, color: TEAL, letterSpacing: -3 });
+  text("giao hàng, thanh toán…", x2, y2 + 326, 48, { weight: 500 });
+  // Obligations change hands: goods one way, money the other
+  const gx = P ? 250 : x2 + 150, gy = P ? 1540 : 800, m = Math.sin((t - 0.9) * 1.6) * 14;
+  at(gx + m, gy, P ? 1.15 : 1.2, 0, () => { rect(-95, -75, 190, 150, 8, "#C98B4E"); rect(-18, -75, 36, 150, 0, "#E8C08E"); });
+  at(gx + (P ? 540 : 480) - m, gy, P ? 1.15 : 1.2, 0, () => {
+    for (const i of [2, 1, 0]) rect(-105 + i * 10, -58 - i * 18, 200, 112, 10, i ? "#7DBE9A" : "#A6DBBC", TEAL, 5);
+    oval(-5, -2, 30, 30, null, TEAL, 6); text("₫", -5, 0, 38, { align: "center", color: TEAL, weight: 800, decorative: true });
+  });
+  const mid = gx + (P ? 270 : 240);
+  shape(`M${mid - 62} ${gy - 28}h110m-28 -26l30 26l-30 26M${mid + 62} ${gy + 42}h-110m28 -26l-30 26l30 26`, null, TEAL, 11);
+  c.restore();
+}
+
+const shots = [crisis, email, quiz, answer];
+st.start((t) => {
+  const i = Math.min(shots.length - 1, Math.floor(t / SHOT)), local = t - i * SHOT;
+  c.lineJoin = c.lineCap = "round";
+  st.useCamera({ t, zoom: 1.0 + 0.012 * smoothstep(0, SHOT, local), shake: i === 0 ? 7 * Math.exp(-local * 3) : 0 }, () => shots[i](local));
+});
+</script>
+</body>
+</html>
