@@ -5,6 +5,12 @@
     "boss": "en-US-AndrewMultilingualNeural",
     "client": "vi-VN-NamMinhNeural"
   },
+  "cast": {
+    "narrator": {"ref_text": "Hôm nay chúng ta sẽ cùng tìm hiểu một câu chuyện rất thú vị trong nghề luật. Chỉ một từ thôi, nhưng hiểu sai là mất cả tỷ đồng đấy. Các bạn đã sẵn sàng chưa?", "design": "A thirty-five-year-old man with a warm, deep, clear male voice, engaging documentary narrator, clean studio recording"},
+    "linh": {"ref_text": "Em chào anh chị ạ! Em là Linh, thực tập sinh mới của công ty. Em rất vui vì được làm việc cùng mọi người. Có việc gì anh chị cứ giao cho em nhé, em làm được hết ạ!", "design": "Cô gái trẻ 21 tuổi, giọng Hà Nội chuẩn, trong trẻo, tươi vui, nhanh nhẹn, hồn nhiên, thu âm phòng thu"},
+    "boss": {"ref_text": "Các em chú ý nhé. Hợp đồng này rất quan trọng, khách hàng đang chờ chúng ta trả lời. Phải đọc thật kỹ từng điều khoản, không được để sai một chữ nào.", "design": "A middle-aged man with a deep, low-pitched, firm male voice, serious and authoritative, clean studio recording"},
+    "client": {"ref_text": "Anh nghe đây em. Ừ, bên anh chuẩn bị xong hết rồi, chỉ chờ bên em thôi. Có gì cứ gọi cho anh nhé, anh lúc nào cũng sẵn sàng.", "design": "A cheerful fifty-year-old man with a low, slightly husky male voice, relaxed and friendly, clean studio recording"}
+  },
   "scenes": [
     { "id": "crisis", "lead": 0.5, "tail": 0.5 },
     { "id": "title", "lead": 0.7, "tail": 0.7 },
@@ -21,20 +27,20 @@
     { "id": "boss1", "scene": "crisis", "who": "boss", "say": "Linh! Sao khách đã chuyển hai tỷ rồi?!" },
     { "id": "linh1", "scene": "crisis", "who": "linh", "gap": 0.35, "say": "Ơ, thì sếp bảo em mà?" },
     { "id": "narr1", "scene": "title", "who": "narrator", "say": "Quay lại chiều hôm trước.", "cap": "Quay lại chiều hôm trước…" },
-    { "id": "boss2", "scene": "email", "who": "boss", "say": "Please have the client execute the agreement by Friday.", "cap": "Nhờ khách “execute” hợp đồng trước thứ Sáu nhé." },
-    { "id": "linh2", "scene": "email", "who": "linh", "gap": 0.6, "say": "Execute là thực hiện! Dễ mà." },
+    { "id": "boss2", "en": ["execute the agreement"], "scene": "email", "who": "boss", "say": "Please have the client execute the agreement by Friday.", "cap": "Nhờ khách “execute” hợp đồng trước thứ Sáu nhé." },
+    { "id": "linh2", "en": ["execute"], "scene": "email", "who": "linh", "gap": 0.6, "say": "Execute là thực hiện! Dễ mà." },
     { "id": "linh3", "scene": "call", "who": "linh", "say": "Anh ơi, mình thực hiện hợp đồng trước thứ Sáu nhé!" },
-    { "id": "client1", "scene": "call", "who": "client", "gap": 0.4, "say": "Ok em, anh chuyển tiền luôn." },
+    { "id": "client1", "scene": "call", "who": "client", "gap": 0.4, "say": "OK em, anh chuyển tiền luôn." },
     { "id": "narr2", "scene": "quiz", "who": "narrator", "say": "Khoan! Linh sai ở đâu? Bạn có năm giây." },
-    { "id": "narr3", "scene": "answer", "who": "narrator", "say": "Trong câu này, execute nghĩa là ký kết.", "cap": "Trong câu này, “execute” nghĩa là ký kết." },
-    { "id": "narr4", "scene": "answer", "who": "narrator", "gap": 0.6, "say": "Còn thực hiện nghĩa vụ trong hợp đồng thì thường dùng perform.", "cap": "Còn thực hiện nghĩa vụ trong hợp đồng | thì thường dùng “perform”." },
+    { "id": "narr3", "en": ["execute"], "scene": "answer", "who": "narrator", "say": "Trong câu này, execute nghĩa là ký kết.", "cap": "Trong câu này, “execute” nghĩa là ký kết." },
+    { "id": "narr4", "en": ["perform"], "scene": "answer", "who": "narrator", "gap": 0.6, "say": "Còn thực hiện nghĩa vụ trong hợp đồng thì thường dùng perform.", "cap": "Còn thực hiện nghĩa vụ trong hợp đồng | thì thường dùng “perform”." },
     { "id": "narr5", "scene": "risk", "who": "narrator", "say": "Khách đã chuyển hai tỷ, mà hợp đồng thì chưa ai ký. Rủi ro rất lớn!", "cap": "Khách đã chuyển 2 tỷ, | mà hợp đồng thì chưa ai ký. | Rủi ro rất lớn!" },
-    { "id": "narr6", "scene": "tip", "who": "narrator", "say": "Mẹo nhớ: khi execute đi với agreement, contract hay deed, hãy nghĩ ngay tới chữ ký.", "cap": "Mẹo nhớ: khi “execute” đi với | agreement, contract hay deed, | hãy nghĩ ngay tới chữ ký." },
-    { "id": "narr7", "scene": "tip", "who": "narrator", "gap": 0.5, "say": "Nhưng nhớ đọc ngữ cảnh: execute a plan vẫn là thực hiện kế hoạch.", "cap": "Nhưng nhớ đọc ngữ cảnh: | “execute a plan” vẫn là thực hiện kế hoạch." },
+    { "id": "narr6", "en": ["execute", "agreement", "contract", "deed"], "scene": "tip", "who": "narrator", "say": "Mẹo nhớ: khi execute đi với agreement, contract hay deed, hãy nghĩ ngay tới chữ ký.", "cap": "Mẹo nhớ: khi “execute” đi với | agreement, contract hay deed, | hãy nghĩ ngay tới chữ ký." },
+    { "id": "narr7", "en": ["execute a plan"], "scene": "tip", "who": "narrator", "gap": 0.5, "say": "Nhưng nhớ đọc ngữ cảnh: execute a plan vẫn là thực hiện kế hoạch.", "cap": "Nhưng nhớ đọc ngữ cảnh: | “execute a plan” vẫn là thực hiện kế hoạch." },
     { "id": "narr8", "scene": "rewrite", "who": "narrator", "say": "Đáng lẽ, Linh nên nhắn khách thế này.", "cap": "Đáng lẽ, Linh nên nhắn khách thế này:" },
-    { "id": "linh4", "scene": "rewrite", "who": "linh", "gap": 0.5, "say": "Please sign the agreement by Friday. Do not transfer any money yet.", "cap": "Anh vui lòng ký hợp đồng trước thứ Sáu. | Khoan chuyển tiền anh nhé." },
-    { "id": "boss3", "scene": "cliff", "who": "boss", "say": "This offer is made without prejudice." },
-    { "id": "linh5", "scene": "cliff", "who": "linh", "gap": 0.6, "say": "Without prejudice là... không định kiến ạ?" },
+    { "id": "linh4", "en": ["sign the agreement", "transfer"], "scene": "rewrite", "who": "linh", "gap": 0.5, "say": "Please sign the agreement by Friday. Do not transfer any money yet.", "cap": "Anh vui lòng ký hợp đồng trước thứ Sáu. | Khoan chuyển tiền anh nhé." },
+    { "id": "boss3", "en": ["without prejudice"], "scene": "cliff", "who": "boss", "say": "This offer is made without prejudice." },
+    { "id": "linh5", "en": ["without prejudice"], "scene": "cliff", "who": "linh", "gap": 0.6, "say": "Without prejudice là... không định kiến ạ?" },
     { "id": "narr9", "scene": "cliff", "who": "narrator", "gap": 0.5, "say": "Đúng hay sai? Hẹn bạn ở tập sau!", "cap": "Đúng hay sai? Hẹn bạn ở tập sau!" }
   ]
 }
