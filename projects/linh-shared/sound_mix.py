@@ -11,7 +11,8 @@ from scipy.ndimage import uniform_filter1d
 
 HERE, SHARED, SR = Path(sys.argv[1]).resolve(), Path(__file__).resolve().parent, 48000
 TL = json.loads(re.search(r"export default (.*);", (HERE / "timeline.js").read_text("utf-8")).group(1))
-FILES = {a["id"]: SHARED / "sound" / a["path"] for a in json.loads((SHARED / "sound" / "audio-selection.json").read_text("utf-8"))["assets"]}
+FILES = {a["id"]: d / a["path"] for d in (SHARED / "sound", HERE / "sound") if (d / "audio-selection.json").exists()  # shared, then the episode's own
+         for a in json.loads((d / "audio-selection.json").read_text("utf-8"))["assets"]}
 L, S, DUR = TL["lines"], TL["scenes"], TL["dur"]
 N = round(DUR * SR)
 s, e = (lambda i: L[i]["s"]), (lambda i: L[i]["e"])

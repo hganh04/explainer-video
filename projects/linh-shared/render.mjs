@@ -1,4 +1,5 @@
-// Mix audio and render both aspects: node projects/linh-shared/render.mjs <episode dir> [--mix-only]
+// Mix audio and render: node projects/linh-shared/render.mjs <episode dir> [--wide] [--mix-only]
+// The series is vertical, 9:16. --wide adds a 16:9 film.
 // Run build_audio.py first. Output lands in <episode>/out/. --mix-only puts a new mix on the films already rendered.
 import path from "node:path";
 import fs from "node:fs";
@@ -9,7 +10,7 @@ import { renderExplainer } from "../../core/render/render-video.mjs";
 
 const shared = path.dirname(fileURLToPath(import.meta.url)), here = path.resolve(process.argv[2]), out = (f) => path.join(here, "out", f);
 const { default: { dur: duration } } = await import(path.join(here, "timeline.js"));
-const films = [["9:16", "doc"], ["16:9", "ngang"]].map(([aspect, name]) => [aspect, out(`${path.basename(here)}-${name}.mp4`)]);
+const films = [["9:16", "doc"], ...(process.argv.includes("--wide") ? [["16:9", "ngang"]] : [])].map(([aspect, name]) => [aspect, out(`${path.basename(here)}-${name}.mp4`)]);
 
 execFileSync(resolvePythonBin(), [path.join(shared, "sound_mix.py"), here], { stdio: "inherit" });
 

@@ -1,0 +1,703 @@
+{
+  "schema_version": 1,
+  "purpose": "project_selected_audio",
+  "catalog_sha256": "83e5eae2452b5010e8b62eceeacefddfd28aba5fc85f976f788ddb9d3497fdf6",
+  "assets": [
+    {
+      "id": "bgm-meatball-parade",
+      "title": "Meatball Parade",
+      "kind": "music",
+      "category": "comedy",
+      "tags": [
+        "comedy",
+        "fast",
+        "bouncy"
+      ],
+      "recommended_use_zh": "快速喜剧追逐、越忙越乱、轻快蒙太奇",
+      "author": "Kevin MacLeod",
+      "source_id": "bgm-meatball-parade",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500014",
+      "path": "audio/music/bgm-meatball-parade.mp3",
+      "sha256": "05a8f9a7a5c3e4f7913f199ebdaf8b4231ed17c002575a717213c947d46df605",
+      "original_sha256": "05a8f9a7a5c3e4f7913f199ebdaf8b4231ed17c002575a717213c947d46df605",
+      "original_filename": "Meatball Parade.mp3",
+      "bytes": 6557551,
+      "duration": 204.85225,
+      "sample_rate": 44100,
+      "channels": 2,
+      "license": {
+        "id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence_paths": [
+          "licenses/CC-BY-4.0.txt",
+          "evidence/bgm-meatball-parade/official-record.json",
+          "evidence/bgm-meatball-parade/acquisition.json"
+        ],
+        "attribution_required": true,
+        "attribution": "\"Meatball Parade\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/\nSource: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500014\nLibrary copy: original MP3 unchanged. In a finished video, disclose actual edits/synchronization.",
+        "commercial_use": true,
+        "redistribution": true,
+        "modifications_allowed": true
+      },
+      "modifications": [],
+      "verified_at": "2026-11-14",
+      "qa": {
+        "decode": "pass"
+      },
+      "official_metadata": {
+        "length": "00:03:25",
+        "bpm": "150",
+        "instruments": "Drums, Bass, Ukulele, Trumpet, Trombone",
+        "feel": "Humorous, Bright, Bouncy",
+        "uploaded": "2015-02-07"
+      },
+      "roles": [
+        "comic-bed",
+        "meme-bed"
+      ],
+      "style_hints": [
+        "B5",
+        "B6"
+      ]
+    },
+    {
+      "id": "bgm-monkeys-spinning-monkeys",
+      "title": "Monkeys Spinning Monkeys",
+      "kind": "music",
+      "category": "meme",
+      "tags": [
+        "meme",
+        "comedy",
+        "bouncy"
+      ],
+      "recommended_use_zh": "荒诞日常、轻喜剧动作、轻松反转",
+      "author": "Kevin MacLeod",
+      "source_id": "bgm-monkeys-spinning-monkeys",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400011",
+      "path": "audio/music/bgm-monkeys-spinning-monkeys.mp3",
+      "sha256": "a5bb345c23849ad0786aa0bc5157a9f2d4039660fe00282e55754d475f36dc14",
+      "original_sha256": "a5bb345c23849ad0786aa0bc5157a9f2d4039660fe00282e55754d475f36dc14",
+      "original_filename": "Monkeys Spinning Monkeys.mp3",
+      "bytes": 5005207,
+      "duration": 125.0743,
+      "sample_rate": 44100,
+      "channels": 2,
+      "license": {
+        "id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence_paths": [
+          "licenses/CC-BY-4.0.txt",
+          "evidence/bgm-monkeys-spinning-monkeys/official-record.json",
+          "evidence/bgm-monkeys-spinning-monkeys/acquisition.json"
+        ],
+        "attribution_required": true,
+        "attribution": "\"Monkeys Spinning Monkeys\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/\nSource: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400011\nLibrary copy: original MP3 unchanged. In a finished video, disclose actual edits/synchronization.",
+        "commercial_use": true,
+        "redistribution": true,
+        "modifications_allowed": true
+      },
+      "modifications": [],
+      "verified_at": "2026-11-14",
+      "qa": {
+        "decode": "pass"
+      },
+      "official_metadata": {
+        "length": "00:02:05",
+        "bpm": "144",
+        "instruments": "Flutes, Violin, Viola, Cello",
+        "feel": "Bouncy, Bright, Humorous, Uplifting",
+        "uploaded": "2014-02-03"
+      },
+      "roles": [
+        "comic-bed",
+        "meme-bed"
+      ],
+      "style_hints": [
+        "B5",
+        "B6"
+      ]
+    },
+    {
+      "id": "bgm-local-forecast-elevator",
+      "title": "Local Forecast - Elevator",
+      "kind": "music",
+      "category": "awkward",
+      "tags": [
+        "awkward",
+        "ironic",
+        "jazzy"
+      ],
+      "recommended_use_zh": "尴尬等待、冷面反转；源文件刻意做成劣质电梯广播音色",
+      "author": "Kevin MacLeod",
+      "source_id": "bgm-local-forecast-elevator",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300012",
+      "path": "audio/music/bgm-local-forecast-elevator.mp3",
+      "sha256": "8c46b44e65324bc339fbbc3e770611d671f6c74a40f3ec8dd50332c082b25cc9",
+      "original_sha256": "8c46b44e65324bc339fbbc3e770611d671f6c74a40f3ec8dd50332c082b25cc9",
+      "original_filename": "Local Forecast - Elevator.mp3",
+      "bytes": 7570404,
+      "duration": 189.2049,
+      "sample_rate": 44100,
+      "channels": 2,
+      "license": {
+        "id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence_paths": [
+          "licenses/CC-BY-4.0.txt",
+          "evidence/bgm-local-forecast-elevator/official-record.json",
+          "evidence/bgm-local-forecast-elevator/acquisition.json"
+        ],
+        "attribution_required": true,
+        "attribution": "\"Local Forecast - Elevator\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/\nSource: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300012\nLibrary copy: original MP3 unchanged. In a finished video, disclose actual edits/synchronization.",
+        "commercial_use": true,
+        "redistribution": true,
+        "modifications_allowed": true
+      },
+      "modifications": [],
+      "verified_at": "2026-11-14",
+      "qa": {
+        "decode": "pass"
+      },
+      "official_metadata": {
+        "length": "00:03:09",
+        "bpm": "82",
+        "instruments": "Piano, Bass, Drum Kit, Electric Piano, Flute, Trumpet, Percussion, Guitar",
+        "feel": "Bouncy, Bright, Grooving",
+        "uploaded": "2013-02-02"
+      },
+      "roles": [
+        "comic-bed"
+      ],
+      "style_hints": [
+        "B5",
+        "B6"
+      ]
+    },
+    {
+      "id": "bgm-bit-quest",
+      "title": "Bit Quest",
+      "kind": "music",
+      "category": "8bit",
+      "tags": [
+        "8bit",
+        "adventure",
+        "bright"
+      ],
+      "recommended_use_zh": "像素冒险、探索、任务推进、游戏式解释",
+      "author": "Kevin MacLeod",
+      "source_id": "bgm-bit-quest",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500073",
+      "path": "audio/music/bgm-bit-quest.mp3",
+      "sha256": "6467ae09a7ed2e95e021031d230cfc71175b9081845d2778c2c0240feb8f3c94",
+      "original_sha256": "6467ae09a7ed2e95e021031d230cfc71175b9081845d2778c2c0240feb8f3c94",
+      "original_filename": "Bit Quest.mp3",
+      "bytes": 6147935,
+      "duration": 192.05225,
+      "sample_rate": 44100,
+      "channels": 2,
+      "license": {
+        "id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence_paths": [
+          "licenses/CC-BY-4.0.txt",
+          "evidence/bgm-bit-quest/official-record.json",
+          "evidence/bgm-bit-quest/acquisition.json"
+        ],
+        "attribution_required": true,
+        "attribution": "\"Bit Quest\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/\nSource: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500073\nLibrary copy: original MP3 unchanged. In a finished video, disclose actual edits/synchronization.",
+        "commercial_use": true,
+        "redistribution": true,
+        "modifications_allowed": true
+      },
+      "modifications": [],
+      "verified_at": "2026-11-14",
+      "qa": {
+        "decode": "pass"
+      },
+      "official_metadata": {
+        "length": "00:03:12",
+        "bpm": "100",
+        "instruments": "Synths, Percussion",
+        "feel": "Bouncy, Bright",
+        "uploaded": "2015-10-28"
+      },
+      "roles": [
+        "pixel-bed"
+      ],
+      "style_hints": [
+        "B7"
+      ]
+    },
+    {
+      "id": "bgm-cipher",
+      "title": "Cipher",
+      "kind": "music",
+      "category": "electronic",
+      "tags": [
+        "electronic",
+        "grooving",
+        "information"
+      ],
+      "recommended_use_zh": "知识解释、科技信息、工作流程、节奏蒙太奇",
+      "author": "Kevin MacLeod",
+      "source_id": "bgm-cipher",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100844",
+      "path": "audio/music/bgm-cipher.mp3",
+      "sha256": "d3d0614535a61d748e2fd8d5117fc4d781022a7624794802a2462d8af3fdd522",
+      "original_sha256": "d3d0614535a61d748e2fd8d5117fc4d781022a7624794802a2462d8af3fdd522",
+      "original_filename": "Cipher2.mp3",
+      "bytes": 9252699,
+      "duration": 231.26205,
+      "sample_rate": 44100,
+      "channels": 2,
+      "license": {
+        "id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence_paths": [
+          "licenses/CC-BY-4.0.txt",
+          "evidence/bgm-cipher/official-record.json",
+          "evidence/bgm-cipher/acquisition.json"
+        ],
+        "attribution_required": true,
+        "attribution": "\"Cipher\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/\nSource: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100844\nLibrary copy: original MP3 unchanged. In a finished video, disclose actual edits/synchronization.",
+        "commercial_use": true,
+        "redistribution": true,
+        "modifications_allowed": true
+      },
+      "modifications": [],
+      "verified_at": "2026-11-14",
+      "qa": {
+        "decode": "pass"
+      },
+      "official_metadata": {
+        "length": "00:03:51",
+        "bpm": "150",
+        "instruments": "Synths, Electric Piano, Percussion, Strings",
+        "feel": "Bright, Grooving, Uplifting",
+        "uploaded": "2011-07-29"
+      },
+      "roles": [
+        "information-bed"
+      ],
+      "style_hints": [
+        "B1",
+        "B2",
+        "B3",
+        "B5",
+        "B9"
+      ]
+    },
+    {
+      "id": "bgm-getting-it-done",
+      "title": "Getting it Done",
+      "kind": "music",
+      "category": "electronic",
+      "tags": [
+        "electronic",
+        "light-dance",
+        "clean"
+      ],
+      "recommended_use_zh": "干净电子节奏、操作步骤、效率与完成感",
+      "author": "Kevin MacLeod",
+      "source_id": "bgm-getting-it-done",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1800004",
+      "path": "audio/music/bgm-getting-it-done.mp3",
+      "sha256": "bc74076ec1c263f6ac4634403d0acc1ccc5d2e79f2d083243e00d236b547c15b",
+      "original_sha256": "bc74076ec1c263f6ac4634403d0acc1ccc5d2e79f2d083243e00d236b547c15b",
+      "original_filename": "Getting it Done.mp3",
+      "bytes": 6717193,
+      "duration": 209.841656,
+      "sample_rate": 44100,
+      "channels": 2,
+      "license": {
+        "id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence_paths": [
+          "licenses/CC-BY-4.0.txt",
+          "evidence/bgm-getting-it-done/official-record.json",
+          "evidence/bgm-getting-it-done/acquisition.json"
+        ],
+        "attribution_required": true,
+        "attribution": "\"Getting it Done\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/\nSource: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1800004\nLibrary copy: original MP3 unchanged. In a finished video, disclose actual edits/synchronization.",
+        "commercial_use": true,
+        "redistribution": true,
+        "modifications_allowed": true
+      },
+      "modifications": [],
+      "verified_at": "2026-11-14",
+      "qa": {
+        "decode": "pass"
+      },
+      "official_metadata": {
+        "length": "00:03:30",
+        "bpm": "135",
+        "instruments": "Synths, Drums",
+        "feel": "Bright, Grooving, Relaxed",
+        "uploaded": "2018-08-05"
+      },
+      "roles": [
+        "information-bed"
+      ],
+      "style_hints": [
+        "B1",
+        "B2",
+        "B3",
+        "B5",
+        "B9"
+      ]
+    },
+    {
+      "id": "bgm-jaunty-gumption",
+      "title": "Jaunty Gumption",
+      "kind": "music",
+      "category": "comedy",
+      "tags": [
+        "comedy",
+        "retro-game",
+        "upbeat"
+      ],
+      "recommended_use_zh": "90年代游戏式轻快喜剧、信息列举、利落动作",
+      "author": "Kevin MacLeod",
+      "source_id": "bgm-jaunty-gumption",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300017",
+      "path": "audio/music/bgm-jaunty-gumption.mp3",
+      "sha256": "844b9d89e1a48d51f04ce495db1ba743ee6c36856d0e39d43db393609bcb7aac",
+      "original_sha256": "844b9d89e1a48d51f04ce495db1ba743ee6c36856d0e39d43db393609bcb7aac",
+      "original_filename": "Jaunty Gumption.mp3",
+      "bytes": 4738790,
+      "duration": 118.413075,
+      "sample_rate": 44100,
+      "channels": 2,
+      "license": {
+        "id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence_paths": [
+          "licenses/CC-BY-4.0.txt",
+          "evidence/bgm-jaunty-gumption/official-record.json",
+          "evidence/bgm-jaunty-gumption/acquisition.json"
+        ],
+        "attribution_required": true,
+        "attribution": "\"Jaunty Gumption\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/\nSource: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300017\nLibrary copy: original MP3 unchanged. In a finished video, disclose actual edits/synchronization.",
+        "commercial_use": true,
+        "redistribution": true,
+        "modifications_allowed": true
+      },
+      "modifications": [],
+      "verified_at": "2026-11-14",
+      "qa": {
+        "decode": "pass"
+      },
+      "official_metadata": {
+        "length": "00:01:58",
+        "bpm": "146",
+        "instruments": "Marimba, Organ, Flutes, Synths, Percussion",
+        "feel": "Bouncy, Bright, Humorous, Uplifting",
+        "uploaded": "2013-02-26"
+      },
+      "roles": [
+        "comic-bed",
+        "meme-bed"
+      ],
+      "style_hints": [
+        "B5",
+        "B6"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "bgm-meatball-parade",
+      "title": "Meatball Parade",
+      "author": "Kevin MacLeod",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500014",
+      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Meatball%20Parade.mp3",
+      "license_id": "CC-BY-4.0",
+      "evidence_paths": [
+        "licenses/CC-BY-4.0.txt",
+        "evidence/bgm-meatball-parade/official-record.json",
+        "evidence/bgm-meatball-parade/acquisition.json"
+      ]
+    },
+    {
+      "id": "bgm-monkeys-spinning-monkeys",
+      "title": "Monkeys Spinning Monkeys",
+      "author": "Kevin MacLeod",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400011",
+      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Monkeys%20Spinning%20Monkeys.mp3",
+      "license_id": "CC-BY-4.0",
+      "evidence_paths": [
+        "licenses/CC-BY-4.0.txt",
+        "evidence/bgm-monkeys-spinning-monkeys/official-record.json",
+        "evidence/bgm-monkeys-spinning-monkeys/acquisition.json"
+      ]
+    },
+    {
+      "id": "bgm-local-forecast-elevator",
+      "title": "Local Forecast - Elevator",
+      "author": "Kevin MacLeod",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300012",
+      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Local%20Forecast%20-%20Elevator.mp3",
+      "license_id": "CC-BY-4.0",
+      "evidence_paths": [
+        "licenses/CC-BY-4.0.txt",
+        "evidence/bgm-local-forecast-elevator/official-record.json",
+        "evidence/bgm-local-forecast-elevator/acquisition.json"
+      ]
+    },
+    {
+      "id": "bgm-bit-quest",
+      "title": "Bit Quest",
+      "author": "Kevin MacLeod",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500073",
+      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Bit%20Quest.mp3",
+      "license_id": "CC-BY-4.0",
+      "evidence_paths": [
+        "licenses/CC-BY-4.0.txt",
+        "evidence/bgm-bit-quest/official-record.json",
+        "evidence/bgm-bit-quest/acquisition.json"
+      ]
+    },
+    {
+      "id": "bgm-cipher",
+      "title": "Cipher",
+      "author": "Kevin MacLeod",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100844",
+      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Cipher2.mp3",
+      "license_id": "CC-BY-4.0",
+      "evidence_paths": [
+        "licenses/CC-BY-4.0.txt",
+        "evidence/bgm-cipher/official-record.json",
+        "evidence/bgm-cipher/acquisition.json"
+      ]
+    },
+    {
+      "id": "bgm-getting-it-done",
+      "title": "Getting it Done",
+      "author": "Kevin MacLeod",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1800004",
+      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Getting%20it%20Done.mp3",
+      "license_id": "CC-BY-4.0",
+      "evidence_paths": [
+        "licenses/CC-BY-4.0.txt",
+        "evidence/bgm-getting-it-done/official-record.json",
+        "evidence/bgm-getting-it-done/acquisition.json"
+      ]
+    },
+    {
+      "id": "bgm-jaunty-gumption",
+      "title": "Jaunty Gumption",
+      "author": "Kevin MacLeod",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300017",
+      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Jaunty%20Gumption.mp3",
+      "license_id": "CC-BY-4.0",
+      "evidence_paths": [
+        "licenses/CC-BY-4.0.txt",
+        "evidence/bgm-jaunty-gumption/official-record.json",
+        "evidence/bgm-jaunty-gumption/acquisition.json"
+      ]
+    }
+  ],
+  "evidence_files": [
+    {
+      "path": "licenses/CC-BY-4.0.txt",
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+    },
+    {
+      "path": "evidence/bgm-meatball-parade/official-record.json",
+      "sha256": "ec89512b6d2ed65ab5f60c4f5dfd17fc8f4163dc4e1f20fde66b105aefc309ae"
+    },
+    {
+      "path": "evidence/bgm-meatball-parade/acquisition.json",
+      "sha256": "13782223478ec0d2785030a27ab8696a0511782560598eb469df9f66ba4ca2e8"
+    },
+    {
+      "path": "evidence/bgm-monkeys-spinning-monkeys/official-record.json",
+      "sha256": "3fac56ef4603fef314df945b1e91956f951ab1eec99d6473b27f13f86a1892bb"
+    },
+    {
+      "path": "evidence/bgm-monkeys-spinning-monkeys/acquisition.json",
+      "sha256": "0e1a97472b50da99d4ae4ec869b97634a9cfa721a03ea519a856438577e1e481"
+    },
+    {
+      "path": "evidence/bgm-local-forecast-elevator/official-record.json",
+      "sha256": "8e6414d263c227810459b0f0a10823c7c98f3895bbed24b799af460bc0bdf63a"
+    },
+    {
+      "path": "evidence/bgm-local-forecast-elevator/acquisition.json",
+      "sha256": "016c02afe612524a018b49b100e7b19e6f8c47ee0acde92890b9837ccc588be8"
+    },
+    {
+      "path": "evidence/bgm-bit-quest/official-record.json",
+      "sha256": "491d231411af9b2dc7a28cfedb4a60ed8de15ae332d5ca4b92d7e38cac45d631"
+    },
+    {
+      "path": "evidence/bgm-bit-quest/acquisition.json",
+      "sha256": "81c30573171571977fe896938b45da06999151ae9f8cb25417da3e8253adbda7"
+    },
+    {
+      "path": "evidence/bgm-cipher/official-record.json",
+      "sha256": "0dac600277df7947fbb3fe953ca8bc9185a742b0b0bd21cdb54e4333b7fe429a"
+    },
+    {
+      "path": "evidence/bgm-cipher/acquisition.json",
+      "sha256": "e57c5d1bf34404e23f6bb059347cbb8a14b60beccf71a0cc7cdab7e370bf9dc4"
+    },
+    {
+      "path": "evidence/bgm-getting-it-done/official-record.json",
+      "sha256": "e78926f3637b2d9dfd4e73d6bac12757955430db8c452588e4aa9a066db99ada"
+    },
+    {
+      "path": "evidence/bgm-getting-it-done/acquisition.json",
+      "sha256": "58e2ea9ad539234ccf7d289f325f165276a111b2e6a62202436f5dfed3873d02"
+    },
+    {
+      "path": "evidence/bgm-jaunty-gumption/official-record.json",
+      "sha256": "c219d6422c437d3df5297ce8e71084d09154f4bd264a2d7d13807a17f7347d29"
+    },
+    {
+      "path": "evidence/bgm-jaunty-gumption/acquisition.json",
+      "sha256": "e57585da2626e3bf397d3fc911eb576e3b83b9ab8ba2446b2e3712a071bfa71a"
+    }
+  ],
+  "required_credits_path": "CREDITS.md",
+  "files": [
+    {
+      "path": "audio/music/bgm-meatball-parade.mp3",
+      "sha256": "05a8f9a7a5c3e4f7913f199ebdaf8b4231ed17c002575a717213c947d46df605",
+      "bytes": 6557551,
+      "role": "audio"
+    },
+    {
+      "path": "licenses/CC-BY-4.0.txt",
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+      "bytes": 18657,
+      "role": "license_evidence"
+    },
+    {
+      "path": "evidence/bgm-meatball-parade/official-record.json",
+      "sha256": "ec89512b6d2ed65ab5f60c4f5dfd17fc8f4163dc4e1f20fde66b105aefc309ae",
+      "bytes": 883,
+      "role": "license_evidence"
+    },
+    {
+      "path": "evidence/bgm-meatball-parade/acquisition.json",
+      "sha256": "13782223478ec0d2785030a27ab8696a0511782560598eb469df9f66ba4ca2e8",
+      "bytes": 1115,
+      "role": "license_evidence"
+    },
+    {
+      "path": "audio/music/bgm-monkeys-spinning-monkeys.mp3",
+      "sha256": "a5bb345c23849ad0786aa0bc5157a9f2d4039660fe00282e55754d475f36dc14",
+      "bytes": 5005207,
+      "role": "audio"
+    },
+    {
+      "path": "evidence/bgm-monkeys-spinning-monkeys/official-record.json",
+      "sha256": "3fac56ef4603fef314df945b1e91956f951ab1eec99d6473b27f13f86a1892bb",
+      "bytes": 694,
+      "role": "license_evidence"
+    },
+    {
+      "path": "evidence/bgm-monkeys-spinning-monkeys/acquisition.json",
+      "sha256": "0e1a97472b50da99d4ae4ec869b97634a9cfa721a03ea519a856438577e1e481",
+      "bytes": 1162,
+      "role": "license_evidence"
+    },
+    {
+      "path": "audio/music/bgm-local-forecast-elevator.mp3",
+      "sha256": "8c46b44e65324bc339fbbc3e770611d671f6c74a40f3ec8dd50332c082b25cc9",
+      "bytes": 7570404,
+      "role": "audio"
+    },
+    {
+      "path": "evidence/bgm-local-forecast-elevator/official-record.json",
+      "sha256": "8e6414d263c227810459b0f0a10823c7c98f3895bbed24b799af460bc0bdf63a",
+      "bytes": 880,
+      "role": "license_evidence"
+    },
+    {
+      "path": "evidence/bgm-local-forecast-elevator/acquisition.json",
+      "sha256": "016c02afe612524a018b49b100e7b19e6f8c47ee0acde92890b9837ccc588be8",
+      "bytes": 1200,
+      "role": "license_evidence"
+    },
+    {
+      "path": "audio/music/bgm-bit-quest.mp3",
+      "sha256": "6467ae09a7ed2e95e021031d230cfc71175b9081845d2778c2c0240feb8f3c94",
+      "bytes": 6147935,
+      "role": "audio"
+    },
+    {
+      "path": "evidence/bgm-bit-quest/official-record.json",
+      "sha256": "491d231411af9b2dc7a28cfedb4a60ed8de15ae332d5ca4b92d7e38cac45d631",
+      "bytes": 859,
+      "role": "license_evidence"
+    },
+    {
+      "path": "evidence/bgm-bit-quest/acquisition.json",
+      "sha256": "81c30573171571977fe896938b45da06999151ae9f8cb25417da3e8253adbda7",
+      "bytes": 1054,
+      "role": "license_evidence"
+    },
+    {
+      "path": "audio/music/bgm-cipher.mp3",
+      "sha256": "d3d0614535a61d748e2fd8d5117fc4d781022a7624794802a2462d8af3fdd522",
+      "bytes": 9252699,
+      "role": "audio"
+    },
+    {
+      "path": "evidence/bgm-cipher/official-record.json",
+      "sha256": "0dac600277df7947fbb3fe953ca8bc9185a742b0b0bd21cdb54e4333b7fe429a",
+      "bytes": 700,
+      "role": "license_evidence"
+    },
+    {
+      "path": "evidence/bgm-cipher/acquisition.json",
+      "sha256": "e57c5d1bf34404e23f6bb059347cbb8a14b60beccf71a0cc7cdab7e370bf9dc4",
+      "bytes": 1077,
+      "role": "license_evidence"
+    },
+    {
+      "path": "audio/music/bgm-getting-it-done.mp3",
+      "sha256": "bc74076ec1c263f6ac4634403d0acc1ccc5d2e79f2d083243e00d236b547c15b",
+      "bytes": 6717193,
+      "role": "audio"
+    },
+    {
+      "path": "evidence/bgm-getting-it-done/official-record.json",
+      "sha256": "e78926f3637b2d9dfd4e73d6bac12757955430db8c452588e4aa9a066db99ada",
+      "bytes": 932,
+      "role": "license_evidence"
+    },
+    {
+      "path": "evidence/bgm-getting-it-done/acquisition.json",
+      "sha256": "58e2ea9ad539234ccf7d289f325f165276a111b2e6a62202436f5dfed3873d02",
+      "bytes": 1092,
+      "role": "license_evidence"
+    },
+    {
+      "path": "audio/music/bgm-jaunty-gumption.mp3",
+      "sha256": "844b9d89e1a48d51f04ce495db1ba743ee6c36856d0e39d43db393609bcb7aac",
+      "bytes": 4738790,
+      "role": "audio"
+    },
+    {
+      "path": "evidence/bgm-jaunty-gumption/official-record.json",
+      "sha256": "c219d6422c437d3df5297ce8e71084d09154f4bd264a2d7d13807a17f7347d29",
+      "bytes": 679,
+      "role": "license_evidence"
+    },
+    {
+      "path": "evidence/bgm-jaunty-gumption/acquisition.json",
+      "sha256": "e57585da2626e3bf397d3fc911eb576e3b83b9ab8ba2446b2e3712a071bfa71a",
+      "bytes": 1129,
+      "role": "license_evidence"
+    },
+    {
+      "path": "CREDITS.md",
+      "sha256": "1e455a58bd286d8bba24f4201222808791ee514574089b0b5d971c70479a82bc",
+      "bytes": 4046,
+      "role": "credits"
+    }
+  ]
+}

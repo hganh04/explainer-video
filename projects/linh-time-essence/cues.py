@@ -6,16 +6,17 @@ countdown = e("narr2") + 0.1
 late1, late2 = mid("narr5", 0.22) + 1.35, s("narr6") + 1.35  # the parcel stops past the deadline
 due = mid("narr8", 0.38)
 
+# None of these tracks is in episode 1 or 2; they live in this episode's own sound/ folder.
 # (track, film start, film end, track offset, fade in, fade out, level dB)
 MUSIC = [
-    ("bgm-scheming-weasel-faster", 0.0, e("linh1") + 0.14, 0.25, 0.02, 0.02, 0),
-    ("bgm-carefree", S["title"]["s"] + 0.1, pan, 0.2, 0.05, 0.02, 0),
-    ("bgm-sneaky-snitch", S["quiz"]["s"] + 0.35, S["answer"]["s"] - 0.1, 0.25, 0.1, 0.35, 0),
-    ("bgm-easy-lemon", S["answer"]["s"] + 0.1, S["law"]["s"] + 0.1, 0.3, 0.1, 0.35, -1),
-    ("bgm-marty-gots-a-plan", S["law"]["s"] + 0.15, S["tip"]["s"], 0.15, 0.2, 0.4, -1),
-    ("bgm-easy-lemon", S["tip"]["s"] + 0.05, S["poster"]["s"] + 0.05, 9.3, 0.3, 0.4, -1),
-    ("bgm-carefree", S["poster"]["s"] + 0.05, S["cliff"]["s"] + 0.2, 0.2, 0.1, 0.5, 1),
-    ("bgm-sneaky-snitch", S["cliff"]["s"] + 0.3, DUR, 0.25, 0.2, 1.2, 0),
+    ("bgm-meatball-parade", 0.0, e("linh1") + 0.14, 0.0, 0.01, 0.02, 0),                          # frantic
+    ("bgm-monkeys-spinning-monkeys", S["title"]["s"] + 0.1, pan, 0.0, 0.02, 0.02, 0),             # blissfully wrong
+    ("bgm-local-forecast-elevator", pan + 0.45, slam, 1.0, 0.1, 0.03, 0),                         # awkward lift music in the empty hall
+    ("bgm-bit-quest", S["quiz"]["s"] + 0.35, S["answer"]["s"] - 0.1, 0.0, 0.02, 0.35, -1),        # game show
+    ("bgm-cipher", S["answer"]["s"] + 0.1, S["law"]["s"] + 0.1, 13.1, 0.05, 0.4, -1),             # explaining
+    ("bgm-getting-it-done", S["law"]["s"] + 0.15, S["poster"]["s"], 0.0, 0.1, 0.4, -2),           # and putting it right
+    ("bgm-jaunty-gumption", S["poster"]["s"] + 0.05, S["cliff"]["s"] + 0.2, 1.4, 0.03, 0.5, 1),   # proud
+    ("bgm-bit-quest", S["cliff"]["s"] + 0.3, DUR, 0.0, 0.05, 1.2, -1),
 ]
 
 SW, K, RPG, ST = "artisticdude-swishes-swish-", "kenney-interface-", "kenney-rpg-", "owlish-home-202-paper-stationery-stationery-"
