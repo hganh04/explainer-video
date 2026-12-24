@@ -15,22 +15,10 @@ const { dur: DUR, scenes: SC, lines: LN, envFps } = TL;
 const ORDER = Object.keys(SC);
 const CHAPTER = { crisis: "Sự cố", title: "Hôm trước", quiz: "Đố bạn", answer: "Giải thích", tip: "Mẹo nhớ", cliff: "Tập sau" };
 const chapterIds = Object.keys(CHAPTER);
-const ev = (t, sfx, gain = 0.5) => ({ t: Math.max(0, t), sfx, gain });
 const st = new ExplainerStage({
   id: "linh-execute", title: "Linh đi thực tập · Tập 1: Execute",
-  aspect: "9:16", duration: DUR, fps: 30, bg: "#E4572E", bgm: "bento_warm",
+  aspect: "9:16", duration: DUR, fps: 30, bg: "#E4572E",
   chapters: chapterIds.map((id, i) => ({ start: SC[id].s, end: i + 1 < chapterIds.length ? SC[chapterIds[i + 1]].s : DUR, title: CHAPTER[id] })),
-  events: [
-    ev(0.05, "sub_drop", 0.5), ...ORDER.slice(1).map((id) => ev(SC[id].s, "whoosh", 0.32)),
-    ev(LN.linh1.s - 0.1, "pop"), ev(LN.narr1.s - 0.4, "stamp", 0.4), ev(SC.email.s + 0.2, "paper_flip"),
-    ev(LN.boss2.s + 0.6, "marker", 0.4), ev(LN.linh2.s - 0.1, "pop"), ev(LN.linh3.s - 0.1, "pop"), ev(LN.client1.s - 0.1, "pop"),
-    ev(LN.client1.e + 0.15, "chime"), ev(LN.client1.e + 1.1, "sub_drop"),
-    ...[0, 1, 2, 3, 4].map((i) => ev(LN.narr2.e + 0.1 + i, "data_tick", 0.6)), ev(LN.narr2.e + 5.1, "chime"),
-    ev(LN.narr3.s + 0.6, "marker", 0.4), ev(LN.narr4.s, "pop"), ev(LN.narr5.s + 0.3, "stamp", 0.4), ev(mid("narr5", 0.42), "stamp", 0.5),
-    ...[0.36, 0.51, 0.65].map((u) => ev(mid("narr6", u), "marker", 0.35)), ev(LN.narr7.s, "paper_flip"),
-    ev(LN.narr8.s + 0.2, "pop"), ev(LN.linh4.s, "keystroke", 0.4), ev(LN.linh4.s + 1, "keystroke", 0.4), ev(mid("linh4", 0.55), "keystroke", 0.4),
-    ev(SC.cliff.s + 0.3, "chime"), ev(LN.linh5.s - 0.1, "pop"), ev(LN.narr9.s, "riser", 0.35),
-  ],
 });
 const c = st.ctx;
 function mid(id, u) { return LN[id].s + (LN[id].e - LN[id].s) * u; }
