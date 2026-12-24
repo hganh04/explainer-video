@@ -18,5 +18,13 @@
   "opp": {
     "design": "A forty-year-old woman with a cool, sharp, confident female voice, a shrewd lawyer, clean studio recording",
     "ref_text": "Chào anh, tôi là luật sư của bên nguyên đơn. Tôi đã đọc rất kỹ hồ sơ rồi. Nếu bên anh không đưa ra được chứng cứ, thì chúng ta sẽ gặp nhau ở tòa."
+  },
+  "khoa": {
+    "ref_text": "Chào mọi người, mình là Khoa, sinh viên năm hai. Hôm nay tụi mình có nhiều việc lắm nha. Ai rảnh thì qua phụ mình một tay, xong sớm rồi cùng đi ăn!",
+    "design": "A twenty-year-old male university student with a bright, energetic, friendly young male voice, upbeat, clean studio recording"
+  },
+  "carter": {
+    "ref_text": "Good morning, this is David Carter speaking. Thank you for your email. We have reviewed the order, and we would like to confirm the details with your team today.",
+    "design": "A fifty-year-old American businessman with a deep, calm, firm male voice, native American English accent, clean studio recording"
   }
 }

@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linh đi thực tập · Tập 3: Time is of the essence</title>
+</head>
+<body>
+<script type="module">
+import TL from "./timeline.js";
+import { TAU, Easing, clamp } from "/core/runtime/motion.js";
+import { episode } from "/projects/linh-shared/kit.js";
+
+const { st, c, SC, LN, mid, talk, INK, PAPER, RED, YEL, BLUE, TEAL, at, pop, shape, rect, oval, text, marked, bubble,
+  linh, khoa, minh, carter, dueLogo, DUE, on, fade, popIn, card, strike, badge, run } = episode(TL, {
+  id: "linh-time-essence", title: "Linh đi thực tập · Tập 3: Time is of the essence",
+  chapters: { crisis: "Sự cố", title: "Tuần trước", quiz: "Đố bạn", answer: "Giải thích", law: "Luật Việt Nam", tip: "Mẹo nhớ", cliff: "Tập sau" },
+});
+const NAVY = "#24406B", GREY = "#5C6675";
+const Linh = (t, x, y, k, o) => linh(t, x, y, k, { outfit: "due", ...o });
+
+// ---------- props ----------
+function box(x, y, w, label = true) { // origin = top left
+  const h = w * 0.72;
+  rect(x, y, w, h, 8, "#C98D4E"); rect(x, y, w, h * 0.2, 8, "#B57A3D"); rect(x + w * 0.42, y, w * 0.16, h, 0, "#E6C290");
+  if (label) { rect(x + w * 0.08, y + h * 0.42, w * 0.84, h * 0.44, 6, PAPER); text("ÁO SỰ KIỆN", x + w / 2, y + h * 0.65, w * 0.125, { align: "center", weight: 800, decorative: true }); }
+}
+function calendar(x, y, w, day, no, late) {
+  const h = w * 0.98;
+  rect(x + 8, y + 12, w, h, 26, "#1D243333"); rect(x, y, w, h, 26, PAPER);
+  c.save(); const p = new Path2D(); p.roundRect(x, y, w, h * 0.32, [26, 26, 0, 0]); shape(p, late ? RED : DUE.green); c.restore();
+  text(day, x + w / 2, y + h * 0.17, w * 0.165, { align: "center", color: "#fff", weight: 900 });
+  text(String(no), x + w / 2, y + h * 0.67, w * 0.48, { align: "center", weight: 900, color: late ? "#B93A16" : INK });
+}
+// The school tower seen through a window
+function campus(x, y, w, h) {
+  rect(x, y, w, h, 14, "#E9F6FA");
+  c.save(); const clip = new Path2D(); clip.rect(x, y, w, h); c.clip(clip);
+  rect(x + w * 0.04, y + h * 0.5, w * 0.3, h, 0, "#CBE3EA");
+  tower(x + w * 0.62, y + h * 0.1, w * 0.3, h, "#B5D6E2", "#E9F6FA");
+  for (const [u, r] of [[0.06, 0.1], [0.24, 0.075], [0.42, 0.095], [0.98, 0.1]]) oval(x + u * w, y + h, r * w, r * w * 1.3, "#A9D6B4");
+  c.restore();
+  rect(x, y, w, h, 14, null, "#fff", 18); rect(x + w / 2 - 7, y, 14, h, 0, "#fff");
+}
+function tower(x, y, w, h, wall, glass) {
+  shape(`M${x} ${y + w * 0.16}L${x + w} ${y}V${y + h}H${x}Z`, wall);
+  for (let r = 0; r * w * 0.2 < h; r++) for (let i = 0; i < 4; i++) rect(x + w * (0.1 + i * 0.21), y + w * (0.3 + r * 0.2), w * 0.15, w * 0.11, 2, glass);
+}
+function dueSky(P) { // the school's blue-to-green poster ground, with its tower
+  const g = c.createLinearGradient(0, st.H, st.W, 0); g.addColorStop(0, "#0B5CAD"); g.addColorStop(0.5, "#0A9A7C"); g.addColorStop(1, "#06B04D");
+  c.fillStyle = g; c.fillRect(-60, -60, st.W + 120, st.H + 120);
+  fade(0.16, () => tower(P ? 640 : 1330, P ? 240 : 60, P ? 420 : 470, 2000, "#fff", "#0A9A7C"));
+}
+function mail(x, y, w, h, { name, mark, color, sub }) {
+  card(x, y, w, h);
+  oval(x + 92, y + 88, 42, 42, color); text(mark, x + 92, y + 90, 44, { align: "center", color: "#fff", weight: 800, decorative: true });
+  text(name, x + 156, y + 68, 40, { weight: 800 }); text(sub, x + 156, y + 114, 30, { color: GREY, weight: 500 });
+  rect(x + 50, y + 156, w - 100, 3, 0, "#E4E1D8");
+}
+function stamp(x, y, k, p, s) {
+  if (p <= 0) return;
+  at(x, y, k * (1 + 1.4 * (1 - p)), -0.13, () => fade(clamp(p * 2), () => {
+    c.save(); c.font = "normal 900 92px Inter, sans-serif"; const w = c.measureText(s).width + 70; c.restore();
+    rect(-w / 2, -72, w, 144, 18, "#FFFDF7E6", RED, 12); text(s, 0, 4, 92, { align: "center", color: RED, weight: 900 });
+  }));
+}
+
+run({
+  crisis(T) {
+    const P = st.isPortrait, W = st.W, H = st.H, cx = P ? 700 : 1500, cy = P ? 1250 : 560;
+    rect(-40, -40, W + 80, H + 80, 0, DUE.deep);
+    fade(0.55, () => {
+      for (let i = 0; i < 18; i++) {
+        const a = (i / 18) * TAU + T * 0.05;
+        shape(`M${cx} ${cy}L${cx + 2200 * Math.cos(a)} ${cy + 2200 * Math.sin(a)}L${cx + 2200 * Math.cos(a + 0.17)} ${cy + 2200 * Math.sin(a + 0.17)}Z`, "#094C92");
+      }
+    });
+    const reply = T >= LN.linh1.s - 0.1, k = P ? 1.3 : 1.3, run = 1 - on(T, 0, 0.45);
+    const kx = (P ? 265 : 1130) - 420 * run, ky = P ? 1330 : 640;
+    Linh(T, P ? 775 : 1590, P ? 1290 : 590, k, { mood: "shock", look: -0.8, tilt: reply ? 0.04 : -0.05, say: talk("linh", T) });
+    khoa(T, kx, ky, k, { mood: "shock", look: 0.8, tilt: 0.05, say: talk("khoa", T), armL: "down", armR: [70, -18] });
+    // his phone: the order is cancelled
+    at(kx + (P ? 352 : 352), ky + (P ? 400 : 400) + Math.sin(T * 40) * 2 * talk("khoa", T), k * 0.9, 0.1, () => {
+      rect(-74, -150, 148, 262, 24, INK); rect(-62, -134, 124, 232, 14, "#fff");
+      oval(0, -72, 34, 34, RED); shape("M-13 -85L13 -59M13 -85L-13 -59", null, "#fff", 9);
+      text("HỦY", 0, -8, 38, { align: "center", weight: 900, color: RED, decorative: true });
+      rect(-40, 28, 80, 9, 4, "#A8B0BA"); rect(-28, 48, 56, 9, 4, "#D5D9DF");
+      for (const i of [0, 1, 2]) rect(-88, 0 + i * 24, 34, 19, 9, "#E9B48A", "#CF9468", 3);
+    });
+    const [bx, by, bw, bh, tx, ty] = P ? [72, 200, 936, 560, 265, 1080] : [80, 120, 790, 540, 1000, 560];
+    if (!reply) at(tx, ty, T < 0.4 ? 0.9 + 0.1 * pop(T) : 1, 0, () => { c.translate(-tx, -ty);
+      bubble(bx, by, bw, bh, tx, ty);
+      text("Linh ơi!", bx + 60, by + 90, P ? 62 : 56, { color: DUE.deep, weight: 800 });
+      text("Khách hủy cả", bx + 60, by + 205, P ? 100 : 92, { weight: 800, letterSpacing: -2 });
+      text("300 áo rồi!", bx + 60, by + 385, P ? 156 : 138, { weight: 900, color: RED, letterSpacing: -5, maxWidth: bw - 110 });
+    });
+    else {
+      const [x, y, w, h, ax, ay] = P ? [148, 330, 860, 400, 775, 1000] : [560, 60, 900, 250, 1560, 395];
+      popIn(T, LN.linh1.s - 0.1, ax, ay, () => {
+        bubble(x, y, w, h, ax, ay, INK);
+        text("Ơ, mình chỉ trễ", x + 60, y + (P ? 135 : 82), P ? 98 : 76, { color: "#fff", weight: 800, letterSpacing: -2 });
+        text("có một ngày mà?", x + 60, y + (P ? 265 : 176), P ? 98 : 86, { color: YEL, weight: 800, letterSpacing: -2, maxWidth: w - 110 });
+      });
+    }
+  },
+
+  title(T) {
+    const P = st.isPortrait, t = T - SC.title.s;
+    rect(0, 0, st.W, st.H, 0, YEL);
+    oval(P ? 540 : 1430, P ? 1480 : 760, P ? 560 : 520, P ? 560 : 520, "#FFDB73");
+    Linh(T, P ? 540 : 1430, P ? 1290 : 540, P ? 1.55 : 1.45, { mood: "happy", look: P ? 0 : -0.6, armR: t > 0.5 ? "fist" : "down" });
+    const x = P ? 72 : 96, y = P ? 280 : 270, a = on(t, 0.15), yy = y + (P ? 350 : 340);
+    fade(a, () => ["Linh đi", "thực tập"].forEach((s, i) => text(s, x - (1 - a) * 80, y + i * (P ? 185 : 175), P ? 180 : 170, { weight: 900, letterSpacing: -6 })));
+    fade(on(t, 0.4), () => { rect(x, yy - 56, 850, 112, 20, INK); text("Tập 3: time is of the essence", x + 425, yy + 2, 60, { align: "center", color: YEL, weight: 800, maxWidth: 800 }); });
+    fade(on(t, 0.7), () => { dueLogo(x + 66, yy + 165, 0.62, true); text("cùng sinh viên DUE", x + 155, yy + 168, 58, { weight: 800, letterSpacing: -1 }); });
+  },
+
+  email(T) {
+    const P = st.isPortrait, t = T - SC.email.s;
+    rect(0, 0, st.W, st.H, 0, BLUE);
+    P ? campus(90, 1010, 900, 620) : campus(1130, 90, 700, 640);
+    const m2 = LN.linh2.s + (LN.linh2.e - LN.linh2.s) * 0.42, m3 = mid("linh2", 0.63), wow = on(T, m2, 0.3);
+    Linh(T, P ? 560 : 1500, P ? 1370 : 610, P ? 1.45 : 1.25, { mood: T > m2 ? "happy" : "smile", look: -0.6, tilt: 0.05 * wow, say: talk("linh", T), armR: T > m3 ? "fist" : "down" });
+    const e = on(t, 0.1, 0.6), x = P ? 72 : 96, y = (P ? 170 : 130) + (1 - e) * 60, w = P ? 936 : 960, h = P ? 560 : 500;
+    fade(e, () => {
+      mail(x, y, w, h, { name: "Mr. Carter", mark: "C", color: NAVY, sub: "Tuần trước · Đặt 300 áo sự kiện" });
+      marked(["Please deliver", "on Monday.", "*Time is of the essence*."], x + 54, y + (P ? 240 : 232), 70, P ? 110 : 104, on(T, mid("carter1", 0.5), 0.7));
+    });
+    const [bx, by, bw, bh, tx, ty] = P ? [72, 800, 860, 260, 420, 1135] : [96, 690, 900, 260, 1090, 790];
+    const say = (a, b, t0) => popIn(T, t0, tx, ty, () => {
+      bubble(bx, by, bw, bh, tx, ty, INK);
+      text(a, bx + 52, by + 82, 62, { color: "#fff", weight: 700 }); text(b, bx + 52, by + 174, 78, { color: YEL, weight: 800, maxWidth: bw - 100 });
+    });
+    T > m3 ? say("Vậy trễ một hôm", "chắc không sao đâu!", m3) : say("Thời gian là “tinh hoa”?", "Nên thơ ghê!", LN.linh2.s - 0.1);
+  },
+
+  // Monday's page turns to Tuesday; the students arrive, the camera pans on to an empty hall
+  ship(T) {
+    const P = st.isPortrait, t = T - SC.ship.s, W = st.W, H = st.H;
+    const pan = Easing.easeInOutCubic(clamp((T - LN.khoa2.e - 0.15) / 0.8)), floor = P ? 1500 : 860;
+    c.save(); c.translate(-W * pan, 0);
+    rect(-60, -60, W * 2 + 120, H + 120, 0, "#F4EBD8"); rect(-60, floor, W * 2 + 120, H, 0, "#DCC9A4");
+    // left: the arrival
+    if (pan < 1) {
+      const turn = on(t, 0.45, 0.35), px = P ? 330 : 96, py = P ? 170 : 130, pw = P ? 420 : 340;
+      calendar(px, py, pw, "THỨ BA", 9, true);
+      if (turn < 1) at(px, py, 1, 0, () => { c.translate(0, -30 * turn); c.scale(1, 1 - turn); calendar(0, 0, pw, "THỨ HAI", 8, false); });
+      const inn = 1 - Easing.easeOutCubic(clamp((t - 0.5) / 0.7)), hop = Math.abs(Math.sin(t * 8)) * 26 * inn, off = -W * inn, k = P ? 1.05 : 0.95;
+      minh(T, off + (P ? 235 : 830), (P ? 1190 : 540) - hop, k * 0.92, { mood: "happy", look: 0.6, armL: "hold", armR: "hold" });
+      Linh(T, off + (P ? 850 : 1640), (P ? 1190 : 540) - hop, k * 0.92, { mood: "happy", look: -0.4, armL: "hold", armR: "hold" });
+      khoa(T, off + (P ? 540 : 1235), (P ? 1250 : 570) - hop, k, { mood: "happy", say: talk("khoa", T), armL: "hold", armR: "hold" });
+      const bw = P ? 270 : 270, bys = (P ? 1500 : 830) - hop;
+      box(off + (P ? 100 : 695), bys - 20, bw); box(off + (P ? 715 : 1505), bys - 20, bw); box(off + (P ? 395 : 1090), bys + 20, bw * 1.08);
+      const [x, y, w, h, ax, ay] = P ? [130, 660, 820, 210, 540, 1040] : [560, 110, 760, 190, 1200, 390];
+      popIn(T, LN.khoa2.s - 0.1, ax, ay, () => {
+        bubble(x, y, w, h, ax, ay, INK);
+        text("Áo tới rồi đây ạ!", x + w / 2, y + h / 2 + 3, P ? 92 : 80, { align: "center", color: YEL, weight: 900, letterSpacing: -2 });
+      });
+    }
+    // right: the hall, a day after the event
+    if (pan > 0) at(W, 0, 1, 0, () => {
+      const sx = P ? 90 : 80, sw = P ? 900 : 940, sy = P ? 700 : 400;
+      rect(sx, sy, sw, P ? 330 : 280, 10, "#C9B78F"); shape(`M${sx + 30} ${sy + 44}Q${sx + sw / 2} ${sy + 130} ${sx + sw - 30} ${sy + 44}`, null, "#8E7B52", 5);
+      at(sx + sw * 0.37, sy + (P ? 185 : 150), 1, -0.05, () => { rect(-sw * 0.33, -58, sw * 0.66, 116, 8, NAVY); text("EVENT · MONDAY", 0, 3, 58, { align: "center", color: "#fff", weight: 900 }); });
+      for (const [u, a] of [[0.08, 0], [0.24, 0.1], [0.42, -1.45]]) at(sx + sw * u + 60, floor + 60, P ? 1.1 : 1, a, () => { // chairs left behind
+        rect(-46, -150, 14, 210, 5, "#7A6640"); rect(-46, -60, 92, 16, 5, "#A48B58"); rect(32, -60, 14, 120, 5, "#7A6640"); rect(-46, -150, 60, 74, 8, "#A48B58"); });
+      for (const [u, v, col] of [[.1, 1.1, RED], [.33, 1.16, YEL], [.5, 1.07, DUE.green], [.62, 1.14, "#4C8FD0"], [.88, 1.1, RED]]) at(u * W, floor * v, 1, u * 9, () => rect(-14, -7, 28, 14, 3, col));
+      carter(T, P ? 730 : 1470, P ? 1240 : 560, P ? 1.25 : 1.3, { look: -0.6, tilt: -0.02, say: talk("carter", T) });
+      const [x, y, w, h, ax, ay] = P ? [72, 200, 936, 400, 850, 985] : [80, 90, 1000, 270, 1240, 470];
+      popIn(T, LN.carter2.s - 0.1, ax, ay, () => {
+        bubble(x, y, w, h, ax, ay);
+        text("The event was", x + 56, y + (P ? 125 : 85), P ? 88 : 72, { weight: 700, letterSpacing: -2 });
+        text("yesterday.", x + 56, y + (P ? 265 : 185), P ? 150 : 118, { weight: 900, color: "#B93A16", letterSpacing: -5 });
+      });
+      stamp(P ? 345 : 560, P ? 1455 : 800, P ? 0.8 : 1, clamp((T - LN.carter2.e - 0.1) / 0.18), "TERMINATED");
+    });
+    c.restore();
+  },
+
+  quiz(T) {
+    const P = st.isPortrait, t = T - SC.quiz.s, go = LN.narr2.e + 0.1;
+    rect(0, 0, st.W, st.H, 0, TEAL);
+    oval(P ? 760 : 1570, P ? 1430 : 650, 410, 410, "#1B8580");
+    Linh(T, P ? 770 : 1580, P ? 1330 : 560, P ? 1.25 : 1.25, { mood: "shock", look: -0.7 });
+    // the order sheet holds the clue
+    at(P ? 72 : 800, P ? 930 : 330, P ? 1 : 1.02, -0.04, () => {
+      rect(12, 14, 470, 560, 14, "#1D243344"); rect(0, 0, 470, 560, 14, PAPER);
+      text("ĐƠN HÀNG", 40, 66, 44, { weight: 900 }); text("300 áo sự kiện", 40, 118, 32, { weight: 600, color: GREY }); rect(40, 152, 390, 4, 0, "#E4E1D8");
+      text("Hẹn giao", 40, 204, 32, { weight: 600, color: GREY }); text("Thứ Hai", 40, 256, 58, { weight: 900, color: "#0A7A3C" });
+      text("Giao thật", 40, 330, 32, { weight: 600, color: GREY }); text("Thứ Ba", 40, 382, 58, { weight: 900, color: "#B93A16" });
+      rect(28, 440, 414, 70, 10, YEL); text("Time is of the essence", 235, 477, 34, { align: "center", weight: 800 });
+    });
+    const x = P ? 72 : 96, y = P ? 260 : 220, s = P ? 170 : 150;
+    fade(on(t, 0.3), () => {
+      text("Linh sai", x, y, s, { color: "#fff", weight: 900, letterSpacing: -5 });
+      text("ở đâu?", x, y + s + 10, s, { color: YEL, weight: 900, letterSpacing: -5 });
+    });
+    fade(on(T, mid("narr2", 0.6)), () => {
+      const left = clamp(5 - (T - go), 0, 5), n = Math.max(1, Math.ceil(left)), kx = P ? 172 : 206, ky = P ? 690 : 620, R = P ? 100 : 110;
+      at(kx, ky, T > go ? 1 + 0.08 * Math.exp(-((T - go) % 1) * 8) : 1, 0, () => {
+        oval(0, 0, R, R, "#0A5252");
+        if (left > 0) { const arc = new Path2D(); arc.arc(0, 0, R - 10, -TAU / 4, -TAU / 4 + TAU * (left / 5)); shape(arc, null, YEL, 20); }
+        text(String(n), 0, 4, 104, { align: "center", color: "#fff", weight: 900 });
+      });
+      text("Bạn có", kx + R + 40, ky - 32, 48, { color: "#D5ECEA", weight: 600 });
+      text("5 giây", kx + R + 40, ky + 30, 60, { color: "#fff", weight: 800 });
+    });
+  },
+
+  answer(T) {
+    const P = st.isPortrait, t = T - SC.answer.s;
+    rect(0, 0, st.W, st.H, 0, YEL);
+    const x = P ? 72 : 96, y = P ? 240 : 230, s = P ? 158 : 142;
+    fade(on(t, 0.15), () => { text("time is of", x, y, s, { weight: 900, letterSpacing: -5 }); text("the essence", x, y + s * 0.98, s, { weight: 900, letterSpacing: -5 }); });
+    const w = P ? 936 : 850, cx = P ? x : 974, slide = (p, fn) => fade(p, () => at(0, 60 * (1 - p), 1, 0, fn));
+    const y1 = P ? 530 : 130, y2 = P ? 790 : 390;
+    slide(on(T, mid("narr3", 0.42), 0.35), () => {
+      card(cx, y1, w, 200); badge(cx + 105, y1 + 100, 58, false);
+      text("tinh hoa", cx + 200, y1 + 102, 92, { weight: 800, color: GREY, letterSpacing: -2 });
+      strike(cx + 190, cx + 575, y1 + 104, on(T, mid("narr3", 0.8), 0.35), 14);
+    });
+    slide(on(T, mid("narr4", 0.2), 0.4), () => {
+      card(cx, y2, w, 430); badge(cx + 105, y2 + 110, 58, true);
+      text("thời hạn là", cx + 200, y2 + 110, 92, { weight: 900, letterSpacing: -3 });
+      text("điều khoản cốt yếu", cx + 50, y2 + 235, 94, { weight: 900, color: "#B93A16", letterSpacing: -3, maxWidth: w - 100 });
+      text("của hợp đồng", cx + 50, y2 + 345, 66, { weight: 600 });
+    });
+    fade(on(T, mid("narr4", 0.55)), () => {
+      const yy = P ? 1320 : 590;
+      text("of the essence", x, yy, 58, { weight: 600 });
+      text("= tối quan trọng", x, yy + 88, P ? 104 : 88, { weight: 900, color: TEAL, letterSpacing: -3 });
+    });
+  },
+
+  // The same parcel, the same day late, with and without the clause
+  effect(T) {
+    const P = st.isPortrait, t = T - SC.effect.s;
+    rect(0, 0, st.W, st.H, 0, "#F4EBD8");
+    const w = P ? 936 : 844, h = P ? 670 : 740;
+    const panel = (x, y, withIt, t0, chips) => {
+      const go = Easing.easeInOutCubic(clamp((T - t0 - 0.25) / 1.1)), lineX = x + w * 0.62, trackY = y + 345, px = x + 40 + (w * 0.62 - 6) * go, hit = px + 170 > lineX;
+      card(x, y, w, h);
+      rect(x + 40, y + 40, w - 80, 104, 18, withIt ? YEL : "#E4E1D8");
+      text(withIt ? "CÓ “time is of the essence”" : "KHÔNG có cụm này", x + w / 2, y + 94, withIt ? 52 : 54, { align: "center", weight: 900, letterSpacing: -1, maxWidth: w - 120 });
+      rect(x + 40, trackY + 6, w - 80, 14, 7, "#CFC6B0");
+      c.save(); c.setLineDash([16, 12]); shape(`M${lineX} ${y + 226}V${trackY + 4}`, null, hit && withIt ? RED : GREY, 8); c.restore();
+      text("hạn: Thứ Hai", lineX + 18, y + 196, 38, { align: "center", weight: 800, color: hit && withIt ? "#B93A16" : GREY });
+      box(px, trackY - 118, 170, false);
+      if (hit && go >= 1) popIn(T, t0 + 1.3, px + 85, trackY - 50, () => { rect(px - 2, trackY - 80, 174, 60, 12, RED); text("+1 ngày", px + 85, trackY - 48, 38, { align: "center", weight: 900, color: "#fff" }); });
+      chips.forEach(([s, ok, tc], i) => {
+        const p = on(T, tc, 0.35), yy = y + (P ? 445 : 470) + i * 118;
+        fade(p, () => at(0, 40 * (1 - p), 1, 0, () => {
+          rect(x + 40, yy - 50, w - 80, 100, 20, withIt ? RED : TEAL); badge(x + 104, yy, 34, ok);
+          text(s, x + 162, yy + 2, 54, { color: "#fff", weight: 800, letterSpacing: -1, maxWidth: w - 240 });
+        }));
+      });
+    };
+    const a = on(t, 0.1, 0.4), b = on(T, LN.narr6.s - 0.15, 0.45), y0 = P ? 170 : 110;
+    fade(a, () => panel(P ? 72 : 96, y0 + 50 * (1 - a), true, mid("narr5", 0.22), [["Chấm dứt hợp đồng", true, mid("narr5", 0.68)], ["Đòi bồi thường", true, mid("narr5", 0.86)]]));
+    fade(b, () => panel(P ? 72 : 980, (P ? 880 : 110) + 50 * (1 - b), false, LN.narr6.s, [["Chấm dứt? Chưa chắc", false, mid("narr6", 0.62)]]));
+  },
+
+  law(T) {
+    const P = st.isPortrait, t = T - SC.law.s, w = P ? 936 : 760, x = P ? 72 : 96;
+    rect(0, 0, st.W, st.H, 0, RED);
+    fade(on(t, 0.1), () => {
+      text("Ở Việt Nam", x, P ? 230 : 210, P ? 150 : 132, { color: "#fff", weight: 900, letterSpacing: -5 });
+      text("cũng gần giống vậy", x, P ? 356 : 326, P ? 76 : 68, { color: "#FFE3A3", weight: 800, letterSpacing: -2 });
+    });
+    // the code, opened at the article
+    const e = on(t, 0.35, 0.5), bx = P ? 72 : 96, by = P ? 460 : 430;
+    fade(e, () => at(bx, by + 60 * (1 - e), 1, 0, () => {
+      rect(12, 14, w, P ? 330 : 470, 24, "#1D243333"); rect(0, 0, w, P ? 330 : 470, 24, "#8E1F14"); rect(0, 0, 34, P ? 330 : 470, [24, 0, 0, 24], "#6E150C");
+      shape("M0 -30L8.8 -9.3L31 -7.5L14 7L19.4 28.8L0 17L-19.4 28.8L-14 7L-31 -7.5L-8.8 -9.3Z", null); at(110, P ? 165 : 120, 1.5, 0, () => shape("M0 -30L8.8 -9.3L31 -7.5L14 7L19.4 28.8L0 17L-19.4 28.8L-14 7L-31 -7.5L-8.8 -9.3Z", YEL));
+      const tx = P ? 200 : 80, ty = P ? 95 : 235;
+      text("Bộ luật Dân sự 2015", tx, ty, 54, { color: "#FFE3A3", weight: 700 }); text("Điều 424", tx, ty + (P ? 125 : 130), 142, { color: "#fff", weight: 900, letterSpacing: -5 });
+    }));
+    const steps = [["Trễ thời hạn", 0.34], ["Hợp đồng mất mục đích", 0.52], ["Được hủy bỏ ngay,", 0.72, "không cần gia hạn"]];
+    const sx = P ? 72 : 930, sy = P ? 880 : 170, sw = P ? 936 : 894, gap = P ? 215 : 235;
+    steps.forEach(([s, u, s2], i) => {
+      const p = on(T, mid("narr7", u), 0.35), y = sy + i * gap, last = i === 2, hh = P ? 165 : 180;
+      fade(p, () => at(0, 40 * (1 - p), 1, 0, () => {
+        rect(sx, y, sw, hh, 28, last ? YEL : PAPER); oval(sx + 92, y + hh / 2, 48, 48, last ? INK : RED);
+        text(String(i + 1), sx + 92, y + hh / 2 + 3, 56, { align: "center", color: last ? YEL : "#fff", weight: 900 });
+        if (s2) { text(s, sx + 172, y + hh / 2 - 36, 62, { weight: 900, letterSpacing: -2 }); text(s2, sx + 172, y + hh / 2 + 38, 62, { weight: 900, letterSpacing: -2 }); }
+        else text(s, sx + 172, y + hh / 2 + 3, 72, { weight: 800, letterSpacing: -2, maxWidth: sw - 210 });
+      }));
+    });
+  },
+
+  // Zoom into the logo on the shirt: DUE -> DUE DATE
+  tip(T) {
+    const P = st.isPortrait, t = T - SC.tip.s, z = Easing.easeInOutCubic(clamp((T - mid("narr8", 0.12)) / 0.9));
+    dueSky(P);
+    const cx = P ? 540 : 480, cy = P ? 860 : 520, sc = 1.35 + 1.75 * z;
+    const chestX = 78 * 0.94, chestY = 318, X = (P ? 540 : 470) * (1 - z) + cx * z, Y = (P ? 760 : 420) * (1 - z) + (cy - chestY * 3.1) * z;
+    const flat = on(T, mid("narr8", 0.38), 0.35);
+    fade(1 - flat, () => Linh(T, X - chestX * sc * z, Y, sc, { mood: "happy", look: 0.3 }));
+    fade(flat, () => {
+      const lx = P ? 540 : 440, ly = P ? 500 : 520, lk = (P ? 2.3 : 2.9) * (0.9 + 0.1 * pop(T - mid("narr8", 0.38)));
+      dueLogo(lx, ly, lk, true);
+      const dd = pop(T - mid("narr8", 0.48)), x = P ? 540 : 1300, y = P ? 1010 : 380;
+      if (T > mid("narr8", 0.48)) at(x, y, dd, 0, () => {
+        rect(-440, -115, 880, 230, 36, PAPER);
+        [["D", -330, "#F05A1A"], ["U", -222, "#0A8A3C"], ["E", -122, "#1F4FA3"]].forEach(([s, dx, color]) => text(s, dx, 6, 158, { align: "center", color, weight: 900 }));
+        text("DATE", 170, 6, 158, { align: "center", weight: 900, letterSpacing: -2 });
+      });
+      fade(on(T, mid("narr8", 0.72), 0.35), () => {
+        const yy = y + (P ? 230 : 235);
+        text("= ngày đến hạn", x, yy, P ? 112 : 104, { align: "center", color: "#fff", weight: 900, letterSpacing: -4 });
+        const cw = P ? 230 : 200; calendar(x - cw / 2 - 15, yy + (P ? 90 : 80), cw, "THỨ HAI", 8, false); badge(x + cw / 2, yy + (P ? 285 : 245), 46, true);
+      });
+    });
+  },
+
+  rewrite(T) {
+    const P = st.isPortrait, t = T - SC.rewrite.s;
+    rect(0, 0, st.W, st.H, 0, "#F4EBD8");
+    oval(P ? 540 : 1480, P ? 1480 : 760, P ? 560 : 480, P ? 560 : 480, "#EBDDC0");
+    Linh(T, P ? 540 : 1480, P ? 1330 : 590, P ? 1.4 : 1.3, { look: P ? 0 : -0.6, say: talk("linh", T) });
+    const e = on(t, 0.1, 0.5), x = P ? 72 : 96, y = P ? 180 : 130, w = P ? 936 : 980, h = P ? 790 : 740;
+    fade(e, () => { rect(x, y + (1 - e) * 60, w, h, 44, TEAL); text("Trả lời Mr. Carter", x + 54, y + 76, 42, { color: "#D5ECEA", weight: 600 }); });
+    [["Confirmed.", 0, true], ["We will deliver", 0.16], ["by 8 a.m. on Monday.", 0.28, true], ["If anything changes,", 0.56], ["we will tell you right away.", 0.74]].forEach(([s, u, hot], i) => {
+      const n = Math.floor(clamp((T - mid("linh3", u)) / 0.5) * s.length);
+      if (n > 0) text(s.slice(0, n), x + 54, y + 195 + i * (P ? 118 : 104) + (i > 2 ? 34 : 0), hot ? 84 : 64, { color: hot ? YEL : "#fff", weight: hot ? 900 : 600, letterSpacing: hot ? -3 : -1 });
+    });
+  },
+
+  // The school poster, redrawn: salute, raised fists, ribbon of light
+  poster(T) {
+    const P = st.isPortrait, t = T - SC.poster.s, go = LN.khoa3.s;
+    dueSky(P);
+    const k = P ? 0.95 : 0.92, y = P ? 1130 : 600, up = (d) => 700 * (1 - Easing.easeOutBack(clamp((t - d) / 0.55)));
+    const xs = P ? [285, 825, 560] : [1150, 1690, 1425];
+    khoa(T, xs[0], y + up(0.1), k * 0.95, { mood: "happy", say: talk("khoa", T), armL: "salute" });
+    Linh(T, xs[1], y + 30 + up(0.25), k * 0.95, { mood: "happy", armR: "fist" });
+    minh(T, xs[2], y + 40 + up(0.4), k, { mood: "happy", armL: "cheer" });
+    // ribbon of light around the group
+    const p = Easing.easeInOutCubic(clamp((t - 0.6) / 1.2)), ry = P ? 1640 : 1010, L = 4200;
+    if (p > 0) for (const [lw, col, dy] of [[70, "#FFC93C44", 0], [40, "#FFC93C77", 0], [20, "#FFD76A", 0], [8, "#FFFFFF", 0], [6, "#FFE9A8", 34], [5, "#BFF3DA", -32]]) {
+      c.save(); c.setLineDash([L * p, L]);
+      shape(P ? `M-80 ${ry - 120 + dy}C200 ${ry + 60 + dy} 760 ${ry + 60 + dy} 1160 ${ry - 210 + dy}` : `M-80 ${ry - 60 + dy}C500 ${ry + 60 + dy} 1400 ${ry + 60 + dy} 1990 ${ry - 230 + dy}`, null, col, lw); c.restore();
+    }
+    const slant = (x, y0, fn) => { c.save(); c.translate(x, y0); c.transform(1, 0, -0.14, 1, 0, 0); fn(); c.restore(); };
+    const X = P ? 96 : 96, Y = P ? 250 : 210;
+    fade(on(t, 0.3), () => slant(X, Y, () => {
+      rect(0, -58, 420, 116, 6, "#fff"); text("SINH VIÊN", 210, 4, 72, { align: "center", color: "#0A7A3C", weight: 900, letterSpacing: -1 });
+      rect(432, -72, 330, 144, 6, "#fff"); [["D", 492, "#F05A1A"], ["U", 598, "#0A8A3C"], ["E", 700, "#1F4FA3"]].forEach(([s, dx, col]) => text(s, dx, 6, 142, { align: "center", color: col, weight: 900 }));
+    }));
+    const big = pop(T - go - 0.05);
+    if (T > go) at(X, Y + (P ? 210 : 220), big, 0, () => { c.transform(1, 0, -0.14, 1, 0, 0);
+      c.save(); c.lineJoin = "round"; c.lineWidth = 30; c.strokeStyle = "#fff"; c.textBaseline = "middle"; c.letterSpacing = "-7px"; const f = P ? 172 : 150; c.font = `normal 900 ${f}px Inter, sans-serif`; c.strokeText("ĐÚNG HẸN", 0, 0); c.restore();
+      text("ĐÚNG HẸN", 0, 0, P ? 172 : 150, { color: "#F05A1A", weight: 900, letterSpacing: -7 });
+    });
+    fade(on(T, mid("khoa3", 0.45), 0.35), () => slant(X - 10, Y + (P ? 370 : 385), () => {
+      text("mới là tác phong chuẩn!", 0, 0, P ? 74 : 58, { color: "#fff", weight: 900, letterSpacing: -2 });
+    }));
+  },
+
+  cliff(T) {
+    const P = st.isPortrait, t = T - SC.cliff.s;
+    rect(0, 0, st.W, st.H, 0, BLUE);
+    P ? campus(90, 1010, 900, 620) : campus(1130, 90, 700, 640);
+    const s = T > LN.linh4.s - 0.1;
+    Linh(T, P ? 560 : 1500, P ? 1370 : 610, P ? 1.45 : 1.25, { look: s ? 0.7 : -0.6, tilt: s ? 0.09 * on(T, LN.linh4.s) : 0, say: talk("linh", T) });
+    const e = on(t, 0.3, 0.5), x = P ? 72 : 96, y = (P ? 170 : 130) - (1 - e) * 80, w = P ? 936 : 960, h = P ? 540 : 500;
+    fade(e, () => {
+      mail(x, y, w, h, { name: "Sếp", mark: "S", color: RED, sub: "Email mới" });
+      marked(["No *consideration*,", "no contract."], x + 54, y + 260, P ? 88 : 88, 136, on(T, mid("boss1", 0.2), 0.6));
+    });
+    const [bx, by, bw, bh, tx, ty] = P ? [72, 790, 760, 250, 420, 1105] : [96, 690, 800, 240, 1040, 780], end = on(T, LN.narr10.s - 0.1, 0.4);
+    if (end <= 0) popIn(T, LN.linh4.s - 0.1, tx, ty, () => {
+      bubble(bx, by, bw, bh, tx, ty, INK);
+      text("Consideration là", bx + 52, by + bh / 2 - 46, 70, { color: "#fff", weight: 800 });
+      text("“sự cân nhắc” ạ?", bx + 52, by + bh / 2 + 46, 80, { color: YEL, weight: 800 });
+    });
+    fade(end, () => {
+      rect(bx, by, P ? 936 : 860, bh, 36, RED);
+      text("Đúng hay sai?", bx + 52, by + bh / 2 - 48, 92, { color: "#fff", weight: 900, letterSpacing: -3 });
+      text("Xem ở tập 4", bx + 52, by + bh / 2 + 56, 64, { color: "#fff", weight: 700 });
+    });
+  },
+});
+</script>
+</body>
+</html>

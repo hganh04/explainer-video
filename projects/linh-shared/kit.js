@@ -85,9 +85,11 @@ function mouth(mood, open = 0) {
   else if (mood === "smile") shape("M-24 56Q0 74 24 56", null, INK, 6);
   else shape("M-18 62h36", null, INK, 6);
 }
-function linh(t, x, y, k, { mood = "smile", look = 0, tilt = 0, arm = null, say = 0 } = {}) {
+// outfit "due": the school polo, posed with armL / armR (see polo); otherwise the intern blazer
+function linh(t, x, y, k, { mood = "smile", look = 0, tilt = 0, arm = null, say = 0, outfit = "intern", armL, armR } = {}) {
   at(x, y + Math.sin(t * 2.2) * 4, k, 0, () => {
-    // body: mustard blazer, white shirt, intern lanyard
+    if (outfit === "due") polo(SKIN, SHADE, armL, armR, 0.94);
+    else { // body: mustard blazer, white shirt, intern lanyard
     shape("M-215 520Q-226 230 -150 186L-48 150H48L150 186Q226 230 215 520Z", YEL);
     shape("M-52 146L0 262L52 146Z", "#fff");
     shape("M-52 146L-92 170L-58 214L-74 236L0 330L74 236L58 214L92 170L52 146L0 262Z", "#EFAE1B");
@@ -95,6 +97,7 @@ function linh(t, x, y, k, { mood = "smile", look = 0, tilt = 0, arm = null, say 
     shape("M-44 158Q-30 300 0 338Q30 300 44 158", null, TEAL, 9);
     rect(-43, 336, 86, 104, 10, "#fff", TEAL, 6);
     oval(0, 368, 14, 14, SKIN); rect(-24, 392, 48, 8, 4, INK); rect(-24, 410, 34, 7, 3, "#A8B0BA");
+    }
     if (arm) arm();
     c.save(); c.rotate(tilt);
     // back hair, face, fringe
@@ -110,6 +113,7 @@ function linh(t, x, y, k, { mood = "smile", look = 0, tilt = 0, arm = null, say 
       shape("M118 -96Q98 -62 118 -52Q138 -62 118 -96Z", "#8FD3F0", INK, 4);
     }
     c.restore();
+    if (outfit === "due") limbs(SKIN, SHADE, armL, armR, 0.94, true);
   });
 }
 function client(t, x, y, k, mood = "happy", say = 0) {
@@ -233,6 +237,102 @@ function opp(t, x, y, k, { mood = "smile", look = 0, tilt = 0, say = 0 } = {}) {
     c.restore();
   });
 }
+// ---------- the DUE students: white polo, orange sleeves, green cuffs, blue collar and placket ----------
+const DUE = { orange: "#F47A20", green: "#0E9F4F", blue: "#2B3F9B", deep: "#0B5CAD" };
+function dueLogo(x, y, k, big = false) {
+  at(x, y, k, 0, () => {
+    shape("M0 -128L98 -84V58Q98 78 80 88L0 128L-80 88Q-98 78 -98 58V-84Z", "#fff", "#5B7DB8", big ? 5 : 7);
+    [["D", -52, "#F05A1A"], ["U", 1, "#0A8A3C"], ["E", 51, "#1F4FA3"]].forEach(([s, dx, color]) => text(s, dx, -8, 72, { align: "center", color, weight: 900, decorative: true }));
+    if (big) text("SINCE 1975", 0, 42, 17, { align: "center", color: "#1F4FA3", weight: 700, decorative: true });
+    else rect(-34, 36, 68, 7, 3, "#5B7DB8");
+  });
+}
+// Arms are [upper angle, fore angle, 1 = in front of the head, forearm length], 90 degrees = straight down; the left
+// arm is mirrored.
+const ARM = { down: [84, 92], fist: [68, -80, 1, 212], cheer: [98, -88, 1, 200], salute: [-28, -125, 1, 193], hold: [70, 168] };
+function limbs(skin, shade, armL = "down", armR = "down", w = 1, front = false) {
+  for (const [name, m] of [[armL, -1], [armR, 1]]) {
+    const [u, f, over, len = 172] = typeof name === "string" ? ARM[name] : name;
+    if (!!over !== front) continue;
+    c.save(); c.scale(m, 1); c.lineCap = "round";
+    const r = (d) => (d * Math.PI) / 180, sx = 138 * w, sy = 236, ex = sx + 158 * Math.cos(r(u)), ey = sy + 158 * Math.sin(r(u)),
+      hx = ex + len * Math.cos(r(f)), hy = ey + len * Math.sin(r(f)), px = (d) => sx + d * Math.cos(r(u)), py = (d) => sy + d * Math.sin(r(u));
+    shape(`M${px(90)} ${py(90)}L${ex} ${ey}L${hx} ${hy}`, null, skin, 56);
+    if (name === "salute") at(hx, hy, 1, r(f) - 0.25, () => { rect(-22, -26, 118, 48, 22, skin); rect(-6, 10, 62, 22, 11, skin, shade, 3); });
+    else if (name === "fist" || name === "cheer") at(hx, hy, 1, 0, () => { rect(-44, -52, 88, 84, 32, skin); for (const i of [-1, 0, 1]) shape(`M${i * 20 - 2} -46V-14`, null, shade, 5); rect(-46, -14, 62, 28, 14, skin, shade, 4); });
+    else oval(hx, hy, 34, 34, skin);
+    shape(`M${sx} ${sy}L${px(96)} ${py(96)}`, null, DUE.orange, 104);
+    c.lineCap = "butt"; shape(`M${px(112)} ${py(112)}L${px(148)} ${py(148)}`, null, DUE.green, 106);
+    shape(`M${px(90)} ${py(90)}L${px(118)} ${py(118)}`, null, DUE.orange, 104);
+    c.restore();
+  }
+}
+function polo(skin, shade, armL, armR, w = 1) {
+  limbs(skin, shade, armL, armR, w);
+  c.save(); c.scale(w, 1);
+  rect(-150, 560, 300, 420, 0, "#262B3A");
+  shape("M-52 150Q-120 166 -156 214Q-128 262 -146 350L-156 610H156L146 350Q128 262 156 214Q120 166 52 150Z", "#fff");
+  shape("M156 610L146 350Q138 306 137 280Q120 420 96 610Z", "#E6EBF3");
+  c.restore();
+  shape("M-34 88V158Q0 230 34 158V88Z", shade);
+  shape("M-34 150Q0 196 34 150L22 214H-22Z", shade);
+  rect(-19, 200, 38, 158, 5, DUE.blue);
+  for (const y of [226, 276, 326]) oval(0, y, 6, 6, "#fff");
+  shape("M-40 138L-86 178L-66 246L-4 206L-34 160Z", DUE.blue, "#22337F", 3); shape("M40 138L86 178L66 246L4 206L34 160Z", DUE.blue, "#22337F", 3);
+  dueLogo(78 * w, 318, 0.36);
+}
+const TAN = "#E9B48A", TANS = "#CF9468";
+function boyHead(t, { mood, look, tilt, say }, hair, extra) {
+  c.save(); c.rotate(tilt);
+  oval(-104, 12, 17, 25, TANS); oval(104, 12, 17, 25, TANS);
+  shape("M-102 -50Q-106 66 -56 104Q0 136 56 104Q106 66 102 -50Q60 -116 0 -116Q-60 -116 -102 -50Z", TAN);
+  hair();
+  shape(mood === "shock" ? "M-66 -44L-24 -54M66 -44L24 -54" : "M-64 -34Q-42 -48 -22 -36M22 -36Q42 -48 64 -34", null, INK, 9);
+  shape("M-4 26Q4 38 10 26", null, TANS, 5);
+  eyes(mood, t, look); mouth(mood, say);
+  if (extra) extra();
+  if (mood === "shock") shape("M122 -92Q102 -58 122 -48Q142 -58 122 -92Z", "#8FD3F0", INK, 4);
+  c.restore();
+}
+function khoa(t, x, y, k, { mood = "smile", look = 0, tilt = 0, say = 0, armL, armR } = {}) {
+  at(x, y + Math.sin(t * 2.1 + 1.4) * 4, k, 0, () => {
+    polo(TAN, TANS, armL, armR);
+    boyHead(t, { mood, look, tilt, say }, () => {
+      shape("M-110 -6Q-128 -96 -84 -138Q-30 -190 50 -168Q130 -150 112 -6Q102 -28 96 -62Q70 -84 44 -112Q-10 -58 -88 -58Q-100 -30 -110 -6Z", "#2A2326");
+      shape("M-52 -132Q-10 -158 40 -146", null, "#54484E", 9);
+    });
+    limbs(TAN, TANS, armL, armR, 1, true);
+  });
+}
+function minh(t, x, y, k, { mood = "smile", look = 0, tilt = 0, say = 0, armL, armR } = {}) {
+  at(x, y + Math.sin(t * 2 + 3) * 4, k, 0, () => {
+    polo(TAN, TANS, armL, armR);
+    boyHead(t, { mood, look, tilt, say }, () => {
+      shape("M-110 0Q-124 -70 -104 -110Q-96 -150 -56 -144Q-34 -178 4 -158Q44 -178 66 -146Q112 -142 108 -98Q124 -60 110 0Q100 -30 98 -56Q82 -48 70 -72Q48 -44 24 -74Q2 -44 -24 -74Q-46 -46 -68 -72Q-86 -52 -98 -56Q-100 -30 -110 0Z", "#3A2A20");
+    }, () => { for (const g of [-42, 42]) oval(g, 1, 35, 33, "#ffffff22", INK, 6); shape("M-7 -2Q0 -9 7 -2", null, INK, 6); });
+    limbs(TAN, TANS, armL, armR, 1, true);
+  });
+}
+// The overseas customer: silver hair and beard, navy suit
+function carter(t, x, y, k, { mood = "stern", look = 0, tilt = 0, say = 0 } = {}) {
+  at(x, y + Math.sin(t * 1.8 + 2) * 3, k, 0, () => {
+    const S = "#F5CDB0", SS = "#DBA684", G = "#C9CED6";
+    shape("M-228 720Q-240 226 -152 184L-50 150H50L152 184Q240 226 228 720Z", "#24406B");
+    shape("M-50 148L0 330L50 148Z", "#fff"); shape("M-14 196H14L24 330L0 372L-24 330Z", RED);
+    shape("M-50 148L-100 172L-64 232L-84 258L0 420L84 258L64 232L100 172L50 148L0 330Z", "#1A3054");
+    shape("M-34 92V152Q0 190 34 152V92Z", SS);
+    c.save(); c.rotate(tilt);
+    oval(-106, 10, 17, 25, SS); oval(106, 10, 17, 25, SS);
+    shape("M-104 -50Q-106 74 -58 110Q0 144 58 110Q106 74 104 -50Q60 -118 0 -118Q-60 -118 -104 -50Z", S);
+    shape("M-104 6Q-104 84 -56 116Q0 152 56 116Q104 84 104 6Q86 36 58 40Q0 28 -58 40Q-86 36 -104 6Z", G);
+    shape("M-112 4Q-132 -108 -58 -146Q30 -180 90 -128Q128 -92 112 4Q100 -22 96 -56Q34 -70 -34 -104Q-70 -70 -96 -56Q-102 -22 -112 4Z", G);
+    shape(mood === "stern" ? "M-68 -40L-22 -28M68 -40L22 -28" : "M-66 -36Q-42 -48 -20 -36M20 -36Q42 -48 66 -36", null, "#8E96A3", 10);
+    shape("M-4 22Q5 36 12 22", null, SS, 5);
+    eyes(mood, t, look);
+    if (say > 0) mouth(mood, say); else shape(mood === "stern" ? "M-24 70Q0 58 24 70" : "M-24 60Q0 78 24 60", null, INK, 6);
+    c.restore();
+  });
+}
 function strike(x0, x1, y, p, w = 12) { if (p > 0) shape(`M${x0} ${y + 6}L${x0 + (x1 - x0) * p} ${y - 6}`, null, RED, w); }
 function badge(x, y, r, ok) {
   oval(x, y, r, r, ok ? "#2E9E5B" : INK); const k = r / 78;
@@ -258,5 +358,5 @@ const run = (scenes) => st.start((T) => {
   subtitle(T);
 });
 
-return { st, c, TL, SC, LN, mid, talk, INK, PAPER, RED, YEL, BLUE, TEAL, SKIN, SHADE, at, pop, shape, rect, oval, text, marked, bubble, linh, opp, client, hand, contract, on, fade, popIn, sign, pen, receipt, office, mailHead, card, strike, badge, run };
+return { st, c, TL, SC, LN, mid, talk, INK, PAPER, RED, YEL, BLUE, TEAL, SKIN, SHADE, at, pop, shape, rect, oval, text, marked, bubble, linh, opp, client, khoa, minh, carter, dueLogo, DUE, hand, contract, on, fade, popIn, sign, pen, receipt, office, mailHead, card, strike, badge, run };
 }

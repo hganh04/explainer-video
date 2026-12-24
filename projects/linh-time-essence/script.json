@@ -1,0 +1,39 @@
+{
+  "voices": {"narrator": "en-US-BrianMultilingualNeural", "linh": "en-US-EmmaMultilingualNeural", "boss": "en-US-AndrewMultilingualNeural", "khoa": "vi-VN-NamMinhNeural", "carter": "en-US-ChristopherNeural"},
+  "scenes": [
+    {"id": "crisis", "lead": 0.5, "tail": 0.5},
+    {"id": "title", "lead": 0.7, "tail": 0.8},
+    {"id": "email", "lead": 0.9, "tail": 0.6},
+    {"id": "ship", "lead": 1.1, "tail": 1.9},
+    {"id": "quiz", "lead": 0.4, "tail": 5.4},
+    {"id": "answer", "lead": 0.5, "tail": 0.8},
+    {"id": "effect", "lead": 0.4, "tail": 0.8},
+    {"id": "law", "lead": 0.4, "tail": 0.8},
+    {"id": "tip", "lead": 0.5, "tail": 1.0},
+    {"id": "rewrite", "lead": 0.4, "tail": 0.8},
+    {"id": "poster", "lead": 0.7, "tail": 1.2},
+    {"id": "cliff", "lead": 1.0, "tail": 2.2}
+  ],
+  "lines": [
+    {"id": "khoa1", "scene": "crisis", "who": "khoa", "say": "Linh ơi! Khách hủy cả ba trăm áo rồi!"},
+    {"id": "linh1", "scene": "crisis", "who": "linh", "gap": 0.35, "say": "Ơ, mình chỉ trễ có một ngày mà?"},
+    {"id": "narr1", "scene": "title", "who": "narrator", "say": "Quay lại tuần trước.", "cap": "Quay lại tuần trước…"},
+    {"id": "carter1", "scene": "email", "who": "carter", "en": ["time is of the essence"], "say": "Please deliver on Monday. Time is of the essence.", "cap": "Vui lòng giao hàng vào thứ Hai…"},
+    {"id": "linh2", "scene": "email", "who": "linh", "gap": 0.6, "parts": ["en3:Time is of the essence", "vi:là thời gian là tinh hoa? Nên thơ ghê! Vậy trễ một hôm chắc không sao đâu."], "say": "Time is of the essence là thời gian là tinh hoa? Nên thơ ghê! Vậy trễ một hôm chắc không sao đâu."},
+    {"id": "khoa2", "scene": "ship", "who": "khoa", "say": "Áo tới rồi đây ạ!"},
+    {"id": "carter2", "scene": "ship", "who": "carter", "gap": 1.0, "en": ["terminating the contract"], "say": "The event was yesterday. We are terminating the contract.", "cap": "Sự kiện diễn ra hôm qua rồi. | Chúng tôi chấm dứt hợp đồng."},
+    {"id": "narr2", "scene": "quiz", "who": "narrator", "say": "Khoan! Linh sai ở đâu? Bạn có năm giây."},
+    {"id": "narr3", "scene": "answer", "who": "narrator", "parts": ["en3:Time is of the essence", "vi:chẳng liên quan gì đến tinh hoa cả."], "say": "Time is of the essence chẳng liên quan gì đến tinh hoa cả.", "cap": "“Time is of the essence” | chẳng liên quan gì đến “tinh hoa” cả."},
+    {"id": "narr4", "scene": "answer", "who": "narrator", "gap": 0.4, "say": "Nó nghĩa là: thời hạn là điều khoản cốt yếu của hợp đồng.", "cap": "Nó nghĩa là: thời hạn là | điều khoản cốt yếu của hợp đồng."},
+    {"id": "narr5", "scene": "effect", "who": "narrator", "say": "Ở nhiều nước thông luật, khi có cụm này, chỉ cần trễ hạn là bên kia thường có quyền chấm dứt hợp đồng và đòi bồi thường.", "cap": "Ở nhiều nước thông luật, khi có cụm này, | chỉ cần trễ hạn là bên kia thường có quyền | chấm dứt hợp đồng và đòi bồi thường."},
+    {"id": "narr6", "scene": "effect", "who": "narrator", "gap": 0.45, "say": "Còn nếu không có, trễ một ngày chưa chắc đã đủ để chấm dứt.", "cap": "Còn nếu không có, trễ một ngày | chưa chắc đã đủ để chấm dứt."},
+    {"id": "narr7", "scene": "law", "who": "narrator", "say": "Luật Việt Nam cũng có quy định gần giống. Nếu trễ hạn khiến hợp đồng không còn đạt được mục đích, bên kia có quyền hủy bỏ mà không cần gia hạn thêm.", "cap": "Luật Việt Nam cũng có quy định gần giống. | Nếu trễ hạn khiến hợp đồng | không còn đạt được mục đích, | bên kia có quyền hủy bỏ | mà không cần gia hạn thêm."},
+    {"id": "narr8", "scene": "tip", "who": "narrator", "parts": ["vi:Mẹo nhớ nằm ngay trên áo các bạn ấy:", "en3:Due date", "vi:chính là ngày đến hạn!"], "say": "Mẹo nhớ nằm ngay trên áo các bạn ấy: due date chính là ngày đến hạn!", "cap": "Mẹo nhớ nằm ngay trên áo các bạn ấy: | “due date” chính là ngày đến hạn!"},
+    {"id": "narr9", "scene": "rewrite", "who": "narrator", "say": "Đáng lẽ, Linh nên trả lời khách thế này.", "cap": "Đáng lẽ, Linh nên trả lời khách thế này:"},
+    {"id": "linh3", "scene": "rewrite", "who": "linh", "gap": 0.5, "en": ["deliver", "right away"], "say": "Confirmed. We will deliver by eight a.m. on Monday. If anything changes, we will tell you right away.", "cap": "Xác nhận: chúng tôi giao trước 8 giờ sáng thứ Hai. | Nếu có gì thay đổi, chúng tôi sẽ báo ngay."},
+    {"id": "khoa3", "scene": "poster", "who": "khoa", "say": "Đúng hẹn, mới là tác phong chuẩn!"},
+    {"id": "boss1", "scene": "cliff", "who": "boss", "en": ["consideration", "contract"], "say": "No consideration, no contract."},
+    {"id": "linh4", "scene": "cliff", "who": "linh", "gap": 0.6, "parts": ["en3:Consideration", "vi:là... sự cân nhắc ạ?"], "say": "Consideration là... sự cân nhắc ạ?"},
+    {"id": "narr10", "scene": "cliff", "who": "narrator", "gap": 0.5, "say": "Đúng hay sai? Hẹn bạn ở tập sau!", "cap": "Đúng hay sai? Hẹn bạn ở tập sau!"}
+  ]
+}
