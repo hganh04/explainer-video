@@ -30,16 +30,30 @@ model = VoxCPM.from_pretrained(args.model, load_denoiser=False, optimize=False, 
 takes = HERE / "out" / "takes"
 takes.mkdir(parents=True, exist_ok=True)
 only = set(filter(None, args.only.split(",")))
+
+# (take name, text, speaker, language). A line that mixes languages is recorded in "parts", each in its own language:
+# in a mixed sentence the model gives the English words a Vietnamese accent. "en3:" says a lone word three times, as
+# a single word is too short for the model to settle; assemble_takes.py cuts out the best one.
+jobs = []
+for ln in doc["lines"]:
+    if only and ln["id"] not in only:
+        continue
+    if "parts" not in ln:
+        jobs.append((ln["id"], ln["say"], ln["who"], "en" if ln.get("en") else "vi"))
+    for i, part in enumerate(ln.get("parts", [])):
+        lang, text = part.split(":", 1)
+        jobs.append((f"{ln['id']}.{i}", " ".join([f"{text}."] * 3) if lang == "en3" else text, ln["who"], lang[:2]))
+
 for seed in map(int, args.seeds.split(",")):
-    for ln in doc["lines"]:
-        out = takes / f"{ln['id']}-{seed}.wav"
-        if out.exists() or (only and ln["id"] not in only):
+    for name, text, who, lang in jobs:
+        out = takes / f"{name}-{seed}.wav"
+        if out.exists():
             continue
-        ref, t = str(HERE / "cast" / f"{ln['who']}.flac"), time.time()
-        extra = {} if ln.get("en") else {"prompt_wav_path": ref, "prompt_text": doc["cast"][ln["who"]]["ref_text"]}
+        ref, t = str(HERE / "cast" / f"{who}.flac"), time.time()
+        extra = {} if lang == "en" else {"prompt_wav_path": ref, "prompt_text": doc["cast"][who]["ref_text"]}
         torch.manual_seed(seed)
         with torch.inference_mode():
-            w = model.generate(text=ln.get("tts", ln["say"]), reference_wav_path=ref, cfg_value=2.0, inference_timesteps=10, **extra)
+            w = model.generate(text=text, reference_wav_path=ref, cfg_value=2.0, inference_timesteps=10, **extra)
         w = np.asarray(w, np.float32).reshape(-1)
         sr = model.tts_model.sample_rate
         sf.write(out, w * min(1, 0.97 / np.abs(w).max()), sr, subtype="PCM_24")
