@@ -371,3 +371,79 @@ Creator: Kenney
 Source: https://kenney.nl/assets/impact-sounds
 License: CC0-1.0 — https://creativecommons.org/publicdomain/zero/1.0/
 Attribution is not required by the recorded license.
+
+## Decisions (bgm-decisions)
+
+Creator: Kevin MacLeod
+Source: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100756
+License: CC-BY-4.0 — https://creativecommons.org/licenses/by/4.0/
+Required credit: "Decisions" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0 License
+http://creativecommons.org/licenses/by/4.0/
+Source: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100756
+Library copy: original MP3 unchanged. In a finished video, disclose actual edits/synchronization.
+
+## Quirky Dog (bgm-quirky-dog)
+
+Creator: Kevin MacLeod
+Source: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500053
+License: CC-BY-4.0 — https://creativecommons.org/licenses/by/4.0/
+Required credit: "Quirky Dog" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0 License
+http://creativecommons.org/licenses/by/4.0/
+Source: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500053
+Library copy: original MP3 unchanged. In a finished video, disclose actual edits/synchronization.
+
+## Investigations (bgm-investigations)
+
+Creator: Kevin MacLeod
+Source: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100646
+License: CC-BY-4.0 — https://creativecommons.org/licenses/by/4.0/
+Required credit: "Investigations" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0 License
+http://creativecommons.org/licenses/by/4.0/
+Source: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100646
+Library copy: original MP3 unchanged. In a finished video, disclose actual edits/synchronization.
+
+## BossaBossa (bgm-bossabossa)
+
+Creator: Kevin MacLeod
+Source: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600055
+License: CC-BY-4.0 — https://creativecommons.org/licenses/by/4.0/
+Required credit: "BossaBossa" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0 License
+http://creativecommons.org/licenses/by/4.0/
+Source: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600055
+Library copy: original MP3 unchanged. In a finished video, disclose actual edits/synchronization.
+
+## Sneaky Adventure (bgm-sneaky-adventure)
+
+Creator: Kevin MacLeod
+Source: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100644
+License: CC-BY-4.0 — https://creativecommons.org/licenses/by/4.0/
+Required credit: "Sneaky Adventure" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0 License
+http://creativecommons.org/licenses/by/4.0/
+Source: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100644
+Library copy: original MP3 unchanged. In a finished video, disclose actual edits/synchronization.
+
+## Jingles Pizzi07 (kenney-jingles-jingles-pizzi07)
+
+Creator: Kenney
+Source: https://kenney.nl/assets/music-jingles
+License: CC0-1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+Attribution is not required by the recorded license.
+
+## Jingles Pizzi10 (kenney-jingles-jingles-pizzi10)
+
+Creator: Kenney
+Source: https://kenney.nl/assets/music-jingles
+License: CC0-1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+Attribution is not required by the recorded license.
+
+## Jingles Pizzi08 (kenney-jingles-jingles-pizzi08)
+
+Creator: Kenney
+Source: https://kenney.nl/assets/music-jingles
+License: CC0-1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+Attribution is not required by the recorded license.

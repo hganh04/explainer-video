@@ -2713,6 +2713,456 @@
       },
       "roles": [],
       "style_hints": []
+    },
+    {
+      "id": "bgm-decisions",
+      "title": "Decisions",
+      "kind": "music",
+      "category": "suspense",
+      "tags": [
+        "suspense",
+        "dramatic",
+        "loopable"
+      ],
+      "recommended_use_zh": "选择前的压力、秘密揭示、低频悬念",
+      "author": "Kevin MacLeod",
+      "source_id": "bgm-decisions",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100756",
+      "path": "audio/music/bgm-decisions.mp3",
+      "sha256": "2f6632cd35fc689ef2af72c7ddeec1cb86de289638e551368d92202e00a2e0c4",
+      "original_sha256": "2f6632cd35fc689ef2af72c7ddeec1cb86de289638e551368d92202e00a2e0c4",
+      "original_filename": "Decisions.mp3",
+      "bytes": 3544412,
+      "duration": 88.5551,
+      "sample_rate": 44100,
+      "channels": 2,
+      "license": {
+        "id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence_paths": [
+          "licenses/CC-BY-4.0.txt",
+          "evidence/bgm-decisions/official-record.json",
+          "evidence/bgm-decisions/acquisition.json"
+        ],
+        "attribution_required": true,
+        "attribution": "\"Decisions\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/\nSource: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100756\nLibrary copy: original MP3 unchanged. In a finished video, disclose actual edits/synchronization.",
+        "commercial_use": true,
+        "redistribution": true,
+        "modifications_allowed": true
+      },
+      "modifications": [],
+      "verified_at": "2026-11-14",
+      "qa": {
+        "decode": "pass"
+      },
+      "official_metadata": {
+        "length": "00:01:29",
+        "bpm": "80",
+        "instruments": "Synths, Percussion",
+        "feel": "Driving, Intense, Suspenseful",
+        "uploaded": "2010-09-01"
+      },
+      "roles": [
+        "tension-bed"
+      ],
+      "style_hints": [
+        "B4"
+      ]
+    },
+    {
+      "id": "bgm-quirky-dog",
+      "title": "Quirky Dog",
+      "kind": "music",
+      "category": "comedy",
+      "tags": [
+        "comedy",
+        "jazzy",
+        "grooving"
+      ],
+      "recommended_use_zh": "古怪日常、繁琐办事、冷幽默蒙太奇",
+      "author": "Kevin MacLeod",
+      "source_id": "bgm-quirky-dog",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500053",
+      "path": "audio/music/bgm-quirky-dog.mp3",
+      "sha256": "ed221535043229a020f0d64e9b12952b298fc2ad8d7ca41c77911d916cdc94be",
+      "original_sha256": "ed221535043229a020f0d64e9b12952b298fc2ad8d7ca41c77911d916cdc94be",
+      "original_filename": "Quirky Dog.mp3",
+      "bytes": 4755299,
+      "duration": 148.53225,
+      "sample_rate": 44100,
+      "channels": 2,
+      "license": {
+        "id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence_paths": [
+          "licenses/CC-BY-4.0.txt",
+          "evidence/bgm-quirky-dog/official-record.json",
+          "evidence/bgm-quirky-dog/acquisition.json"
+        ],
+        "attribution_required": true,
+        "attribution": "\"Quirky Dog\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/\nSource: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500053\nLibrary copy: original MP3 unchanged. In a finished video, disclose actual edits/synchronization.",
+        "commercial_use": true,
+        "redistribution": true,
+        "modifications_allowed": true
+      },
+      "modifications": [],
+      "verified_at": "2026-11-14",
+      "qa": {
+        "decode": "pass"
+      },
+      "official_metadata": {
+        "length": "00:02:29",
+        "bpm": "155",
+        "instruments": "Synths, Bass, Percussion, Horns",
+        "feel": "Bouncy, Bright, Humorous, Grooving",
+        "uploaded": "2015-07-23"
+      },
+      "roles": [
+        "comic-bed"
+      ],
+      "style_hints": [
+        "B5",
+        "B6"
+      ]
+    },
+    {
+      "id": "bgm-investigations",
+      "title": "Investigations",
+      "kind": "music",
+      "category": "comedy",
+      "tags": [
+        "comedy",
+        "investigation",
+        "mysterious"
+      ],
+      "recommended_use_zh": "疑点揭示、搞怪侦查、对白下的好奇感",
+      "author": "Kevin MacLeod",
+      "source_id": "bgm-investigations",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100646",
+      "path": "audio/music/bgm-investigations.mp3",
+      "sha256": "699f7a3cd227dfe5c1e88099b45af57202bfe9d56f86b8b43e4252b65dd96768",
+      "original_sha256": "699f7a3cd227dfe5c1e88099b45af57202bfe9d56f86b8b43e4252b65dd96768",
+      "original_filename": "Investigations.mp3",
+      "bytes": 3745876,
+      "duration": 93.5445,
+      "sample_rate": 44100,
+      "channels": 2,
+      "license": {
+        "id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence_paths": [
+          "licenses/CC-BY-4.0.txt",
+          "evidence/bgm-investigations/official-record.json",
+          "evidence/bgm-investigations/acquisition.json"
+        ],
+        "attribution_required": true,
+        "attribution": "\"Investigations\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/\nSource: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100646\nLibrary copy: original MP3 unchanged. In a finished video, disclose actual edits/synchronization.",
+        "commercial_use": true,
+        "redistribution": true,
+        "modifications_allowed": true
+      },
+      "modifications": [],
+      "verified_at": "2026-11-14",
+      "qa": {
+        "decode": "pass"
+      },
+      "official_metadata": {
+        "length": "00:01:34",
+        "bpm": "94",
+        "instruments": "Pizzicato Strings, English Horn, Bassoon, Marimba, Glockenspiel, Cowbells",
+        "feel": "Humorous, Mysterious",
+        "uploaded": "2009-12-29"
+      },
+      "roles": [
+        "caper-bed",
+        "tension-bed"
+      ],
+      "style_hints": [
+        "B4",
+        "B5",
+        "B6"
+      ]
+    },
+    {
+      "id": "bgm-bossabossa",
+      "title": "BossaBossa",
+      "kind": "music",
+      "category": "jazz",
+      "tags": [
+        "jazz",
+        "bossa-nova",
+        "warm"
+      ],
+      "recommended_use_zh": "温暖咖啡馆、都市日常、较轻的爵士律动",
+      "author": "Kevin MacLeod",
+      "source_id": "bgm-bossabossa",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600055",
+      "path": "audio/music/bgm-bossabossa.mp3",
+      "sha256": "a89ec158f9113531e7cbd98955cdd1a557e88e19713a3ef8a5084e2f9f039a12",
+      "original_sha256": "a89ec158f9113531e7cbd98955cdd1a557e88e19713a3ef8a5084e2f9f039a12",
+      "original_filename": "BossaBossa.mp3",
+      "bytes": 5355450,
+      "duration": 167.288188,
+      "sample_rate": 44100,
+      "channels": 2,
+      "license": {
+        "id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence_paths": [
+          "licenses/CC-BY-4.0.txt",
+          "evidence/bgm-bossabossa/official-record.json",
+          "evidence/bgm-bossabossa/acquisition.json"
+        ],
+        "attribution_required": true,
+        "attribution": "\"BossaBossa\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/\nSource: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600055\nLibrary copy: original MP3 unchanged. In a finished video, disclose actual edits/synchronization.",
+        "commercial_use": true,
+        "redistribution": true,
+        "modifications_allowed": true
+      },
+      "modifications": [],
+      "verified_at": "2026-11-14",
+      "qa": {
+        "decode": "pass"
+      },
+      "official_metadata": {
+        "length": "00:02:47",
+        "bpm": "77",
+        "instruments": "Piano, Bass, Drums, Guitar",
+        "feel": "Calming, Grooving, Bright",
+        "uploaded": "2016-10-02"
+      },
+      "roles": [
+        "warm-bed"
+      ],
+      "style_hints": [
+        "B1",
+        "B2",
+        "B3",
+        "B5",
+        "B9"
+      ]
+    },
+    {
+      "id": "bgm-sneaky-adventure",
+      "title": "Sneaky Adventure",
+      "kind": "music",
+      "category": "comedy",
+      "tags": [
+        "comedy",
+        "sneaking",
+        "mysterious"
+      ],
+      "recommended_use_zh": "诈骗小计划、潜行、一步步推进的小阴谋",
+      "author": "Kevin MacLeod",
+      "source_id": "bgm-sneaky-adventure",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100644",
+      "path": "audio/music/bgm-sneaky-adventure.mp3",
+      "sha256": "8514529e33cc05ee25a1ccddbe83cea8afea91e8b8e1261eaa4b85438bf6475e",
+      "original_sha256": "8514529e33cc05ee25a1ccddbe83cea8afea91e8b8e1261eaa4b85438bf6475e",
+      "original_filename": "Sneaky Adventure.mp3",
+      "bytes": 2940260,
+      "duration": 73.4041,
+      "sample_rate": 44100,
+      "channels": 2,
+      "license": {
+        "id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence_paths": [
+          "licenses/CC-BY-4.0.txt",
+          "evidence/bgm-sneaky-adventure/official-record.json",
+          "evidence/bgm-sneaky-adventure/acquisition.json"
+        ],
+        "attribution_required": true,
+        "attribution": "\"Sneaky Adventure\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/\nSource: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100644\nLibrary copy: original MP3 unchanged. In a finished video, disclose actual edits/synchronization.",
+        "commercial_use": true,
+        "redistribution": true,
+        "modifications_allowed": true
+      },
+      "modifications": [],
+      "verified_at": "2026-11-14",
+      "qa": {
+        "decode": "pass"
+      },
+      "official_metadata": {
+        "length": "00:01:13",
+        "bpm": "107",
+        "instruments": "Pizzicato Strings, Clave, Bassoon, Bass",
+        "feel": "Humorous, Mysterious",
+        "uploaded": "2009-12-29"
+      },
+      "roles": [
+        "caper-bed",
+        "comic-bed"
+      ],
+      "style_hints": [
+        "B5",
+        "B6"
+      ]
+    },
+    {
+      "id": "kenney-jingles-jingles-pizzi07",
+      "title": "Jingles Pizzi07",
+      "kind": "stinger",
+      "category": "musical-stinger",
+      "tags": [
+        "jingles",
+        "musical",
+        "payoff",
+        "pizzi07",
+        "pizzicato",
+        "short-phrase"
+      ],
+      "author": "Kenney",
+      "source_id": "kenney-jingles",
+      "source_url": "https://kenney.nl/assets/music-jingles",
+      "path": "audio/kenney-jingles/jingles_PIZZI07.ogg",
+      "sha256": "91870588924e0e498c6eb8d4f4ccf8595c9e7dc51fb553797b551062e642ce7c",
+      "original_sha256": "91870588924e0e498c6eb8d4f4ccf8595c9e7dc51fb553797b551062e642ce7c",
+      "original_filename": "jingles_PIZZI07.ogg",
+      "canonical_pcm_sha256": "6148f33c223076728740ca6c5e2dbb63ea6da7ef18594a3fcf4262a59e6b0107",
+      "duration": 1.324036,
+      "sample_rate": 44100,
+      "channels": 2,
+      "bytes": 19137,
+      "license": {
+        "id": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "evidence_paths": [
+          "licenses/CC0-1.0-legalcode.html.txt",
+          "evidence/kenney-jingles/original-license-1.txt",
+          "evidence/kenney-jingles/acquisition.json"
+        ],
+        "attribution_required": false,
+        "attribution": "Music Jingles — Kenney (CC0 1.0)",
+        "commercial_use": true,
+        "redistribution": true,
+        "modifications_allowed": true
+      },
+      "modifications": [],
+      "verified_at": "2026-11-14",
+      "qa": {
+        "decode": "pass",
+        "peak_dbfs": -2.6720852379309252,
+        "rms_dbfs": -14.307147440791896
+      },
+      "roles": [
+        "musical-payoff"
+      ],
+      "style_hints": [
+        "B5",
+        "B6",
+        "B7"
+      ]
+    },
+    {
+      "id": "kenney-jingles-jingles-pizzi10",
+      "title": "Jingles Pizzi10",
+      "kind": "stinger",
+      "category": "musical-stinger",
+      "tags": [
+        "jingles",
+        "musical",
+        "payoff",
+        "pizzi10",
+        "pizzicato",
+        "short-phrase"
+      ],
+      "author": "Kenney",
+      "source_id": "kenney-jingles",
+      "source_url": "https://kenney.nl/assets/music-jingles",
+      "path": "audio/kenney-jingles/jingles_PIZZI10.ogg",
+      "sha256": "baf50beffc4cc2dbb92c9d596a22732a8b5249c7648b681c0df6d0af6c561478",
+      "original_sha256": "baf50beffc4cc2dbb92c9d596a22732a8b5249c7648b681c0df6d0af6c561478",
+      "original_filename": "jingles_PIZZI10.ogg",
+      "canonical_pcm_sha256": "316099cb393879cb72cb918a1b3c99a5d211b665fc47a6bde3dc60a2a69f7fcb",
+      "duration": 0.797211,
+      "sample_rate": 44100,
+      "channels": 2,
+      "bytes": 14004,
+      "license": {
+        "id": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "evidence_paths": [
+          "licenses/CC0-1.0-legalcode.html.txt",
+          "evidence/kenney-jingles/original-license-1.txt",
+          "evidence/kenney-jingles/acquisition.json"
+        ],
+        "attribution_required": false,
+        "attribution": "Music Jingles — Kenney (CC0 1.0)",
+        "commercial_use": true,
+        "redistribution": true,
+        "modifications_allowed": true
+      },
+      "modifications": [],
+      "verified_at": "2026-11-14",
+      "qa": {
+        "decode": "pass",
+        "peak_dbfs": -1.5479417192681002,
+        "rms_dbfs": -12.352801017562047
+      },
+      "roles": [
+        "musical-payoff"
+      ],
+      "style_hints": [
+        "B5",
+        "B6",
+        "B7"
+      ]
+    },
+    {
+      "id": "kenney-jingles-jingles-pizzi08",
+      "title": "Jingles Pizzi08",
+      "kind": "stinger",
+      "category": "musical-stinger",
+      "tags": [
+        "jingles",
+        "musical",
+        "payoff",
+        "pizzi08",
+        "pizzicato",
+        "short-phrase"
+      ],
+      "author": "Kenney",
+      "source_id": "kenney-jingles",
+      "source_url": "https://kenney.nl/assets/music-jingles",
+      "path": "audio/kenney-jingles/jingles_PIZZI08.ogg",
+      "sha256": "b3cb6e790980c68be38e8d5cd2e50c408a1c9d8a7aa46ca855ab9b36c6be12c4",
+      "original_sha256": "b3cb6e790980c68be38e8d5cd2e50c408a1c9d8a7aa46ca855ab9b36c6be12c4",
+      "original_filename": "jingles_PIZZI08.ogg",
+      "canonical_pcm_sha256": "f8cbe92b6071d8fa34d10a8fc7e91140ca8f43b215a457aaa0be9595dfa96e79",
+      "duration": 0.568776,
+      "sample_rate": 44100,
+      "channels": 2,
+      "bytes": 10825,
+      "license": {
+        "id": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "evidence_paths": [
+          "licenses/CC0-1.0-legalcode.html.txt",
+          "evidence/kenney-jingles/original-license-1.txt",
+          "evidence/kenney-jingles/acquisition.json"
+        ],
+        "attribution_required": false,
+        "attribution": "Music Jingles — Kenney (CC0 1.0)",
+        "commercial_use": true,
+        "redistribution": true,
+        "modifications_allowed": true
+      },
+      "modifications": [],
+      "verified_at": "2026-11-14",
+      "qa": {
+        "decode": "pass",
+        "peak_dbfs": -1.7792138009418348,
+        "rms_dbfs": -13.598849380986383
+      },
+      "roles": [
+        "musical-payoff"
+      ],
+      "style_hints": [
+        "B5",
+        "B6",
+        "B7"
+      ]
     }
   ],
   "sources": [
@@ -3056,6 +3506,71 @@
         "licenses/CC0-1.0-legalcode.html.txt",
         "evidence/fupi-erase/acquisition.json"
       ]
+    },
+    {
+      "id": "bgm-decisions",
+      "title": "Decisions",
+      "author": "Kevin MacLeod",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100756",
+      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Decisions.mp3",
+      "license_id": "CC-BY-4.0",
+      "evidence_paths": [
+        "licenses/CC-BY-4.0.txt",
+        "evidence/bgm-decisions/official-record.json",
+        "evidence/bgm-decisions/acquisition.json"
+      ]
+    },
+    {
+      "id": "bgm-quirky-dog",
+      "title": "Quirky Dog",
+      "author": "Kevin MacLeod",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500053",
+      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Quirky%20Dog.mp3",
+      "license_id": "CC-BY-4.0",
+      "evidence_paths": [
+        "licenses/CC-BY-4.0.txt",
+        "evidence/bgm-quirky-dog/official-record.json",
+        "evidence/bgm-quirky-dog/acquisition.json"
+      ]
+    },
+    {
+      "id": "bgm-investigations",
+      "title": "Investigations",
+      "author": "Kevin MacLeod",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100646",
+      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Investigations.mp3",
+      "license_id": "CC-BY-4.0",
+      "evidence_paths": [
+        "licenses/CC-BY-4.0.txt",
+        "evidence/bgm-investigations/official-record.json",
+        "evidence/bgm-investigations/acquisition.json"
+      ]
+    },
+    {
+      "id": "bgm-bossabossa",
+      "title": "BossaBossa",
+      "author": "Kevin MacLeod",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600055",
+      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/BossaBossa.mp3",
+      "license_id": "CC-BY-4.0",
+      "evidence_paths": [
+        "licenses/CC-BY-4.0.txt",
+        "evidence/bgm-bossabossa/official-record.json",
+        "evidence/bgm-bossabossa/acquisition.json"
+      ]
+    },
+    {
+      "id": "bgm-sneaky-adventure",
+      "title": "Sneaky Adventure",
+      "author": "Kevin MacLeod",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100644",
+      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Sneaky%20Adventure.mp3",
+      "license_id": "CC-BY-4.0",
+      "evidence_paths": [
+        "licenses/CC-BY-4.0.txt",
+        "evidence/bgm-sneaky-adventure/official-record.json",
+        "evidence/bgm-sneaky-adventure/acquisition.json"
+      ]
     }
   ],
   "evidence_files": [
@@ -3182,6 +3697,46 @@
     {
       "path": "evidence/fupi-erase/acquisition.json",
       "sha256": "37511448faff513e9cc5f07d6584e1be6e0d6a16b4a61f4f082c032472063015"
+    },
+    {
+      "path": "evidence/bgm-decisions/official-record.json",
+      "sha256": "a8d10db4d1009e109a8a09ce12e42f15468b3bf2451f9ae61a98d53046307a58"
+    },
+    {
+      "path": "evidence/bgm-decisions/acquisition.json",
+      "sha256": "069d57b87643a9fce0a3c28338a6e33ca3dd862a4894eb0c5a6008b15a9c4aff"
+    },
+    {
+      "path": "evidence/bgm-quirky-dog/official-record.json",
+      "sha256": "a6e7f9ff32a7bf4b7656e8bf73834221b02d17615d4bf6a3ae843b328b09c7bb"
+    },
+    {
+      "path": "evidence/bgm-quirky-dog/acquisition.json",
+      "sha256": "ff1787ddb348e398f9d8d0bd4f01e4332f08a0bb245b8af86a2633a4bdfc2e04"
+    },
+    {
+      "path": "evidence/bgm-investigations/official-record.json",
+      "sha256": "b4b729affe7e14d3ed61e64c597b86df176569ba008943315bbf16ed50f9daf1"
+    },
+    {
+      "path": "evidence/bgm-investigations/acquisition.json",
+      "sha256": "ac7153710feccd2a5dbc1d742e2760cc8990c34a18f826e077a76ce4b745aa8d"
+    },
+    {
+      "path": "evidence/bgm-bossabossa/official-record.json",
+      "sha256": "c4c1075cd07cbbcc5dc7c595466dffbabf047874f3c87c444256798d5f6ad2c7"
+    },
+    {
+      "path": "evidence/bgm-bossabossa/acquisition.json",
+      "sha256": "5ef6dde7f84c6c0a1db3fb59dbb4be28c333f9753ec19fbed5e5974d7ef45647"
+    },
+    {
+      "path": "evidence/bgm-sneaky-adventure/official-record.json",
+      "sha256": "c03f1d3ba92fbc10dba7f9a04c00ff2dede1b475effd0872f83c55dc56db029c"
+    },
+    {
+      "path": "evidence/bgm-sneaky-adventure/acquisition.json",
+      "sha256": "0a60fa4b4ceb05f2c2a51214f50705ae83ec08acb9bfc6514d51e92b5105dd9e"
     }
   ],
   "required_credits_path": "CREDITS.md",
@@ -3673,9 +4228,117 @@
       "role": "audio"
     },
     {
+      "path": "audio/music/bgm-decisions.mp3",
+      "sha256": "2f6632cd35fc689ef2af72c7ddeec1cb86de289638e551368d92202e00a2e0c4",
+      "bytes": 3544412,
+      "role": "audio"
+    },
+    {
+      "path": "evidence/bgm-decisions/official-record.json",
+      "sha256": "a8d10db4d1009e109a8a09ce12e42f15468b3bf2451f9ae61a98d53046307a58",
+      "bytes": 838,
+      "role": "license_evidence"
+    },
+    {
+      "path": "evidence/bgm-decisions/acquisition.json",
+      "sha256": "069d57b87643a9fce0a3c28338a6e33ca3dd862a4894eb0c5a6008b15a9c4aff",
+      "bytes": 1066,
+      "role": "license_evidence"
+    },
+    {
+      "path": "audio/music/bgm-quirky-dog.mp3",
+      "sha256": "ed221535043229a020f0d64e9b12952b298fc2ad8d7ca41c77911d916cdc94be",
+      "bytes": 4755299,
+      "role": "audio"
+    },
+    {
+      "path": "evidence/bgm-quirky-dog/official-record.json",
+      "sha256": "a6e7f9ff32a7bf4b7656e8bf73834221b02d17615d4bf6a3ae843b328b09c7bb",
+      "bytes": 828,
+      "role": "license_evidence"
+    },
+    {
+      "path": "evidence/bgm-quirky-dog/acquisition.json",
+      "sha256": "ff1787ddb348e398f9d8d0bd4f01e4332f08a0bb245b8af86a2633a4bdfc2e04",
+      "bytes": 1092,
+      "role": "license_evidence"
+    },
+    {
+      "path": "audio/music/bgm-investigations.mp3",
+      "sha256": "699f7a3cd227dfe5c1e88099b45af57202bfe9d56f86b8b43e4252b65dd96768",
+      "bytes": 3745876,
+      "role": "audio"
+    },
+    {
+      "path": "evidence/bgm-investigations/official-record.json",
+      "sha256": "b4b729affe7e14d3ed61e64c597b86df176569ba008943315bbf16ed50f9daf1",
+      "bytes": 833,
+      "role": "license_evidence"
+    },
+    {
+      "path": "evidence/bgm-investigations/acquisition.json",
+      "sha256": "ac7153710feccd2a5dbc1d742e2760cc8990c34a18f826e077a76ce4b745aa8d",
+      "bytes": 1137,
+      "role": "license_evidence"
+    },
+    {
+      "path": "audio/music/bgm-bossabossa.mp3",
+      "sha256": "a89ec158f9113531e7cbd98955cdd1a557e88e19713a3ef8a5084e2f9f039a12",
+      "bytes": 5355450,
+      "role": "audio"
+    },
+    {
+      "path": "evidence/bgm-bossabossa/official-record.json",
+      "sha256": "c4c1075cd07cbbcc5dc7c595466dffbabf047874f3c87c444256798d5f6ad2c7",
+      "bytes": 850,
+      "role": "license_evidence"
+    },
+    {
+      "path": "evidence/bgm-bossabossa/acquisition.json",
+      "sha256": "5ef6dde7f84c6c0a1db3fb59dbb4be28c333f9753ec19fbed5e5974d7ef45647",
+      "bytes": 1075,
+      "role": "license_evidence"
+    },
+    {
+      "path": "audio/music/bgm-sneaky-adventure.mp3",
+      "sha256": "8514529e33cc05ee25a1ccddbe83cea8afea91e8b8e1261eaa4b85438bf6475e",
+      "bytes": 2940260,
+      "role": "audio"
+    },
+    {
+      "path": "evidence/bgm-sneaky-adventure/official-record.json",
+      "sha256": "c03f1d3ba92fbc10dba7f9a04c00ff2dede1b475effd0872f83c55dc56db029c",
+      "bytes": 727,
+      "role": "license_evidence"
+    },
+    {
+      "path": "evidence/bgm-sneaky-adventure/acquisition.json",
+      "sha256": "0a60fa4b4ceb05f2c2a51214f50705ae83ec08acb9bfc6514d51e92b5105dd9e",
+      "bytes": 1116,
+      "role": "license_evidence"
+    },
+    {
+      "path": "audio/kenney-jingles/jingles_PIZZI07.ogg",
+      "sha256": "91870588924e0e498c6eb8d4f4ccf8595c9e7dc51fb553797b551062e642ce7c",
+      "bytes": 19137,
+      "role": "audio"
+    },
+    {
+      "path": "audio/kenney-jingles/jingles_PIZZI10.ogg",
+      "sha256": "baf50beffc4cc2dbb92c9d596a22732a8b5249c7648b681c0df6d0af6c561478",
+      "bytes": 14004,
+      "role": "audio"
+    },
+    {
+      "path": "audio/kenney-jingles/jingles_PIZZI08.ogg",
+      "sha256": "b3cb6e790980c68be38e8d5cd2e50c408a1c9d8a7aa46ca855ab9b36c6be12c4",
+      "bytes": 10825,
+      "role": "audio"
+    },
+    {
       "path": "CREDITS.md",
-      "sha256": "103983b2024fdff48cd65c3e6b32c8ac0d539851f9d076085547e4f4d1cec890",
-      "bytes": 14627,
+      "sha256": "d5f4b5baea2ef37839fe270ba4b6fa9c6cd4b0ff82f25fa1d03ff77bd35c30e2",
+      "bytes": 18120,
       "role": "credits"
     }
   ]
