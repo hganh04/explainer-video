@@ -119,19 +119,20 @@ run({
     const P = st.isPortrait, t = T - SC.email.s;
     rect(0, 0, st.W, st.H, 0, BLUE);
     P ? campus(90, 1010, 900, 620) : campus(1130, 90, 700, 640);
-    const m2 = LN.linh2.s + (LN.linh2.e - LN.linh2.s) * 0.42, m3 = mid("linh2", 0.63), wow = on(T, m2, 0.3);
+    const m2 = mid("linh2", 0.48), m3 = mid("linh2", 0.64), wow = on(T, m2, 0.3);
     Linh(T, P ? 560 : 1500, P ? 1370 : 610, P ? 1.45 : 1.25, { mood: T > m2 ? "happy" : "smile", look: -0.6, tilt: 0.05 * wow, say: talk("linh", T), armR: T > m3 ? "fist" : "down" });
     const e = on(t, 0.1, 0.6), x = P ? 72 : 96, y = (P ? 170 : 130) + (1 - e) * 60, w = P ? 936 : 960, h = P ? 560 : 500;
     fade(e, () => {
       mail(x, y, w, h, { name: "Mr. Carter", mark: "C", color: NAVY, sub: "Tuần trước · Đặt 300 áo sự kiện" });
-      marked(["Please deliver", "on Monday.", "*Time is of the essence*."], x + 54, y + (P ? 240 : 232), 70, P ? 110 : 104, on(T, mid("carter1", 0.5), 0.7));
+      marked(["Please deliver", "on Monday.", "*Time is of the essence*."], x + 54, y + (P ? 240 : 232), 70, P ? 110 : 104, on(T, mid("carter1", 0.56), 0.7));
     });
     const [bx, by, bw, bh, tx, ty] = P ? [72, 800, 860, 260, 420, 1135] : [96, 690, 900, 260, 1090, 790];
     const say = (a, b, t0) => popIn(T, t0, tx, ty, () => {
       bubble(bx, by, bw, bh, tx, ty, INK);
-      text(a, bx + 52, by + 82, 62, { color: "#fff", weight: 700 }); text(b, bx + 52, by + 174, 78, { color: YEL, weight: 800, maxWidth: bw - 100 });
+      if (!a) { text(b, bx + 52, by + bh / 2 + 3, 116, { color: YEL, weight: 900, letterSpacing: -3 }); return; }
+      text(a, bx + 52, by + 82, 62, { color: "#fff", weight: 700 }); text(b, bx + 52, by + 174, 74, { color: YEL, weight: 800, maxWidth: bw - 100 });
     });
-    T > m3 ? say("Vậy trễ một hôm", "chắc không sao đâu!", m3) : say("Thời gian là “tinh hoa”?", "Nên thơ ghê!", LN.linh2.s - 0.1);
+    T > m3 ? say("Vậy trễ một hôm", "chắc không sao đâu!", m3) : T > m2 ? say("", "Nên thơ ghê!", m2) : say("Time is of the essence là", "“thời gian là tinh hoa”?", LN.linh2.s - 0.1);
   },
 
   // Monday's page turns to Tuesday; the students arrive, the camera pans on to an empty hall
@@ -214,18 +215,18 @@ run({
     fade(on(t, 0.15), () => { text("time is of", x, y, s, { weight: 900, letterSpacing: -5 }); text("the essence", x, y + s * 0.98, s, { weight: 900, letterSpacing: -5 }); });
     const w = P ? 936 : 850, cx = P ? x : 974, slide = (p, fn) => fade(p, () => at(0, 60 * (1 - p), 1, 0, fn));
     const y1 = P ? 530 : 130, y2 = P ? 790 : 390;
-    slide(on(T, mid("narr3", 0.42), 0.35), () => {
+    slide(on(T, mid("narr3", 0.47), 0.35), () => {
       card(cx, y1, w, 200); badge(cx + 105, y1 + 100, 58, false);
       text("tinh hoa", cx + 200, y1 + 102, 92, { weight: 800, color: GREY, letterSpacing: -2 });
-      strike(cx + 190, cx + 575, y1 + 104, on(T, mid("narr3", 0.8), 0.35), 14);
+      strike(cx + 190, cx + 575, y1 + 104, on(T, mid("narr3", 0.78), 0.35), 14);
     });
-    slide(on(T, mid("narr4", 0.2), 0.4), () => {
+    slide(on(T, mid("narr4", 0.17), 0.4), () => {
       card(cx, y2, w, 430); badge(cx + 105, y2 + 110, 58, true);
       text("thời hạn là", cx + 200, y2 + 110, 92, { weight: 900, letterSpacing: -3 });
       text("điều khoản cốt yếu", cx + 50, y2 + 235, 94, { weight: 900, color: "#B93A16", letterSpacing: -3, maxWidth: w - 100 });
       text("của hợp đồng", cx + 50, y2 + 345, 66, { weight: 600 });
     });
-    fade(on(T, mid("narr4", 0.55)), () => {
+    fade(on(T, mid("narr4", 0.68)), () => {
       const yy = P ? 1320 : 590;
       text("of the essence", x, yy, 58, { weight: 600 });
       text("= tối quan trọng", x, yy + 88, P ? 104 : 88, { weight: 900, color: TEAL, letterSpacing: -3 });
@@ -257,7 +258,7 @@ run({
     };
     const a = on(t, 0.1, 0.4), b = on(T, LN.narr6.s - 0.15, 0.45), y0 = P ? 170 : 110;
     fade(a, () => panel(P ? 72 : 96, y0 + 50 * (1 - a), true, mid("narr5", 0.22), [["Chấm dứt hợp đồng", true, mid("narr5", 0.68)], ["Đòi bồi thường", true, mid("narr5", 0.86)]]));
-    fade(b, () => panel(P ? 72 : 980, (P ? 880 : 110) + 50 * (1 - b), false, LN.narr6.s, [["Chấm dứt? Chưa chắc", false, mid("narr6", 0.62)]]));
+    fade(b, () => panel(P ? 72 : 980, (P ? 880 : 110) + 50 * (1 - b), false, LN.narr6.s, [["Chấm dứt? Chưa chắc", false, mid("narr6", 0.53)]]));
   },
 
   law(T) {
@@ -275,7 +276,7 @@ run({
       const tx = P ? 200 : 80, ty = P ? 95 : 235;
       text("Bộ luật Dân sự 2015", tx, ty, 54, { color: "#FFE3A3", weight: 700 }); text("Điều 424", tx, ty + (P ? 125 : 130), 142, { color: "#fff", weight: 900, letterSpacing: -5 });
     }));
-    const steps = [["Trễ thời hạn", 0.34], ["Hợp đồng mất mục đích", 0.52], ["Được hủy bỏ ngay,", 0.72, "không cần gia hạn"]];
+    const steps = [["Trễ thời hạn", 0.31], ["Hợp đồng mất mục đích", 0.46], ["Được hủy bỏ ngay,", 0.73, "không cần gia hạn"]];
     const sx = P ? 72 : 930, sy = P ? 880 : 170, sw = P ? 936 : 894, gap = P ? 215 : 235;
     steps.forEach(([s, u, s2], i) => {
       const p = on(T, mid("narr7", u), 0.35), y = sy + i * gap, last = i === 2, hh = P ? 165 : 180;
@@ -290,22 +291,22 @@ run({
 
   // Zoom into the logo on the shirt: DUE -> DUE DATE
   tip(T) {
-    const P = st.isPortrait, t = T - SC.tip.s, z = Easing.easeInOutCubic(clamp((T - mid("narr8", 0.12)) / 0.9));
+    const P = st.isPortrait, t = T - SC.tip.s, z = Easing.easeInOutCubic(clamp((T - mid("narr8", 0.14)) / 0.9));
     dueSky(P);
     const cx = P ? 540 : 480, cy = P ? 860 : 520, sc = 1.35 + 1.75 * z;
     const chestX = 78 * 0.94, chestY = 318, X = (P ? 540 : 470) * (1 - z) + cx * z, Y = (P ? 760 : 420) * (1 - z) + (cy - chestY * 3.1) * z;
-    const flat = on(T, mid("narr8", 0.38), 0.35);
+    const flat = on(T, mid("narr8", 0.41), 0.35);
     fade(1 - flat, () => Linh(T, X - chestX * sc * z, Y, sc, { mood: "happy", look: 0.3 }));
     fade(flat, () => {
-      const lx = P ? 540 : 440, ly = P ? 500 : 520, lk = (P ? 2.3 : 2.9) * (0.9 + 0.1 * pop(T - mid("narr8", 0.38)));
+      const lx = P ? 540 : 440, ly = P ? 500 : 520, lk = (P ? 2.3 : 2.9) * (0.9 + 0.1 * pop(T - mid("narr8", 0.41)));
       dueLogo(lx, ly, lk, true);
-      const dd = pop(T - mid("narr8", 0.48)), x = P ? 540 : 1300, y = P ? 1010 : 380;
-      if (T > mid("narr8", 0.48)) at(x, y, dd, 0, () => {
+      const dd = pop(T - mid("narr8", 0.55)), x = P ? 540 : 1300, y = P ? 1010 : 380;
+      if (T > mid("narr8", 0.55)) at(x, y, dd, 0, () => {
         rect(-440, -115, 880, 230, 36, PAPER);
         [["D", -330, "#F05A1A"], ["U", -222, "#0A8A3C"], ["E", -122, "#1F4FA3"]].forEach(([s, dx, color]) => text(s, dx, 6, 158, { align: "center", color, weight: 900 }));
         text("DATE", 170, 6, 158, { align: "center", weight: 900, letterSpacing: -2 });
       });
-      fade(on(T, mid("narr8", 0.72), 0.35), () => {
+      fade(on(T, mid("narr8", 0.8), 0.35), () => {
         const yy = y + (P ? 230 : 235);
         text("= ngày đến hạn", x, yy, P ? 112 : 104, { align: "center", color: "#fff", weight: 900, letterSpacing: -4 });
         const cw = P ? 230 : 200; calendar(x - cw / 2 - 15, yy + (P ? 90 : 80), cw, "THỨ HAI", 8, false); badge(x + cw / 2, yy + (P ? 285 : 245), 46, true);
@@ -352,7 +353,7 @@ run({
       c.save(); c.lineJoin = "round"; c.lineWidth = 30; c.strokeStyle = "#fff"; c.textBaseline = "middle"; c.letterSpacing = "-7px"; const f = P ? 172 : 150; c.font = `normal 900 ${f}px Inter, sans-serif`; c.strokeText("ĐÚNG HẸN", 0, 0); c.restore();
       text("ĐÚNG HẸN", 0, 0, P ? 172 : 150, { color: "#F05A1A", weight: 900, letterSpacing: -7 });
     });
-    fade(on(T, mid("khoa3", 0.45), 0.35), () => slant(X - 10, Y + (P ? 370 : 385), () => {
+    fade(on(T, mid("khoa3", 0.39), 0.35), () => slant(X - 10, Y + (P ? 370 : 385), () => {
       text("mới là tác phong chuẩn!", 0, 0, P ? 74 : 58, { color: "#fff", weight: 900, letterSpacing: -2 });
     }));
   },

@@ -81,7 +81,8 @@ def main():
     if not args.silent:
         jobs = [(l, voice[l["who"]], p) for l in doc["lines"]
                 if not recording(l) and not (p := tts_path(l, voice[l["who"]], args.rate)).exists()]
-        asyncio.run(synthesize(jobs, args.rate))
+        if jobs:
+            asyncio.run(synthesize(jobs, args.rate))
 
     cur, scenes, lines, clips = 0.0, {}, {}, []
     for sc in doc["scenes"]:

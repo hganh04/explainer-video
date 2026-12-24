@@ -4,7 +4,7 @@ pan = e("khoa2") + 0.15        # the camera leaves the cheerful trio for the emp
 slam = e("carter2") + 0.1      # TERMINATED
 countdown = e("narr2") + 0.1
 late1, late2 = mid("narr5", 0.22) + 1.35, s("narr6") + 1.35  # the parcel stops past the deadline
-due = mid("narr8", 0.38)
+due = mid("narr8", 0.41)
 
 # None of these tracks is in episode 1 or 2; they live in this episode's own sound/ folder.
 # (track, film start, film end, track offset, fade in, fade out, level dB)
@@ -29,8 +29,8 @@ FX = [
     (s("linh1") - .1, "ez-boings-bung-01", -17, .2), (e("linh1") + .12, SCRATCH, -12, 0),
     (S["title"]["s"] + .2, IMP + "wood-medium-000", -14, -.2), (S["title"]["s"] + .45, IMP + "wood-medium-002", -13, .2), (S["title"]["s"] + .75, POP, -17, -.1),
     # the order email
-    (S["email"]["s"], SW + "7", -15, 0), (S["email"]["s"] + .2, K + "confirmation-002", -17, 0), (mid("carter1", .5), ST + "10", -20, 0),
-    (s("linh2") - .1, POP, -16, .2), (mid("linh2", .42), JIN + "steel08", -19, .2), (mid("linh2", .63), POP, -17, .2),
+    (S["email"]["s"], SW + "7", -15, 0), (S["email"]["s"] + .2, K + "confirmation-002", -17, 0), (mid("carter1", .56), ST + "10", -20, 0),
+    (s("linh2") - .1, POP, -16, .2), (mid("linh2", .47), POP, -17, .2), (mid("linh2", .5), JIN + "steel08", -19, .2), (mid("linh2", .63), POP, -17, .2),
     # Monday's page flips to Tuesday, boxes thud down, then the empty hall and the stamp
     (S["ship"]["s"], SW + "8", -16, 0), (S["ship"]["s"] + .5, RPG + "book-flip1", -11, -.1), (S["ship"]["s"] + 1.0, IMP + "wood-heavy-001", -15, 0),
     (s("khoa2") - .1, POP, -17, 0), (pan, SCRATCH, -12, 0), (pan + .1, SW + "9", -16, .3),
@@ -39,18 +39,18 @@ FX = [
     *[(countdown + i / 2, IMP + ("wood-light-000" if i % 2 == 0 else "wood-light-003"), -15 if i % 2 == 0 else -19, -.15 if i % 2 == 0 else .15) for i in range(10)],
     (countdown + 5, IMP + "bell-heavy-003", -13, 0),
     # wrong meaning struck out, right meaning lands
-    (S["answer"]["s"] + .02, SW + "9", -16, 0), (mid("narr3", .42), RPG + "book-place1", -16, 0), (mid("narr3", .8), ST + "10", -16, 0),
-    (mid("narr4", .2), RPG + "book-place3", -15, 0), (e("narr4") + .08, JIN + "steel10", -18, 0),
+    (S["answer"]["s"] + .02, SW + "9", -16, 0), (mid("narr3", .47), RPG + "book-place1", -16, 0), (mid("narr3", .78), ST + "10", -16, 0),
+    (mid("narr4", .17), RPG + "book-place3", -15, 0), (e("narr4") + .08, JIN + "steel10", -18, 0),
     # two parcels, one day late: with the clause two penalties drop, without it only a question
     (S["effect"]["s"], SW + "8", -16, 0), (late1 - 1.0, SW + "6", -20, -.1), (late1, K + "error-005", -17, 0),
     (mid("narr5", .68), IMP + "wood-heavy-001", -15, -.1), (mid("narr5", .86), IMP + "wood-heavy-001", -14, .1),
-    (s("narr6") - .1, SW + "7", -17, 0), (late2, POP, -18, 0), (mid("narr6", .62), K + "question-003", -18, 0),
+    (s("narr6") - .1, SW + "7", -17, 0), (late2, POP, -18, 0), (mid("narr6", .53), K + "question-003", -18, 0),
     # the law book lands, three steps
     (S["law"]["s"] + .02, SW + "9", -16, 0), (S["law"]["s"] + .4, RPG + "book-place2", -11, -.1),
-    *[(mid("narr7", u), IMP + "wood-medium-000", -16 + i, 0) for i, u in enumerate((.34, .52))], (mid("narr7", .72), IMP + "soft-heavy-002", -11, 0),
+    *[(mid("narr7", u), IMP + "wood-medium-000", -16 + i, 0) for i, u in enumerate((.31, .46))], (mid("narr7", .73), IMP + "soft-heavy-002", -11, 0),
     # zoom into the shirt: DUE becomes DUE DATE
     (S["tip"]["s"], SW + "7", -16, 0), (mid("narr8", .14), SW + "9", -14, 0), (due, IMP + "plate-heavy-000", -17, 0),
-    (mid("narr8", .48), POP, -14, 0), (mid("narr8", .72), JIN + "steel10", -16, 0), (e("narr8") + .1, K + "confirmation-004", -17, 0),
+    (mid("narr8", .55), POP, -14, 0), (mid("narr8", .8), JIN + "steel10", -16, 0), (e("narr8") + .1, K + "confirmation-004", -17, 0),
     # Linh types a better answer and sends it
     (S["rewrite"]["s"], SW + "7", -16, 0),
     *[(mid("linh3", u) + k * .085 + (k * 7 % 5) * .009, K + f"click-00{k * 3 % 5 + 1}", -25 + (k * 5 % 3), .1) for u in (0, .16, .28, .56, .74) for k in range(6)],

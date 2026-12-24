@@ -2,7 +2,7 @@
 """Join the chosen takes from out/takes/ into voice/<line id>.flac.
 
 Usage: assemble_takes.py <episode dir>. picks.json: {"<line id>": ["<take>", ...]}. "narr3.1-2#1" is the second utterance in that take (for "en3:" parts);
-a number between takes is the pause in seconds.
+a number between takes is the pause in seconds. "linh2.1-1~0.35" shortens every pause inside the take to at most 0.35 s.
 """
 import json, sys
 from pathlib import Path
@@ -21,12 +21,24 @@ def utterances(x, sr, gap=0.12):
 
 
 def clip(name):
+    name, _, longest = name.partition("~")
     take, _, nth = name.partition("#")
     x, sr = sf.read(HERE / take if "/" in take else HERE / "out" / "takes" / f"{take}.wav", dtype="float32")
     u = utterances(x, sr)
     a, b = u[int(nth)] if nth else (u[0][0], u[-1][1])
-    x = x[max(0, a - sr // 50): b + sr // 25].copy()  # keep the breath of onsets and final consonants
     n = sr // 100
+    if longest:
+        keep, parts = int(float(longest) * sr / 2), []
+        inner = [v for v in u if a <= v[0] and v[1] <= b]
+        for (p, q), nxt in zip(inner, inner[1:] + [None]):
+            lo = p if not parts else max(p - keep, prev + min(keep, (p - prev) // 2))
+            hi = q if nxt is None else min(q + keep, q + (nxt[0] - q) // 2)
+            y = x[max(0, lo - (sr // 50 if not parts else 0)): hi + (sr // 25 if nxt is None else 0)].copy()
+            m = min(n, len(y) // 4); y[:m] *= np.linspace(0, 1, m); y[-m:] *= np.linspace(1, 0, m)
+            parts.append(y); prev = q
+        x = np.concatenate(parts)
+    else:
+        x = x[max(0, a - sr // 50): b + sr // 25].copy()  # keep the breath of onsets and final consonants
     x[:n] *= np.linspace(0, 1, n); x[-n:] *= np.linspace(1, 0, n)
     voiced = np.abs(x) > 0.05 * np.abs(x).max()
     return x * (0.1 / np.sqrt(np.mean(x[voiced] ** 2))), sr
