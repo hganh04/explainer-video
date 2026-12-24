@@ -2,7 +2,7 @@
 """Voice + timeline for this episode.
 
 For every line in script.json, in order of preference:
-  1. voice/<line id>.wav|mp3|m4a  (a human recording)
+  1. voice/<line id>.wav|flac|mp3|m4a  (a recording, or a take made with voxcpm_takes.py)
   2. edge-tts, cached in out/tts/
   3. --silent: no voice, reading-speed timing only
 Writes timeline.js (read by index.html), out/voice.wav and out/linh-execute.srt.
@@ -16,8 +16,13 @@ OUT = HERE / "out"
 SR, ENV_FPS = 48000, 15
 
 
+# Rumble out, a little less mud, a little more presence, gentle compression for phone speakers
+POLISH = ("highpass=f=75,equalizer=f=260:t=q:w=1:g=-1.5,equalizer=f=4200:t=q:w=0.9:g=2,"
+          "acompressor=threshold=-20dB:ratio=2.5:attack=8:release=140:makeup=1.5")
+
+
 def load(path):
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-af", POLISH, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
                          check=True, capture_output=True).stdout
     a = np.frombuffer(raw, dtype=np.float32).copy()
     loud = np.flatnonzero(np.abs(a) > 0.012)  # trim leading/trailing silence
@@ -30,7 +35,7 @@ def load(path):
 
 
 def recording(line):
-    return next((p for e in ("wav", "mp3", "m4a") if (p := HERE / "voice" / f"{line['id']}.{e}").exists()), None)
+    return next((p for e in ("wav", "flac", "mp3", "m4a") if (p := HERE / "voice" / f"{line['id']}.{e}").exists()), None)
 
 
 def tts_path(line, voice, rate):
