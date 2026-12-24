@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Join the chosen takes from out/takes/ into voice/<line id>.flac.
 
-picks.json: {"<line id>": ["<take>", ...]}. "narr3.1-2#1" is the second utterance in that take (for "en3:" parts);
+Usage: assemble_takes.py <episode dir>. picks.json: {"<line id>": ["<take>", ...]}. "narr3.1-2#1" is the second utterance in that take (for "en3:" parts);
 a number between takes is the pause in seconds.
 """
-import json
+import json, sys
 from pathlib import Path
 import numpy as np, soundfile as sf
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()  # episode directory
 
 
 def utterances(x, sr, gap=0.12):
@@ -22,7 +22,7 @@ def utterances(x, sr, gap=0.12):
 
 def clip(name):
     take, _, nth = name.partition("#")
-    x, sr = sf.read(HERE / "out" / "takes" / f"{take}.wav", dtype="float32")
+    x, sr = sf.read(HERE / take if "/" in take else HERE / "out" / "takes" / f"{take}.wav", dtype="float32")
     u = utterances(x, sr)
     a, b = u[int(nth)] if nth else (u[0][0], u[-1][1])
     x = x[max(0, a - sr // 50): b + sr // 25].copy()  # keep the breath of onsets and final consonants

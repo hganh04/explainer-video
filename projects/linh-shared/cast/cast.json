@@ -1,0 +1,22 @@
+{
+  "narrator": {
+    "ref_text": "Hôm nay chúng ta sẽ cùng tìm hiểu một câu chuyện rất thú vị trong nghề luật. Chỉ một từ thôi, nhưng hiểu sai là mất cả tỷ đồng đấy. Các bạn đã sẵn sàng chưa?",
+    "design": "A thirty-five-year-old man with a warm, deep, clear male voice, engaging documentary narrator, clean studio recording"
+  },
+  "linh": {
+    "ref_text": "Em chào anh chị ạ! Em là Linh, thực tập sinh mới của công ty. Em rất vui vì được làm việc cùng mọi người. Có việc gì anh chị cứ giao cho em nhé, em làm được hết ạ!",
+    "design": "Cô gái trẻ 21 tuổi, giọng Hà Nội chuẩn, trong trẻo, tươi vui, nhanh nhẹn, hồn nhiên, thu âm phòng thu"
+  },
+  "boss": {
+    "ref_text": "Các em chú ý nhé. Hợp đồng này rất quan trọng, khách hàng đang chờ chúng ta trả lời. Phải đọc thật kỹ từng điều khoản, không được để sai một chữ nào.",
+    "design": "A middle-aged man with a deep, low-pitched, firm male voice, serious and authoritative, clean studio recording"
+  },
+  "client": {
+    "ref_text": "Anh nghe đây em. Ừ, bên anh chuẩn bị xong hết rồi, chỉ chờ bên em thôi. Có gì cứ gọi cho anh nhé, anh lúc nào cũng sẵn sàng.",
+    "design": "A cheerful fifty-year-old man with a low, slightly husky male voice, relaxed and friendly, clean studio recording"
+  },
+  "opp": {
+    "design": "A forty-year-old woman with a cool, sharp, confident female voice, a shrewd lawyer, clean studio recording",
+    "ref_text": "Chào anh, tôi là luật sư của bên nguyên đơn. Tôi đã đọc rất kỹ hồ sơ rồi. Nếu bên anh không đưa ra được chứng cứ, thì chúng ta sẽ gặp nhau ở tòa."
+  }
+}

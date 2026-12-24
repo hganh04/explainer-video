@@ -5,14 +5,12 @@ For every line in script.json, in order of preference:
   1. voice/<line id>.wav|flac|mp3|m4a  (a recording, or a take made with voxcpm_takes.py)
   2. edge-tts, cached in out/tts/
   3. --silent: no voice, reading-speed timing only
-Writes timeline.js (read by index.html), out/voice.wav and out/linh-execute.srt.
+Writes timeline.js (read by index.html), out/voice.wav and out/<episode>.srt.
 """
 import argparse, asyncio, hashlib, json, os, subprocess, wave
 from pathlib import Path
 import numpy as np
 
-HERE = Path(__file__).resolve().parent
-OUT = HERE / "out"
 SR, ENV_FPS = 48000, 15
 
 
@@ -69,9 +67,13 @@ async def synthesize(jobs, rate):
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("episode", type=Path)
     ap.add_argument("--silent", action="store_true")
     ap.add_argument("--rate", default="+4%")
     args = ap.parse_args()
+    global HERE, OUT
+    HERE = args.episode.resolve()
+    OUT = HERE / "out"
     doc = json.loads((HERE / "script.json").read_text("utf-8"))
     OUT.mkdir(exist_ok=True)
 
@@ -119,7 +121,7 @@ def main():
 
     f = lambda t: "%02d:%02d:%02d,%03d" % (t // 3600, t % 3600 // 60, t % 60, round(t % 1 * 1000) % 1000)
     srt = [f"{i}\n{f(lines[l['id']]['s'])} --> {f(lines[l['id']]['e'])}\n{l['say']}\n" for i, l in enumerate(doc["lines"], 1)]
-    (OUT / "linh-execute.srt").write_text("\n".join(srt), "utf-8")
+    (OUT / f"{HERE.name}.srt").write_text("\n".join(srt), "utf-8")
     print(f"{cur:.1f}s, {len(clips)}/{len(doc['lines'])} voiced lines")
 
 

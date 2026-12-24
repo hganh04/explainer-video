@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Voice every line with VoxCPM2, the Apache-2.0 cloning model Mimvox ships.
 
-  python voxcpm_takes.py --model <VoxCPM2 weights dir> [--seeds 1,2] [--only id,id]
+  python voxcpm_takes.py <episode dir> --model <VoxCPM2 weights dir> [--seeds 1,2] [--only id,id]
 
-Each speaker is cloned from cast/<who>.flac, itself designed by VoxCPM2 from the "design" text in script.json.
+Each speaker is cloned from cast/<who>.flac, itself designed by VoxCPM2 from the "design" text in cast/cast.json.
 Vietnamese-only lines continue the Vietnamese clip; a line with English in it takes only the timbre, so that the
 Vietnamese clip does not pull the English words into a Vietnamese accent. Takes land in out/takes/<id>-<seed>.wav;
 copy the chosen one to voice/<id>.flac.
@@ -14,12 +14,15 @@ import numpy as np, soundfile as sf, torch
 from voxcpm import VoxCPM
 from voxcpm.model import voxcpm as v1, voxcpm2 as v2
 
-HERE = Path(__file__).resolve().parent
+CAST = Path(__file__).resolve().parent / "cast"
 ap = argparse.ArgumentParser()
+ap.add_argument("episode", type=Path)
 ap.add_argument("--model", required=True)
 ap.add_argument("--seeds", default="1,2")
 ap.add_argument("--only", default="")
 args = ap.parse_args()
+HERE = args.episode.resolve()
+cast = json.loads((CAST / "cast.json").read_text("utf-8"))
 device = "cuda" if torch.cuda.is_available() else "cpu"
 if device == "cpu":  # most CPUs only emulate the checkpoint's bfloat16
     for m in (v1, v2):
@@ -49,8 +52,8 @@ for seed in map(int, args.seeds.split(",")):
         out = takes / f"{name}-{seed}.wav"
         if out.exists():
             continue
-        ref, t = str(HERE / "cast" / f"{who}.flac"), time.time()
-        extra = {} if lang == "en" else {"prompt_wav_path": ref, "prompt_text": doc["cast"][who]["ref_text"]}
+        ref, t = str(CAST / f"{who}.flac"), time.time()
+        extra = {} if lang == "en" else {"prompt_wav_path": ref, "prompt_text": cast[who]["ref_text"]}
         torch.manual_seed(seed)
         with torch.inference_mode():
             w = model.generate(text=text, reference_wav_path=ref, cfg_value=2.0, inference_timesteps=10, **extra)

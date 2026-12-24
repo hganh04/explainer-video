@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linh đi thực tập · Tập 2: Without prejudice</title>
+</head>
+<body>
+<script type="module">
+import TL from "./timeline.js";
+import { TAU, Easing, clamp } from "/core/runtime/motion.js";
+import { episode } from "/projects/linh-shared/kit.js";
+
+const { st, c, SC, LN, mid, talk, INK, PAPER, RED, YEL, BLUE, TEAL, at, pop, shape, rect, oval, text, marked, bubble,
+  linh, opp, hand, on, fade, popIn, office, mailHead, card, strike, badge, run } = episode(TL, {
+  id: "linh-without-prejudice", title: "Linh đi thực tập · Tập 2: Without prejudice",
+  chapters: { crisis: "Sự cố", title: "Hôm đó", quiz: "Đố bạn", answer: "Giải thích", tip: "Lưu ý", cliff: "Tập sau" },
+});
+const PLUM = "#6B2D5C";
+
+// The settlement letter. head: 1 = "WITHOUT PREJUDICE" is there, 0 = an empty dashed slot
+function letter(x, y, w, a, head) {
+  at(x, y, w / 420, a, () => {
+    rect(12, 14, 420, 540, 10, "#1D243333"); rect(0, 0, 420, 540, 10, PAPER);
+    if (head > 0) fade(head, () => { rect(34, 36, 352, 66, 10, YEL); text("WITHOUT PREJUDICE", 210, 70, 32, { align: "center", weight: 900 }); });
+    if (head < 1) fade(1 - head, () => { c.save(); c.setLineDash([14, 10]); rect(34, 36, 352, 66, 10, "#E4572E18", RED, 5); c.restore(); });
+    for (let i = 0; i < 4; i++) rect(46, 142 + i * 34, [328, 300, 328, 210][i], 9, 4, "#D5D3CB");
+    text("We offer", 46, 312, 32, { weight: 600, color: "#5C6675" });
+    text("500.000.000 ₫", 46, 362, 41, { weight: 900 });
+    for (let i = 0; i < 3; i++) rect(46, 418 + i * 34, [328, 280, 160][i], 9, 4, "#D5D3CB");
+  });
+}
+function court(x, y, k) {
+  at(x, y, k, 0, () => {
+    shape("M-190 -110L0 -220L190 -110Z", INK); oval(0, -148, 22, 22, YEL);
+    rect(-176, -106, 352, 30, 4, INK);
+    for (const i of [-132, -44, 44, 132]) rect(i - 21, -72, 42, 172, 6, PAPER, INK, 6);
+    rect(-190, 104, 380, 28, 4, INK); rect(-214, 136, 428, 28, 4, INK);
+    text("TÒA ÁN", 0, 206, 46, { align: "center", weight: 900 });
+  });
+}
+function shield(x, y, k) {
+  at(x, y, k, 0, () => {
+    shape("M0 -130Q60 -96 112 -96V10Q104 100 0 146Q-104 100 -112 10V-96Q-60 -96 0 -130Z", TEAL, "#fff", 12);
+    shape("M-46 4L-12 40L50 -34", null, "#fff", 24);
+  });
+}
+
+run({
+  crisis(T) {
+    const P = st.isPortrait, W = st.W, H = st.H, cx = P ? 540 : 1390, cy = P ? 1230 : 500;
+    rect(-40, -40, W + 80, H + 80, 0, PLUM);
+    fade(0.5, () => {
+      for (let i = 0; i < 18; i++) {
+        const a = (i / 18) * TAU + T * 0.05;
+        shape(`M${cx} ${cy}L${cx + 2200 * Math.cos(a)} ${cy + 2200 * Math.sin(a)}L${cx + 2200 * Math.cos(a + 0.17)} ${cy + 2200 * Math.sin(a + 0.17)}Z`, "#531F47");
+      }
+    });
+    const reply = T >= LN.linh1.s - 0.1, buzz = reply ? 0 : Math.sin(T * 60) * 4 * talk("opp", T);
+    linh(T, cx, cy, P ? 1.75 : 1.5, {
+      mood: "shock", look: reply ? 0 : -1, tilt: reply ? 0.05 : -0.05, say: talk("linh", T),
+      arm: () => at(-168 + buzz, 250, 1, -0.16, () => {
+        rect(-78, -140, 156, 276, 26, INK); rect(-66, -124, 132, 244, 14, "#fff");
+        oval(0, -62, 34, 34, PLUM); text("LS", 0, -61, 28, { align: "center", color: "#fff", weight: 800, decorative: true });
+        rect(-44, -12, 88, 10, 5, INK); rect(-30, 10, 60, 8, 4, "#A8B0BA");
+        oval(-30, 76, 21, 21, "#D33A2C"); oval(30, 76, 21, 21, "#2E9E5B");
+        shape("M70 58L190 150L150 262L52 116Z", "#EFAE1B"); hand(76, 84);
+      }),
+    });
+    const [bx, by, bw, bh, tx, ty] = P ? [72, 190, 936, 560, 250, 900] : [96, 150, 860, 560, 1070, 560];
+    if (!reply) at(tx, ty, T < 0.4 ? 0.9 + 0.1 * pop(T) : 1, 0, () => { c.translate(-tx, -ty);
+      bubble(bx, by, bw, bh, tx, ty);
+      text("Luật sư bên kia", bx + 60, by + 78, 40, { color: PLUM });
+      text("Thư bên em ghi", bx + 60, by + 186, 88, { weight: 800, letterSpacing: -2 });
+      text("rõ: chịu trả", bx + 60, by + 296, 88, { weight: 800, letterSpacing: -2 });
+      text("500 triệu!", bx + 60, by + 436, 146, { weight: 900, color: RED, letterSpacing: -4 });
+    });
+    else {
+      const [x, y, w, h, ax, ay] = P ? [110, 330, 860, 400, 540, 840] : [96, 230, 860, 400, 1090, 430];
+      popIn(T, LN.linh1.s - 0.1, ax, ay, () => {
+        bubble(x, y, w, h, ax, ay, INK);
+        text("Ơ, đó chỉ là", x + 60, y + 135, 98, { color: "#fff", weight: 800, letterSpacing: -2 });
+        text("đề nghị hòa giải mà?", x + 60, y + 265, 92, { color: YEL, weight: 800, letterSpacing: -2, maxWidth: w - 110 });
+      });
+    }
+  },
+
+  title(T) {
+    const P = st.isPortrait, t = T - SC.title.s;
+    rect(0, 0, st.W, st.H, 0, YEL);
+    oval(P ? 540 : 1430, P ? 1480 : 760, P ? 560 : 520, P ? 560 : 520, "#FFDB73");
+    linh(T, P ? 540 : 1430, P ? 1290 : 540, P ? 1.55 : 1.45, { look: P ? 0 : -0.6 });
+    const x = P ? 72 : 96, y = P ? 300 : 330, a = on(t, 0.15), yy = y + (P ? 350 : 340);
+    fade(a, () => ["Linh đi", "thực tập"].forEach((s, i) => text(s, x - (1 - a) * 80, y + i * (P ? 185 : 175), P ? 180 : 170, { weight: 900, letterSpacing: -6 })));
+    fade(on(t, 0.4), () => { rect(x, yy - 56, 820, 112, 20, INK); text("Tập 2: without prejudice", x + 410, yy + 2, 62, { align: "center", color: YEL, weight: 800 }); });
+  },
+
+  email(T) {
+    const P = st.isPortrait, t = T - SC.email.s;
+    rect(0, 0, st.W, st.H, 0, BLUE);
+    P ? office(90, 1010, 900, 620) : office(1130, 90, 700, 640);
+    const cutAt = mid("linh2", 0.86), sure = on(T, mid("linh2", 0.6), 0.3), gone = on(T, cutAt + 0.45, 0.35);
+    linh(T, P ? 560 : 1500, P ? 1370 : 610, P ? 1.45 : 1.25, { mood: sure > 0.5 ? "happy" : "smile", look: -0.6, tilt: 0.05 * sure, say: talk("linh", T) });
+    const e = on(t, 0.1, 0.6), x = P ? 72 : 96, y = (P ? 170 : 130) + (1 - e) * 60, w = P ? 936 : 960, h = P ? 610 : 500, k = P ? 78 : 74;
+    fade(e, () => {
+      card(x, y, w, h); mailHead(x, y, w, "Gửi thư này cho bên kia nhé");
+      fade(1 - gone, () => {
+        marked(["*Without prejudice*"], x + 54, y + 232, k, 0, on(T, LN.boss1.s, 0.6));
+        strike(x + 40, x + (P ? 770 : 735), y + 232, on(T, cutAt, 0.35));
+      });
+      const up = -40 * gone;
+      marked(["We offer 500 million", "dong to settle", "this dispute."], x + 54, y + (P ? 350 : 318) + up, P ? 72 : 62, P ? 92 : 74, 0);
+    });
+    const box = P ? [72, 840, 800, 250, 400, 1140] : [96, 690, 860, 260, 1060, 780];
+    const [bx, by, bw, bh, tx, ty] = box, second = T > mid("linh2", 0.6);
+    const say = (a, b, t0) => popIn(T, t0, tx, ty, () => {
+      bubble(bx, by, bw, bh, tx, ty, INK);
+      text(a, bx + 52, by + 80, 58, { color: "#fff", weight: 700 }); text(b, bx + 52, by + 168, 70, { color: YEL, weight: 800, maxWidth: bw - 100 });
+    });
+    second ? say("Nghe thừa quá,", "em xóa nhé!", mid("linh2", 0.6)) : say("Without prejudice là", "“không định kiến”?", LN.linh2.s - 0.1);
+  },
+
+  // The letter reaches opposing counsel without its first line
+  send(T) {
+    const P = st.isPortrait, t = T - SC.send.s, fly = Easing.easeInOutCubic(clamp((t - 0.15) / 0.9));
+    rect(0, 0, st.W, st.H, 0, TEAL);
+    oval(P ? 640 : 1360, P ? 1400 : 620, P ? 460 : 430, P ? 460 : 430, "#1B8580");
+    const got = T > LN.opp2.s - 0.2;
+    opp(T, P ? 640 : 1360, P ? 1280 : 520, P ? 1.45 : 1.35, { mood: got ? "happy" : "smile", look: -0.7, tilt: got ? 0.04 : 0, say: talk("opp", T) });
+    const x1 = P ? 60 : 760, y1 = P ? 1290 : 470;
+    letter(-520 + (x1 + 520) * fly, y1 - Math.sin(fly * Math.PI) * 260, P ? 400 : 390, -0.35 + 0.29 * fly, 0);
+    const [bx, by, bw, bh, tx, ty] = P ? [72, 200, 936, 480, 640, 900] : [96, 110, 800, 330, 1130, 330];
+    popIn(T, LN.opp2.s - 0.1, tx, ty, () => {
+      bubble(bx, by, bw, bh, tx, ty);
+      text("Hay quá!", bx + 56, by + (P ? 105 : 80), P ? 88 : 72, { weight: 800, color: PLUM });
+      text("Họ tự nhận", bx + 56, by + (P ? 235 : 170), P ? 104 : 80, { weight: 800, letterSpacing: -2 });
+      text("phải trả tiền rồi.", bx + 56, by + (P ? 360 : 256), P ? 104 : 80, { weight: 800, letterSpacing: -2, maxWidth: bw - 110 });
+    });
+  },
+
+  quiz(T) {
+    const P = st.isPortrait, t = T - SC.quiz.s, go = LN.narr2.e + 0.1;
+    rect(0, 0, st.W, st.H, 0, TEAL);
+    oval(P ? 730 : 1560, P ? 1410 : 630, 410, 410, "#1B8580");
+    opp(SC.quiz.s, P ? 730 : 1560, P ? 1370 : 590, P ? 1.3 : 1.25, { mood: "happy", look: -0.7 });
+    letter(P ? 80 : 790, P ? 960 : 400, P ? 420 : 400, -0.05, 0);
+    const x = P ? 72 : 96, y = P ? 260 : 220, s = P ? 170 : 150;
+    fade(on(t, 0.3), () => {
+      text("Linh sai", x, y, s, { color: "#fff", weight: 900, letterSpacing: -5 });
+      text("ở đâu?", x, y + s + 10, s, { color: YEL, weight: 900, letterSpacing: -5 });
+    });
+    fade(on(T, mid("narr2", 0.6)), () => {
+      const left = clamp(5 - (T - go), 0, 5), n = Math.max(1, Math.ceil(left)), kx = P ? 172 : 206, ky = P ? 690 : 620, R = P ? 100 : 110;
+      at(kx, ky, T > go ? 1 + 0.08 * Math.exp(-((T - go) % 1) * 8) : 1, 0, () => {
+        oval(0, 0, R, R, "#0A5252");
+        if (left > 0) { const arc = new Path2D(); arc.arc(0, 0, R - 10, -TAU / 4, -TAU / 4 + TAU * (left / 5)); shape(arc, null, YEL, 20); }
+        text(String(n), 0, 4, 104, { align: "center", color: "#fff", weight: 900 });
+      });
+      text("Bạn có", kx + R + 40, ky - 32, 48, { color: "#D5ECEA", weight: 600 });
+      text("5 giây", kx + R + 40, ky + 30, 60, { color: "#fff", weight: 800 });
+    });
+  },
+
+  answer(T) {
+    const P = st.isPortrait, t = T - SC.answer.s;
+    rect(0, 0, st.W, st.H, 0, YEL);
+    const x = P ? 72 : 96, y = P ? 240 : 230, s = P ? 168 : 150;
+    fade(on(t, 0.15), () => { text("without", x, y, s, { weight: 900, letterSpacing: -5 }); text("prejudice", x, y + s * 0.98, s, { weight: 900, letterSpacing: -5 }); });
+    const w = P ? 936 : 850, cx = P ? x : 974, slide = (p, fn) => fade(p, () => at(0, 60 * (1 - p), 1, 0, fn));
+    const y1 = P ? 540 : 130, y2 = P ? 800 : 390;
+    slide(on(T, mid("narr3", 0.42), 0.35), () => {
+      card(cx, y1, w, 200); badge(cx + 105, y1 + 100, 58, false);
+      text("không định kiến", cx + 200, y1 + 102, 80, { weight: 800, color: "#5C6675", letterSpacing: -2, maxWidth: w - 240 });
+      strike(cx + 190, cx + w - 50, y1 + 104, on(T, mid("narr3", 0.8), 0.35), 14);
+    });
+    slide(on(T, mid("narr4", 0.2), 0.4), () => {
+      card(cx, y2, w, 430); badge(cx + 105, y2 + 110, 58, true);
+      text("không làm", cx + 200, y2 + 110, 92, { weight: 900, letterSpacing: -3 });
+      text("phương hại đến quyền", cx + 50, y2 + 235, 84, { weight: 900, color: "#B93A16", letterSpacing: -3, maxWidth: w - 100 });
+      text("của bên đưa ra đề nghị", cx + 50, y2 + 345, 62, { weight: 600, maxWidth: w - 100 });
+    });
+    fade(on(T, mid("narr4", 0.45)), () => {
+      const yy = P ? 1330 : 590;
+      text("prejudice ở đây là", x, yy, 58, { weight: 600 });
+      text("tổn hại về quyền", x, yy + 88, P ? 92 : 84, { weight: 900, color: TEAL, letterSpacing: -2 });
+    });
+  },
+
+  // The label turns the letter away from the court's evidence, if the content is a real negotiation
+  shield(T) {
+    const P = st.isPortrait, t = T - SC.shield.s;
+    rect(0, 0, st.W, st.H, 0, "#F4EBD8");
+    const cx = P ? 790 : 850, cy = P ? 560 : 400, go = Easing.easeInOutCubic(clamp((T - mid("narr5", 0.3)) / 0.7)), back = on(T, mid("narr5", 0.3) + 0.7, 0.5);
+    court(cx, cy, P ? 1.05 : 1.05);
+    const lx = (P ? 70 : 96) + 110 * go * (1 - back);
+    letter(lx, P ? 330 : 190, P ? 370 : 360, -0.04 - 0.05 * go * (1 - back), 1);
+    popIn(T, mid("narr5", 0.3) + 0.6, lx + 340, cy + 130, () => shield(lx + (P ? 345 : 345), cy + (P ? 170 : 175), P ? 0.8 : 0.85));
+    fade(on(T, mid("narr5", 0.62)), () => {
+      const y = P ? 890 : 740, w = P ? 936 : 930, x = P ? 72 : 96;
+      rect(x, y, w, 130, 26, TEAL); text("Thường không làm chứng cứ", x + w / 2, y + 67, 62, { align: "center", color: "#fff", weight: 800, letterSpacing: -1, maxWidth: w - 60 });
+    });
+    fade(on(T, LN.narr6.s - 0.1, 0.5), () => {
+      const x = P ? 72 : 1130, y = P ? 1060 : 170, w = P ? 936 : 700, two = on(T, mid("narr6", 0.5), 0.35);
+      rect(x, y, w, P ? 470 : 700, 36, INK);
+      text("Cần đủ cả hai", x + 50, y + 76, 54, { color: YEL, weight: 800 });
+      const row = (yy, a, b, ok) => { badge(x + 100, yy, 44, true); text(a, x + 175, yy - 32, 42, { color: "#C9D2DE", weight: 600 }); text(b, x + 175, yy + 24, 58, { color: "#fff", weight: 800, letterSpacing: -1, maxWidth: w - 210 }); };
+      row(y + (P ? 200 : 270), "Nhãn", "Without prejudice");
+      fade(two, () => row(y + (P ? 355 : 490), "Nội dung", "Thương lượng thật sự"));
+    });
+  },
+
+  tip(T) {
+    const P = st.isPortrait, t = T - SC.tip.s;
+    rect(0, 0, st.W, st.H, 0, BLUE);
+    const x = P ? 72 : 96, y = P ? 180 : 130, w = P ? 936 : 850, h = P ? 760 : 700;
+    fade(on(t, 0.1), () => {
+      card(x, y, w, h);
+      text("Quyết định của tòa", x + 54, y + 80, 48, { color: TEAL, weight: 800 });
+      rect(x + 54, y + 126, w - 108, 4, 0, "#E4E1D8");
+      marked(["dismissed", "*without prejudice*"], x + 54, y + 220, P ? 92 : 84, 122, on(T, mid("narr7", 0.38), 0.5), { weight: 800 });
+      fade(on(T, mid("narr7", 0.6)), () => text("= đơn kiện bị bác", x + 54, y + 480, 72, { weight: 800, letterSpacing: -2 }));
+      fade(on(T, mid("narr7", 0.8)), () => {
+        text("vẫn có thể kiện lại", x + 54, y + 580, 72, { weight: 900, color: "#B93A16", letterSpacing: -2 });
+      });
+    });
+    const p = on(T, LN.narr8.s - 0.1, 0.5), vx = P ? 72 : 990, vy = P ? 1000 : 130, vw = P ? 936 : 834, vh = P ? 530 : 700;
+    fade(p, () => at(0, (1 - p) * 120, 1, 0, () => {
+      rect(vx, vy, vw, vh, 36, RED);
+      const yy = vy + (P ? 0 : 80);
+      oval(vx + 118, yy + 118, 66, 66, YEL); rect(vx + 107, yy + 76, 22, 52, 10, INK); oval(vx + 118, yy + 150, 13, 13, INK);
+      text("Ở Việt Nam", vx + 215, yy + 120, 92, { color: "#fff", weight: 900, letterSpacing: -3 });
+      text("đừng mặc định có", vx + 54, yy + 270, 78, { color: "#fff", weight: 700, letterSpacing: -2, maxWidth: vw - 100 });
+      text("tác dụng tương tự", vx + 54, yy + 370, 82, { color: "#fff", weight: 900, letterSpacing: -2, maxWidth: vw - 100 });
+    }));
+  },
+
+  rewrite(T) {
+    const P = st.isPortrait, t = T - SC.rewrite.s;
+    rect(0, 0, st.W, st.H, 0, "#F4EBD8");
+    oval(P ? 540 : 1480, P ? 1480 : 760, P ? 560 : 480, P ? 560 : 480, "#EBDDC0");
+    linh(T, P ? 540 : 1480, P ? 1330 : 590, P ? 1.4 : 1.3, { look: P ? 0 : -0.6, say: talk("linh", T) });
+    const e = on(t, 0.1, 0.5), x = P ? 72 : 96, y = P ? 180 : 130, w = P ? 936 : 980, h = P ? 760 : 700;
+    fade(e, () => { rect(x, y + (1 - e) * 60, w, h, 44, TEAL); text("Thư gửi bên kia", x + 54, y + 76, 42, { color: "#D5ECEA", weight: 600 }); });
+    [["Without prejudice", 0, true], ["This offer is not", 0.4], ["an admission", 0.58], ["of liability.", 0.78]].forEach(([s, u, hot], i) => {
+      const n = Math.floor(clamp((T - mid("linh3", u)) / 0.5) * s.length);
+      if (n > 0) text(s.slice(0, n), x + 54, y + 205 + i * 125 + (i ? 40 : 0), hot ? 96 : 86, { color: hot ? YEL : "#fff", weight: hot ? 900 : 600, letterSpacing: hot ? -3 : 0 });
+    });
+  },
+
+  cliff(T) {
+    const P = st.isPortrait, t = T - SC.cliff.s;
+    rect(0, 0, st.W, st.H, 0, BLUE);
+    P ? office(90, 1010, 900, 620) : office(1130, 90, 700, 640);
+    const s = T > LN.linh4.s - 0.1;
+    linh(T, P ? 560 : 1500, P ? 1370 : 610, P ? 1.45 : 1.25, { look: s ? 0.7 : -0.6, tilt: s ? 0.09 * on(T, LN.linh4.s) : 0, say: talk("linh", T) });
+    const e = on(t, 0.3, 0.5), x = P ? 72 : 96, y = (P ? 170 : 130) - (1 - e) * 80, w = P ? 936 : 960, h = P ? 540 : 500;
+    fade(e, () => {
+      card(x, y, w, h); mailHead(x, y, w, "Email mới");
+      marked(["Please deliver", "on Monday.", "*Time is of the essence*."], x + 54, y + 232, P ? 74 : 72, 104, on(T, mid("boss2", 0.55), 0.6));
+    });
+    const [bx, by, bw, bh, tx, ty] = P ? [72, 790, 760, 250, 420, 1105] : [96, 690, 800, 240, 1040, 780], end = on(T, LN.narr10.s - 0.1, 0.4);
+    if (end <= 0) popIn(T, LN.linh4.s - 0.1, tx, ty, () => {
+      bubble(bx, by, bw, bh, tx, ty, INK);
+      text("Thời gian là", bx + 52, by + bh / 2 - 44, 76, { color: "#fff", weight: 800 });
+      text("“tinh hoa” ạ?", bx + 52, by + bh / 2 + 46, 76, { color: YEL, weight: 800 });
+    });
+    fade(end, () => {
+      rect(bx, by, P ? 936 : 860, bh, 36, RED);
+      text("Đúng hay sai?", bx + 52, by + bh / 2 - 48, 92, { color: "#fff", weight: 900, letterSpacing: -3 });
+      text("Xem ở tập 3", bx + 52, by + bh / 2 + 56, 64, { color: "#fff", weight: 700 });
+    });
+  },
+});
+</script>
+</body>
+</html>

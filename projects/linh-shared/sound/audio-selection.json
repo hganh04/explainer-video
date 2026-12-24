@@ -2505,6 +2505,214 @@
         "modifications_allowed": true
       },
       "style_hints": []
+    },
+    {
+      "id": "bgm-marty-gots-a-plan",
+      "title": "Marty Gots a Plan",
+      "kind": "music",
+      "category": "caper",
+      "tags": [
+        "caper",
+        "comedy",
+        "pizzicato"
+      ],
+      "recommended_use_zh": "小聪明计划、铺垫到揭晓的动作喜剧",
+      "author": "Kevin MacLeod",
+      "source_id": "bgm-marty-gots-a-plan",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500015",
+      "path": "audio/music/bgm-marty-gots-a-plan.mp3",
+      "sha256": "948e7a1253da8af51dc30b71b3c1c08deebaaf5454547367a23736d3df6a2667",
+      "original_sha256": "948e7a1253da8af51dc30b71b3c1c08deebaaf5454547367a23736d3df6a2667",
+      "original_filename": "Marty Gots a Plan.mp3",
+      "bytes": 5380559,
+      "duration": 168.071844,
+      "sample_rate": 44100,
+      "channels": 2,
+      "license": {
+        "id": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence_paths": [
+          "licenses/CC-BY-4.0.txt",
+          "evidence/bgm-marty-gots-a-plan/official-record.json",
+          "evidence/bgm-marty-gots-a-plan/acquisition.json"
+        ],
+        "attribution_required": true,
+        "attribution": "\"Marty Gots a Plan\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/\nSource: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500015\nLibrary copy: original MP3 unchanged. In a finished video, disclose actual edits/synchronization.",
+        "commercial_use": true,
+        "redistribution": true,
+        "modifications_allowed": true
+      },
+      "modifications": [],
+      "verified_at": "2026-11-14",
+      "qa": {
+        "decode": "pass"
+      },
+      "official_metadata": {
+        "length": "00:02:48",
+        "bpm": "140",
+        "instruments": "Cello, Viola, Violin, English Horn, Alto Flute, Percussion, Marimba",
+        "feel": "Humorous, Bouncy, Mysterious",
+        "uploaded": "2015-02-11"
+      },
+      "roles": [
+        "caper-bed",
+        "comic-bed"
+      ],
+      "style_hints": [
+        "B5",
+        "B6"
+      ]
+    },
+    {
+      "id": "fupi-erase-erase-0",
+      "title": "Erase 0",
+      "kind": "transition",
+      "category": "erase",
+      "tags": [
+        "airy",
+        "disappear",
+        "erase",
+        "escape",
+        "擦除",
+        "转场"
+      ],
+      "author": "Fupi",
+      "source_id": "fupi-erase",
+      "source_url": "https://opengameart.org/content/erase-escape",
+      "path": "audio/fupi-erase/erase_0.wav",
+      "sha256": "9ba3844a664b12b34e252a75d98004d8ed6201fb252d3565cbca36a9b253cdab",
+      "original_sha256": "9ba3844a664b12b34e252a75d98004d8ed6201fb252d3565cbca36a9b253cdab",
+      "original_filename": "erase_0.wav",
+      "canonical_pcm_sha256": "675ea6663f5b6faa8a3c5201569ca51be27fcc283f4c9d6f8681b3a1335310a3",
+      "duration": 1.198367,
+      "sample_rate": 44100,
+      "channels": 2,
+      "bytes": 211436,
+      "license": {
+        "id": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "evidence_paths": [
+          "licenses/CC0-1.0-legalcode.html.txt",
+          "evidence/fupi-erase/acquisition.json"
+        ],
+        "attribution_required": false,
+        "attribution": "Erase / Escape — Fupi (CC0 1.0)",
+        "commercial_use": true,
+        "redistribution": true,
+        "modifications_allowed": true
+      },
+      "modifications": [],
+      "verified_at": "2026-11-14",
+      "qa": {
+        "decode": "pass",
+        "peak_dbfs": -12.96,
+        "rms_dbfs": -33.63,
+        "near_full_scale_samples": 0
+      },
+      "roles": [
+        "diagram-erase"
+      ],
+      "style_hints": [
+        "B9"
+      ]
+    },
+    {
+      "id": "kenney-impact-impact-plate-heavy-000",
+      "title": "Impact Plate Heavy 000",
+      "kind": "sfx",
+      "category": "impact",
+      "tags": [
+        "contact",
+        "heavy",
+        "material",
+        "plate",
+        "碰撞"
+      ],
+      "author": "Kenney",
+      "source_id": "kenney-impact",
+      "source_url": "https://kenney.nl/assets/impact-sounds",
+      "path": "audio/kenney-impact/impactPlate_heavy_000.ogg",
+      "sha256": "112d4f93ddcc370b410630f971c0f5d991856102da9c76bc5c5540d388e75aaa",
+      "original_sha256": "112d4f93ddcc370b410630f971c0f5d991856102da9c76bc5c5540d388e75aaa",
+      "original_filename": "impactPlate_heavy_000.ogg",
+      "canonical_pcm_sha256": "c04d966aba002487832dc27325e440d17a0c84fadf612cc8d59e1e3a6bbadb3b",
+      "duration": 0.488662,
+      "sample_rate": 44100,
+      "channels": 2,
+      "bytes": 10032,
+      "license": {
+        "id": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "evidence_paths": [
+          "licenses/CC0-1.0-legalcode.html.txt",
+          "evidence/kenney-impact/original-license-1.txt",
+          "evidence/kenney-impact/acquisition.json"
+        ],
+        "attribution_required": false,
+        "attribution": "Impact Sounds — Kenney (CC0 1.0)",
+        "commercial_use": true,
+        "redistribution": true,
+        "modifications_allowed": true
+      },
+      "modifications": [],
+      "verified_at": "2026-11-14",
+      "qa": {
+        "decode": "pass",
+        "peak_dbfs": 2.2,
+        "rms_dbfs": -19.62,
+        "near_full_scale_samples": 15
+      },
+      "roles": [],
+      "style_hints": []
+    },
+    {
+      "id": "kenney-impact-impact-wood-heavy-000",
+      "title": "Impact Wood Heavy 000",
+      "kind": "sfx",
+      "category": "impact",
+      "tags": [
+        "contact",
+        "heavy",
+        "material",
+        "wood",
+        "碰撞"
+      ],
+      "author": "Kenney",
+      "source_id": "kenney-impact",
+      "source_url": "https://kenney.nl/assets/impact-sounds",
+      "path": "audio/kenney-impact/impactWood_heavy_000.ogg",
+      "sha256": "15ff82332f342c30e469215539e1cc57e11b221aa2cf7e11e811d313a9927f3d",
+      "original_sha256": "15ff82332f342c30e469215539e1cc57e11b221aa2cf7e11e811d313a9927f3d",
+      "original_filename": "impactWood_heavy_000.ogg",
+      "canonical_pcm_sha256": "14d7b372468dc066f0b539b13bc05aaad4dd9cf8ab81ca142d61fad754d33601",
+      "duration": 0.313039,
+      "sample_rate": 44100,
+      "channels": 2,
+      "bytes": 6233,
+      "license": {
+        "id": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "evidence_paths": [
+          "licenses/CC0-1.0-legalcode.html.txt",
+          "evidence/kenney-impact/original-license-1.txt",
+          "evidence/kenney-impact/acquisition.json"
+        ],
+        "attribution_required": false,
+        "attribution": "Impact Sounds — Kenney (CC0 1.0)",
+        "commercial_use": true,
+        "redistribution": true,
+        "modifications_allowed": true
+      },
+      "modifications": [],
+      "verified_at": "2026-11-14",
+      "qa": {
+        "decode": "pass",
+        "peak_dbfs": 2.07,
+        "rms_dbfs": -16.59,
+        "near_full_scale_samples": 121
+      },
+      "roles": [],
+      "style_hints": []
     }
   ],
   "sources": [
@@ -2817,6 +3025,37 @@
         "licenses/CC0-1.0-legalcode.html.txt",
         "evidence/rubberduck-water-40/acquisition.json"
       ]
+    },
+    {
+      "id": "bgm-marty-gots-a-plan",
+      "title": "Marty Gots a Plan",
+      "author": "Kevin MacLeod",
+      "source_url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500015",
+      "download_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Marty%20Gots%20a%20Plan.mp3",
+      "license_id": "CC-BY-4.0",
+      "evidence_paths": [
+        "licenses/CC-BY-4.0.txt",
+        "evidence/bgm-marty-gots-a-plan/official-record.json",
+        "evidence/bgm-marty-gots-a-plan/acquisition.json"
+      ]
+    },
+    {
+      "id": "fupi-erase",
+      "title": "Erase / Escape",
+      "author": "Fupi",
+      "source_url": "https://opengameart.org/content/erase-escape",
+      "download_url": "https://opengameart.org/sites/default/files/erase_0.wav",
+      "license_spdx": "CC0-1.0",
+      "verified_at": "2026-11-14",
+      "archive_sha256": "9ba3844a664b12b34e252a75d98004d8ed6201fb252d3565cbca36a9b253cdab",
+      "archive_bytes": 211436,
+      "source_page_sha256": "6fbb2fcdb8fb0048d2435c8a41e96e652465296f9f13721baa57a11028a99833",
+      "note": "Download signatures may expire; use the source page. Original audio bytes retained. Web snapshots are inert text.",
+      "license_id": "CC0-1.0",
+      "evidence_paths": [
+        "licenses/CC0-1.0-legalcode.html.txt",
+        "evidence/fupi-erase/acquisition.json"
+      ]
     }
   ],
   "evidence_files": [
@@ -2931,6 +3170,18 @@
     {
       "path": "evidence/rubberduck-water-40/acquisition.json",
       "sha256": "17882f53f501f988f58ccbd5f74db47228185bf99a8b443b6cc0ba76b6f3e312"
+    },
+    {
+      "path": "evidence/bgm-marty-gots-a-plan/official-record.json",
+      "sha256": "5f00278a0a5aaf9b2ac83d7dfa9a1e9c1ed5758bc88fc94e0e8941fd2f597e6c"
+    },
+    {
+      "path": "evidence/bgm-marty-gots-a-plan/acquisition.json",
+      "sha256": "c85b17c5ed53c4795b310cb3fb1a022efe2ab275e6519c00ef517a3d92da45ea"
+    },
+    {
+      "path": "evidence/fupi-erase/acquisition.json",
+      "sha256": "37511448faff513e9cc5f07d6584e1be6e0d6a16b4a61f4f082c032472063015"
     }
   ],
   "required_credits_path": "CREDITS.md",
@@ -3380,9 +3631,51 @@
       "role": "license_evidence"
     },
     {
+      "path": "audio/music/bgm-marty-gots-a-plan.mp3",
+      "sha256": "948e7a1253da8af51dc30b71b3c1c08deebaaf5454547367a23736d3df6a2667",
+      "bytes": 5380559,
+      "role": "audio"
+    },
+    {
+      "path": "evidence/bgm-marty-gots-a-plan/official-record.json",
+      "sha256": "5f00278a0a5aaf9b2ac83d7dfa9a1e9c1ed5758bc88fc94e0e8941fd2f597e6c",
+      "bytes": 780,
+      "role": "license_evidence"
+    },
+    {
+      "path": "evidence/bgm-marty-gots-a-plan/acquisition.json",
+      "sha256": "c85b17c5ed53c4795b310cb3fb1a022efe2ab275e6519c00ef517a3d92da45ea",
+      "bytes": 1161,
+      "role": "license_evidence"
+    },
+    {
+      "path": "audio/fupi-erase/erase_0.wav",
+      "sha256": "9ba3844a664b12b34e252a75d98004d8ed6201fb252d3565cbca36a9b253cdab",
+      "bytes": 211436,
+      "role": "audio"
+    },
+    {
+      "path": "evidence/fupi-erase/acquisition.json",
+      "sha256": "37511448faff513e9cc5f07d6584e1be6e0d6a16b4a61f4f082c032472063015",
+      "bytes": 609,
+      "role": "license_evidence"
+    },
+    {
+      "path": "audio/kenney-impact/impactPlate_heavy_000.ogg",
+      "sha256": "112d4f93ddcc370b410630f971c0f5d991856102da9c76bc5c5540d388e75aaa",
+      "bytes": 10032,
+      "role": "audio"
+    },
+    {
+      "path": "audio/kenney-impact/impactWood_heavy_000.ogg",
+      "sha256": "15ff82332f342c30e469215539e1cc57e11b221aa2cf7e11e811d313a9927f3d",
+      "bytes": 6233,
+      "role": "audio"
+    },
+    {
       "path": "CREDITS.md",
-      "sha256": "98878b072af757c5fca617e759f70d92f7c902c92d1d1e5f480aa1f88e2e0890",
-      "bytes": 13324,
+      "sha256": "103983b2024fdff48cd65c3e6b32c8ac0d539851f9d076085547e4f4d1cec890",
+      "bytes": 14627,
       "role": "credits"
     }
   ]

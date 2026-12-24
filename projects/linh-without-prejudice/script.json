@@ -1,0 +1,35 @@
+{
+  "voices": {"narrator": "en-US-BrianMultilingualNeural", "linh": "en-US-EmmaMultilingualNeural", "boss": "en-US-AndrewMultilingualNeural", "client": "vi-VN-NamMinhNeural", "opp": "vi-VN-HoaiMyNeural"},
+  "scenes": [
+    {"id": "crisis", "lead": 0.5, "tail": 0.5},
+    {"id": "title", "lead": 0.7, "tail": 0.7},
+    {"id": "email", "lead": 0.9, "tail": 0.9},
+    {"id": "send", "lead": 1.3, "tail": 0.9},
+    {"id": "quiz", "lead": 0.4, "tail": 5.4},
+    {"id": "answer", "lead": 0.5, "tail": 0.8},
+    {"id": "shield", "lead": 0.4, "tail": 0.8},
+    {"id": "tip", "lead": 0.4, "tail": 0.9},
+    {"id": "rewrite", "lead": 0.4, "tail": 1.0},
+    {"id": "cliff", "lead": 1.0, "tail": 2.2}
+  ],
+  "lines": [
+    {"id": "opp1", "scene": "crisis", "who": "opp", "say": "Thư bên em ghi rõ nhé: chịu trả năm trăm triệu!"},
+    {"id": "linh1", "scene": "crisis", "who": "linh", "gap": 0.35, "say": "Ơ, đó chỉ là đề nghị hòa giải mà?"},
+    {"id": "narr1", "scene": "title", "who": "narrator", "say": "Quay lại sáng hôm đó.", "cap": "Quay lại sáng hôm đó…"},
+    {"id": "boss1", "scene": "email", "who": "boss", "en": ["without prejudice", "dispute"], "say": "Without prejudice. We offer five hundred million dong to settle this dispute.", "cap": "Chúng tôi đề nghị trả 500 triệu đồng | để giải quyết tranh chấp này."},
+    {"id": "linh2", "scene": "email", "who": "linh", "gap": 0.6, "parts": ["en3:Without prejudice", "vi:là không định kiến? Nghe thừa quá, em xóa nhé!"], "say": "Without prejudice là không định kiến? Nghe thừa quá, em xóa nhé!"},
+    {"id": "opp2", "scene": "send", "who": "opp", "say": "Hay quá! Họ tự nhận phải trả tiền rồi."},
+    {"id": "narr2", "scene": "quiz", "who": "narrator", "say": "Khoan! Linh sai ở đâu? Bạn có năm giây."},
+    {"id": "narr3", "scene": "answer", "who": "narrator", "parts": ["en3:Without prejudice", "vi:không phải là không định kiến."], "say": "Without prejudice không phải là không định kiến.", "cap": "“Without prejudice” | không phải là “không định kiến”."},
+    {"id": "narr4", "scene": "answer", "who": "narrator", "gap": 0.4, "say": "Nó nghĩa là: không làm phương hại đến quyền của bên đưa ra đề nghị.", "cap": "Nó nghĩa là: không làm phương hại | đến quyền của bên đưa ra đề nghị."},
+    {"id": "narr5", "scene": "shield", "who": "narrator", "say": "Ở nhiều nước thông luật, đề nghị hòa giải như vậy thường không được dùng làm chứng cứ trước tòa.", "cap": "Ở nhiều nước thông luật, | đề nghị hòa giải như vậy | thường không được dùng làm chứng cứ trước tòa."},
+    {"id": "narr6", "scene": "shield", "who": "narrator", "gap": 0.45, "say": "Nhưng chỉ ghi nhãn thì chưa đủ. Nội dung phải thật sự là thương lượng.", "cap": "Nhưng chỉ ghi nhãn thì chưa đủ. | Nội dung phải thật sự là thương lượng."},
+    {"id": "narr7", "scene": "tip", "who": "narrator", "parts": ["vi:Còn trong quyết định của tòa,", "en:Dismissed without prejudice", "vi:nghĩa là đơn kiện bị bác, nhưng vẫn có thể kiện lại."], "say": "Còn trong quyết định của tòa, dismissed without prejudice nghĩa là đơn kiện bị bác, nhưng vẫn có thể kiện lại.", "cap": "Còn trong quyết định của tòa, | “dismissed without prejudice” nghĩa là | đơn kiện bị bác, nhưng vẫn có thể kiện lại."},
+    {"id": "narr8", "scene": "tip", "who": "narrator", "gap": 0.5, "say": "Riêng ở Việt Nam, đừng mặc định cụm này có tác dụng tương tự.", "cap": "Riêng ở Việt Nam, | đừng mặc định cụm này có tác dụng tương tự."},
+    {"id": "narr9", "scene": "rewrite", "who": "narrator", "say": "Đáng lẽ, Linh phải giữ nguyên dòng đầu.", "cap": "Đáng lẽ, Linh phải giữ nguyên dòng đầu:"},
+    {"id": "linh3", "scene": "rewrite", "who": "linh", "gap": 0.5, "en": ["without prejudice", "admission of liability"], "say": "Without prejudice. This offer is not an admission of liability.", "cap": "Đề nghị này không phải là | sự thừa nhận trách nhiệm."},
+    {"id": "boss2", "scene": "cliff", "who": "boss", "en": ["time is of the essence"], "say": "Please deliver on Monday. Time is of the essence."},
+    {"id": "linh4", "scene": "cliff", "who": "linh", "gap": 0.6, "parts": ["en3:Time is of the essence", "vi:là... thời gian là tinh hoa ạ?"], "say": "Time is of the essence là... thời gian là tinh hoa ạ?"},
+    {"id": "narr10", "scene": "cliff", "who": "narrator", "gap": 0.5, "say": "Đúng hay sai? Hẹn bạn ở tập sau!", "cap": "Đúng hay sai? Hẹn bạn ở tập sau!"}
+  ]
+}

@@ -339,3 +339,35 @@ Creator: rubberduck
 Source: https://opengameart.org/content/40-cc0-water-splash-slime-sfx
 License: CC0-1.0 — https://creativecommons.org/publicdomain/zero/1.0/
 Attribution is not required by the recorded license.
+
+## Marty Gots a Plan (bgm-marty-gots-a-plan)
+
+Creator: Kevin MacLeod
+Source: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500015
+License: CC-BY-4.0 — https://creativecommons.org/licenses/by/4.0/
+Required credit: "Marty Gots a Plan" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0 License
+http://creativecommons.org/licenses/by/4.0/
+Source: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500015
+Library copy: original MP3 unchanged. In a finished video, disclose actual edits/synchronization.
+
+## Erase 0 (fupi-erase-erase-0)
+
+Creator: Fupi
+Source: https://opengameart.org/content/erase-escape
+License: CC0-1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+Attribution is not required by the recorded license.
+
+## Impact Plate Heavy 000 (kenney-impact-impact-plate-heavy-000)
+
+Creator: Kenney
+Source: https://kenney.nl/assets/impact-sounds
+License: CC0-1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+Attribution is not required by the recorded license.
+
+## Impact Wood Heavy 000 (kenney-impact-impact-wood-heavy-000)
+
+Creator: Kenney
+Source: https://kenney.nl/assets/impact-sounds
+License: CC0-1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+Attribution is not required by the recorded license.
