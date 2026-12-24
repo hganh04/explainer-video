@@ -331,7 +331,7 @@ run({
     const P = st.isPortrait, t = T - SC.poster.s, go = LN.khoa3.s;
     dueSky(P);
     const k = P ? 0.95 : 0.92, y = P ? 1130 : 600, up = (d) => 700 * (1 - Easing.easeOutBack(clamp((t - d) / 0.55)));
-    const xs = P ? [285, 825, 560] : [1150, 1690, 1425];
+    const xs = P ? [285, 825, 560] : [1110, 1640, 1380];
     khoa(T, xs[0], y + up(0.1), k * 0.95, { mood: "happy", say: talk("khoa", T), armL: "salute" });
     Linh(T, xs[1], y + 30 + up(0.25), k * 0.95, { mood: "happy", armR: "fist" });
     minh(T, xs[2], y + 40 + up(0.4), k, { mood: "happy", armL: "cheer" });
@@ -339,7 +339,7 @@ run({
     const p = Easing.easeInOutCubic(clamp((t - 0.6) / 1.2)), ry = P ? 1640 : 1010, L = 4200;
     if (p > 0) for (const [lw, col, dy] of [[70, "#FFC93C44", 0], [40, "#FFC93C77", 0], [20, "#FFD76A", 0], [8, "#FFFFFF", 0], [6, "#FFE9A8", 34], [5, "#BFF3DA", -32]]) {
       c.save(); c.setLineDash([L * p, L]);
-      shape(P ? `M-80 ${ry - 120 + dy}C200 ${ry + 60 + dy} 760 ${ry + 60 + dy} 1160 ${ry - 210 + dy}` : `M-80 ${ry - 60 + dy}C500 ${ry + 60 + dy} 1400 ${ry + 60 + dy} 1990 ${ry - 230 + dy}`, null, col, lw); c.restore();
+      shape(P ? `M-80 ${ry - 120 + dy}C200 ${ry + 60 + dy} 760 ${ry + 60 + dy} 1160 ${ry - 210 + dy}` : `M-80 ${ry - 60 + dy}C500 ${ry + 60 + dy} 1400 ${ry + 60 + dy} 1990 ${ry - 130 + dy}`, null, col, lw); c.restore();
     }
     const slant = (x, y0, fn) => { c.save(); c.translate(x, y0); c.transform(1, 0, -0.14, 1, 0, 0); fn(); c.restore(); };
     const X = P ? 96 : 96, Y = P ? 250 : 210;

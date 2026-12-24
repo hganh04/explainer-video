@@ -24,7 +24,8 @@ args = ap.parse_args()
 HERE = args.episode.resolve()
 cast = json.loads((CAST / "cast.json").read_text("utf-8"))
 device = "cuda" if torch.cuda.is_available() else "cpu"
-if device == "cpu":  # most CPUs only emulate the checkpoint's bfloat16
+amx = Path("/proc/cpuinfo").exists() and "amx_bf16" in Path("/proc/cpuinfo").read_text()
+if device == "cpu" and not amx:  # most CPUs only emulate the checkpoint's bfloat16; AMX runs it natively, in half the memory
     for m in (v1, v2):
         m.pick_runtime_dtype = lambda *_a, **_k: "float32"
 

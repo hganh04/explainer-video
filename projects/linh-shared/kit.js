@@ -282,8 +282,9 @@ function polo(skin, shade, armL, armR, w = 1) {
   dueLogo(78 * w, 318, 0.36);
 }
 const TAN = "#E9B48A", TANS = "#CF9468";
-function boyHead(t, { mood, look, tilt, say }, hair, extra) {
+function boyHead(t, { mood, look, tilt, say }, cap, hair, extra) {
   c.save(); c.rotate(tilt);
+  shape("M-104 -10Q-108 -138 0 -146Q108 -138 104 -10Z", cap); // hair behind the forehead
   oval(-104, 12, 17, 25, TANS); oval(104, 12, 17, 25, TANS);
   shape("M-102 -50Q-106 66 -56 104Q0 136 56 104Q106 66 102 -50Q60 -116 0 -116Q-60 -116 -102 -50Z", TAN);
   hair();
@@ -297,7 +298,7 @@ function boyHead(t, { mood, look, tilt, say }, hair, extra) {
 function khoa(t, x, y, k, { mood = "smile", look = 0, tilt = 0, say = 0, armL, armR } = {}) {
   at(x, y + Math.sin(t * 2.1 + 1.4) * 4, k, 0, () => {
     polo(TAN, TANS, armL, armR);
-    boyHead(t, { mood, look, tilt, say }, () => {
+    boyHead(t, { mood, look, tilt, say }, "#2A2326", () => {
       shape("M-110 -6Q-128 -96 -84 -138Q-30 -190 50 -168Q130 -150 112 -6Q102 -28 96 -62Q70 -84 44 -112Q-10 -58 -88 -58Q-100 -30 -110 -6Z", "#2A2326");
       shape("M-52 -132Q-10 -158 40 -146", null, "#54484E", 9);
     });
@@ -307,7 +308,7 @@ function khoa(t, x, y, k, { mood = "smile", look = 0, tilt = 0, say = 0, armL, a
 function minh(t, x, y, k, { mood = "smile", look = 0, tilt = 0, say = 0, armL, armR } = {}) {
   at(x, y + Math.sin(t * 2 + 3) * 4, k, 0, () => {
     polo(TAN, TANS, armL, armR);
-    boyHead(t, { mood, look, tilt, say }, () => {
+    boyHead(t, { mood, look, tilt, say }, "#3A2A20", () => {
       shape("M-110 0Q-124 -70 -104 -110Q-96 -150 -56 -144Q-34 -178 4 -158Q44 -178 66 -146Q112 -142 108 -98Q124 -60 110 0Q100 -30 98 -56Q82 -48 70 -72Q48 -44 24 -74Q2 -44 -24 -74Q-46 -46 -68 -72Q-86 -52 -98 -56Q-100 -30 -110 0Z", "#3A2A20");
     }, () => { for (const g of [-42, 42]) oval(g, 1, 35, 33, "#ffffff22", INK, 6); shape("M-7 -2Q0 -9 7 -2", null, INK, 6); });
     limbs(TAN, TANS, armL, armR, 1, true);
