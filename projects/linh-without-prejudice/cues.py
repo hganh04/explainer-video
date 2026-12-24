@@ -1,6 +1,6 @@
 """Music and effects for this episode. sound_mix.py runs this with s(line), e(line), mid(line, 0..1), S[scene], DUR."""
 
-cut = mid("linh2", 0.86)      # Linh strikes the line out
+cut = mid("linh2", 0.84)      # Linh strikes the line out
 countdown = e("narr2") + 0.1
 trombone = e("opp2") + 0.12
 
@@ -36,7 +36,7 @@ FX = [
     (mid("narr4", .2), RPG + "book-place3", -15, 0), (e("narr4") + .08, JIN + "steel10", -18, 0),
     # the letter heads for the court, the shield clangs down
     (S["shield"]["s"], SW + "8", -15, 0), (mid("narr5", .3) + .1, ST + "08", -18, -.2), (mid("narr5", .3) + .62, IMP + "plate-heavy-000", -13, 0),
-    (mid("narr5", .62), RPG + "book-place2", -17, 0), (s("narr6") - .1, RPG + "book-flip1", -15, .2), (mid("narr6", .5), K + "confirmation-001", -19, .2),
+    (mid("narr5", .62), RPG + "book-place2", -17, 0), (s("narr6") - .1, RPG + "book-flip1", -15, .2), (mid("narr6", .53), K + "confirmation-001", -19, .2),
     # two raps of the gavel, then the warning about Vietnam without music
     (S["tip"]["s"] + .08, IMP + "wood-heavy-000", -11, 0), (S["tip"]["s"] + .33, IMP + "wood-heavy-000", -13, 0), (mid("narr7", .8), JIN + "steel08", -20, 0),
     (s("narr8") - .1, IMP + "soft-heavy-002", -10, 0), (e("narr8") + .08, "kevin-rimshot-bah-dum", -11, 0),

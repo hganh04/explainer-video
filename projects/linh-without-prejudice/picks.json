@@ -1,0 +1,20 @@
+{
+  "opp1": ["opp1-2"],
+  "linh1": ["linh1-2"],
+  "narr1": ["narr1-1"],
+  "boss1": ["boss1-2"],
+  "linh2": ["linh2.0-1#0", 0.14, "linh2.1-2"],
+  "opp2": ["opp2-1"],
+  "narr2": ["../linh-execute/voice/narr2.flac"],
+  "narr3": ["narr3.0-1#0", 0.14, "narr3.1-2"],
+  "narr4": ["narr4-2"],
+  "narr5": ["narr5-2"],
+  "narr6": ["narr6-1"],
+  "narr7": ["narr7.0-1", 0.12, "narr7.1-2", 0.16, "narr7.2-2"],
+  "narr8": ["narr8-1"],
+  "narr9": ["narr9-1"],
+  "linh3": ["linh3-2"],
+  "boss2": ["boss2-1"],
+  "linh4": ["linh4.0-1#0", 0.2, "linh4.1-2"],
+  "narr10": ["../linh-execute/voice/narr9.flac"]
+}

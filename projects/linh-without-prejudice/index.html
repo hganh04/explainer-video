@@ -99,7 +99,7 @@ run({
     const P = st.isPortrait, t = T - SC.email.s;
     rect(0, 0, st.W, st.H, 0, BLUE);
     P ? office(90, 1010, 900, 620) : office(1130, 90, 700, 640);
-    const cutAt = mid("linh2", 0.86), sure = on(T, mid("linh2", 0.6), 0.3), gone = on(T, cutAt + 0.45, 0.35);
+    const cutAt = mid("linh2", 0.84), sure = on(T, mid("linh2", 0.6), 0.3), gone = on(T, cutAt + 0.45, 0.35);
     linh(T, P ? 560 : 1500, P ? 1370 : 610, P ? 1.45 : 1.25, { mood: sure > 0.5 ? "happy" : "smile", look: -0.6, tilt: 0.05 * sure, say: talk("linh", T) });
     const e = on(t, 0.1, 0.6), x = P ? 72 : 96, y = (P ? 170 : 130) + (1 - e) * 60, w = P ? 936 : 960, h = P ? 610 : 500, k = P ? 78 : 74;
     fade(e, () => {
@@ -109,7 +109,7 @@ run({
         strike(x + 40, x + (P ? 770 : 735), y + 232, on(T, cutAt, 0.35));
       });
       const up = -40 * gone;
-      marked(["We offer 500 million", "dong to settle", "this dispute."], x + 54, y + (P ? 350 : 318) + up, P ? 72 : 62, P ? 92 : 74, 0);
+      marked(P ? ["We offer 500 million", "dong to settle", "this dispute."] : ["We offer 500 million dong", "to settle this dispute."], x + 54, y + (P ? 350 : 340) + up, P ? 72 : 64, P ? 92 : 86, 0);
     });
     const box = P ? [72, 840, 800, 250, 400, 1140] : [96, 690, 860, 260, 1060, 780];
     const [bx, by, bw, bh, tx, ty] = box, second = T > mid("linh2", 0.6);
@@ -186,7 +186,7 @@ run({
     });
   },
 
-  // The label turns the letter away from the court's evidence, if the content is a real negotiation
+  // The label turns the letter away from the court's evidence, as long as the content is a real negotiation: substance decides, the label only makes it clear
   shield(T) {
     const P = st.isPortrait, t = T - SC.shield.s;
     rect(0, 0, st.W, st.H, 0, "#F4EBD8");
@@ -200,12 +200,12 @@ run({
       rect(x, y, w, 130, 26, TEAL); text("Thường không làm chứng cứ", x + w / 2, y + 67, 62, { align: "center", color: "#fff", weight: 800, letterSpacing: -1, maxWidth: w - 60 });
     });
     fade(on(T, LN.narr6.s - 0.1, 0.5), () => {
-      const x = P ? 72 : 1130, y = P ? 1060 : 170, w = P ? 936 : 700, two = on(T, mid("narr6", 0.5), 0.35);
+      const x = P ? 72 : 1130, y = P ? 1060 : 170, w = P ? 936 : 700, two = on(T, mid("narr6", 0.53), 0.35);
       rect(x, y, w, P ? 470 : 700, 36, INK);
-      text("Cần đủ cả hai", x + 50, y + 76, 54, { color: YEL, weight: 800 });
+      text("Đừng chỉ ghi nhãn", x + 50, y + 76, 54, { color: YEL, weight: 800 });
       const row = (yy, a, b, ok) => { badge(x + 100, yy, 44, true); text(a, x + 175, yy - 32, 42, { color: "#C9D2DE", weight: 600 }); text(b, x + 175, yy + 24, 58, { color: "#fff", weight: 800, letterSpacing: -1, maxWidth: w - 210 }); };
-      row(y + (P ? 200 : 270), "Nhãn", "Without prejudice");
-      fade(two, () => row(y + (P ? 355 : 490), "Nội dung", "Thương lượng thật sự"));
+      row(y + (P ? 200 : 270), "Without prejudice", "Nhãn giúp rõ ý");
+      fade(two, () => row(y + (P ? 355 : 490), "Thương lượng thật sự", "Nội dung quyết định"));
     });
   },
 
@@ -218,7 +218,7 @@ run({
       text("Quyết định của tòa", x + 54, y + 80, 48, { color: TEAL, weight: 800 });
       rect(x + 54, y + 126, w - 108, 4, 0, "#E4E1D8");
       marked(["dismissed", "*without prejudice*"], x + 54, y + 220, P ? 92 : 84, 122, on(T, mid("narr7", 0.38), 0.5), { weight: 800 });
-      fade(on(T, mid("narr7", 0.6)), () => text("= đơn kiện bị bác", x + 54, y + 480, 72, { weight: 800, letterSpacing: -2 }));
+      fade(on(T, mid("narr7", 0.56)), () => text("= đơn kiện bị bác", x + 54, y + 480, 72, { weight: 800, letterSpacing: -2 }));
       fade(on(T, mid("narr7", 0.8)), () => {
         text("vẫn có thể kiện lại", x + 54, y + 580, 72, { weight: 900, color: "#B93A16", letterSpacing: -2 });
       });
